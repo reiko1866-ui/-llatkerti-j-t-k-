@@ -1,5 +1,7 @@
 let vadlesoMap = null;
 let playerMarker = null;
+let foxMarker = null;
+let accuracyCircle = null;
 
 window.initVadlesoMap = function () {
   const mapElement = document.getElementById("map");
@@ -21,6 +23,32 @@ window.initVadlesoMap = function () {
 
   setTimeout(() => vadlesoMap.invalidateSize(), 300);
 };
+
+function addFoxTestMarker(lat, lon) {
+  if (foxMarker) {
+    vadlesoMap.removeLayer(foxMarker);
+  }
+
+  const foxIcon = L.divIcon({
+    className: "vadleso-animal-icon",
+    html: '<div style="font-size:32px;text-align:center;">🦊</div>',
+    iconSize: [40, 40],
+    iconAnchor: [20, 20]
+  });
+
+  foxMarker = L.marker([lat + 0.0015, lon + 0.0015], {
+    icon: foxIcon
+  }).addTo(vadlesoMap);
+
+  foxMarker.bindPopup(`
+    <div style="min-width:190px;">
+      <h3>🦊 Vörös róka</h3>
+      <p><strong>Ritkaság:</strong> Gyakori</p>
+      <p>A vörös róka ügyes, alkalmazkodó ragadozó. Főként alkonyatkor és éjszaka aktív.</p>
+      <p><em>Ez egy próba-jelölő, nem valódi állatészlelés.</em></p>
+    </div>
+  `);
+}
 
 document.getElementById("locate-button").addEventListener("click", async function () {
   const message = document.getElementById("location-message");
@@ -84,16 +112,22 @@ document.getElementById("locate-button").addEventListener("click", async functio
         .bindPopup("📍 Itt vagy most!")
         .openPopup();
 
-      L.circle([lat, lon], {
+      if (accuracyCircle) {
+        vadlesoMap.removeLayer(accuracyCircle);
+      }
+
+      accuracyCircle = L.circle([lat, lon], {
         radius: accuracy,
         color: "#2b8a3e"
       }).addTo(vadlesoMap);
 
       vadlesoMap.setView([lat, lon], 16);
 
+      addFoxTestMarker(lat, lon);
+
       message.textContent =
         "SIKER! A telefon helyzete megérkezett. Pontosság: körülbelül " +
-        accuracy + " méter.";
+        accuracy + " méter. A róka próba-jelölője is megjelent!";
     },
 
     function (error) {
@@ -111,4 +145,3 @@ document.getElementById("locate-button").addEventListener("click", async functio
     }
   );
 });
-alert("A VADLESŐ JAVASCRIPT MŰKÖDIK!");
