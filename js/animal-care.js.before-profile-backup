@@ -1,0 +1,91 @@
+window.VadlesoCare = {
+  storageKey: "vadlesoAnimalCare",
+
+  getAnimals() {
+    try {
+      return JSON.parse(localStorage.getItem("vadlesoAnimals")) || [];
+    } catch {
+      return [];
+    }
+  },
+
+  getAllProgress() {
+    try {
+      return JSON.parse(localStorage.getItem(this.storageKey)) || {};
+    } catch {
+      return {};
+    }
+  },
+
+  saveAllProgress(progress) {
+    localStorage.setItem(this.storageKey, JSON.stringify(progress));
+  },
+
+  getProfile(animalId) {
+    const animals = this.getAnimals();
+    const animal = animals.find(item => item.id === animalId);
+
+    if (!animal) return null;
+
+    const progress = this.getAllProgress();
+
+    if (!progress[animalId]) {
+      progress[animalId] = {
+        trust: 0,
+        level: 1,
+        experience: 0,
+        activitiesCompleted: 0
+      };
+
+      this.saveAllProgress(progress);
+    }
+
+    return {
+      animal,
+      care: progress[animalId],
+      canCare: animal.favorite === true
+    };
+  },
+
+  addTrust(animalId, amount) {
+    const profile = this.getProfile(animalId);
+
+    if (!profile || !profile.canCare) {
+      return {
+        success: false,
+        message: "Csak kedvenc állatoddal építhetsz kapcsolatot."
+      };
+    }
+
+    const progress = this.getAllProgress();
+    const care = progress[animalId];
+
+    care.trust = Math.min(100, care.trust + Math.max(0, amount));
+    care.experience += Math.max(0, amount);
+    care.activitiesCompleted += 1;
+
+    const levels = [
+      { level: 1, trustRequired: 0 },
+      { level: 2, trustRequired: 20 },
+      { level: 3, trustRequired: 40 },
+      { level: 4, trustRequired: 60 },
+      { level: 5, trustRequired: 80 }
+    ];
+
+    const unlocked = levels
+      .filter(level => care.trust >= level.trustRequired)
+      .pop();
+
+    care.level = unlocked.level;
+
+    this.saveAllProgress(progress);
+
+    return {
+      success: true,
+      trust: care.trust,
+      level: care.level
+    };
+  }
+};
+
+console.log("Vadleső állatnevelési rendszer betöltve.");

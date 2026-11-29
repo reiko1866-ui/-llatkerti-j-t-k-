@@ -1,0 +1,82 @@
+(() => {
+  const menuMusic = new Audio("assets/audio/menu-forest.mp3");
+  const exploreMusic = new Audio("assets/audio/exploration-ambient.flac");
+  const soundToggle = document.getElementById("sound-toggle");
+
+  menuMusic.loop = true;
+  exploreMusic.loop = true;
+  menuMusic.volume = 0;
+  exploreMusic.volume = 0;
+
+  let currentTrack = null;
+  let fadeTimer = null;
+  let enabled = soundToggle ? soundToggle.checked : true;
+
+  function fadeTo(track) {
+    if (track) currentTrack = track;
+
+    if (fadeTimer) clearInterval(fadeTimer);
+
+    const tracks = [menuMusic, exploreMusic];
+    const startVolumes = tracks.map(audio => audio.volume);
+
+    const targetVolumes = tracks.map(audio =>
+      enabled && audio === currentTrack ? 0.35 : 0
+    );
+
+    if (enabled && currentTrack && currentTrack.paused) {
+      currentTrack.play().catch(error =>
+        console.log("Zeneindítás:", error)
+      );
+    }
+
+    let step = 0;
+    const steps = 30;
+
+    fadeTimer = setInterval(() => {
+      step++;
+
+      tracks.forEach((audio, index) => {
+        audio.volume = startVolumes[index] +
+          (targetVolumes[index] - startVolumes[index]) * (step / steps);
+      });
+
+      if (step >= steps) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+
+        tracks.forEach(audio => {
+          if (!enabled || audio !== currentTrack) {
+            audio.pause();
+            if (!enabled) audio.currentTime = 0;
+          }
+        });
+      }
+    }, 100);
+  }
+
+  if (soundToggle) {
+    soundToggle.addEventListener("change", () => {
+      enabled = soundToggle.checked;
+
+      if (enabled && currentTrack) {
+        fadeTo(currentTrack);
+      } else {
+        fadeTo(null);
+      }
+    });
+  }
+
+  window.VadlesoAudio = {
+    start() {
+      if (!currentTrack) currentTrack = menuMusic;
+      fadeTo(currentTrack);
+    },
+    explore() {
+      fadeTo(exploreMusic);
+    },
+    home() {
+      fadeTo(menuMusic);
+    }
+  };
+})();

@@ -1,0 +1,432 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  font-family: Arial, sans-serif;
+  background: #173d2b;
+  color: #f5f2df;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Kezdőképernyő */
+
+.start-screen {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.start-button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #173d2b;
+  cursor: pointer;
+}
+
+.start-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.start-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Játékfelület */
+
+.game-screen {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px 16px 35px;
+  background:
+    radial-gradient(ellipse at top, #315c3d 0%, #173d2b 65%);
+}
+
+.game-header {
+  text-align: center;
+  padding: 12px 0 25px;
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #e8d69c;
+}
+
+.subtitle {
+  margin-top: 7px;
+  color: #d3dec8;
+  font-size: 14px;
+}
+
+.view {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.view h1 {
+  text-align: center;
+  font-size: 25px;
+  margin: 12px 0;
+}
+
+.intro {
+  text-align: center;
+  line-height: 1.6;
+  color: #d5dfd1;
+  margin: 10px auto 25px;
+  max-width: 450px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.menu-card {
+  min-height: 145px;
+  padding: 17px 10px;
+  border: 1px solid #718a65;
+  border-radius: 17px;
+  background: rgba(235, 231, 202, 0.12);
+  color: #fffbea;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.menu-card:active {
+  transform: scale(0.97);
+  background: rgba(235, 231, 202, 0.24);
+}
+
+.menu-icon {
+  font-size: 34px;
+}
+
+.menu-card strong {
+  font-size: 16px;
+}
+
+.menu-card small {
+  color: #d2ddc8;
+  font-size: 12px;
+  text-align: center;
+}
+
+.feature-panel {
+  margin: 25px auto;
+  padding: 28px 20px;
+  max-width: 520px;
+  border: 1px solid #718a65;
+  border-radius: 18px;
+  background: rgba(235, 231, 202, 0.10);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.feature-panel h2 {
+  color: #f0dda3;
+  font-size: 21px;
+}
+
+.feature-panel p {
+  color: #e0e7d8;
+}
+
+.large-icon {
+  font-size: 55px;
+}
+
+.coming-soon {
+  color: #e8d69c !important;
+  font-weight: bold;
+  margin-top: 22px;
+}
+
+.collection-count {
+  margin-top: 25px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5px;
+  font-size: 17px;
+}
+
+.setting-row input {
+  width: 22px;
+  height: 22px;
+  accent-color: #b6ca8b;
+}
+
+.back-button {
+  display: block;
+  margin: 25px auto 0;
+  padding: 13px 22px;
+  border: 1px solid #a9bd91;
+  border-radius: 25px;
+  background: #e8d69c;
+  color: #173d2b;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@media (max-width: 360px) {
+  .menu-grid {
+    gap: 9px;
+  }
+
+  .menu-card {
+    min-height: 130px;
+    padding: 12px 6px;
+  }
+
+  .menu-card strong {
+    font-size: 14px;
+  }
+}
+
+/* Felfedezőtérkép */
+#map {
+  width: 100%;
+  height: 55vh;
+  min-height: 340px;
+  border: 3px solid #718a65;
+  border-radius: 16px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.action-button {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 16px auto;
+  padding: 14px;
+  border: 0;
+  border-radius: 25px;
+  background: #e8d69c;
+  color: #173d2b;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.location-message {
+  text-align: center;
+  color: #d5dfd1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+
+/* Kamerás megfigyelés */
+.camera-panel {
+  margin-top: 24px;
+  padding: 16px;
+  background: #edf4e9;
+  border-radius: 16px;
+  text-align: center;
+}
+#camera-video {
+  display: none;
+  width: 100%;
+  max-height: 55vh;
+  margin-top: 12px;
+  background: #17251b;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.photo-preview {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  border-radius: 12px;
+}
+#photo-canvas {
+  display: none;
+}
+
+
+/* Kamerás rókatalálkozás */
+.camera-panel.hidden {
+  display: none !important;
+}
+
+.camera-stage {
+  position: relative;
+  width: 100%;
+  height: min(65vh, 125vw);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #17251b;
+  line-height: 0;
+}
+
+#camera-video {
+  display: block !important;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+  object-fit: cover;
+}
+
+#fox-overlay {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(110px, 35vw, 230px);
+  line-height: 1;
+  filter: drop-shadow(0 5px 8px rgba(0,0,0,0.65));
+  pointer-events: none;
+}
+
+.photo-preview {
+  display: block;
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  margin-top: 12px;
+  border-radius: 12px;
+}
+
+/* Élethű róka képi megjelenítése */
+#fox-overlay {
+  display: block;
+  width: clamp(170px, 52vw, 310px);
+  height: auto;
+  max-width: 75%;
+  max-height: 65%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 8px rgba(0,0,0,0.65));
+  pointer-events: none;
+}
+
+/* A 3D-s állat megjelenítési rétege */
+.camera-stage {
+  position: relative;
+}
+
+.fox-3d-stage {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+#fox-overlay {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%, -50%);
+  width: clamp(170px, 52vw, 310px);
+  height: auto;
+  max-width: 75%;
+  max-height: 65%;
+  object-fit: contain;
+}
+
+/* VADLESŐ – természetközeli térképmegjelenés */
+#map {
+  border: 4px solid #456b42;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow:
+    0 8px 22px rgba(18, 48, 29, 0.28),
+    inset 0 0 0 2px rgba(230, 215, 164, 0.45);
+  background: #dce8c9;
+}
+
+#map .leaflet-tile {
+  filter: saturate(0.88) sepia(0.13) hue-rotate(18deg);
+}
+
+#map .leaflet-marker-icon {
+  filter: hue-rotate(95deg) saturate(1.25);
+}
+
+#map .leaflet-popup-content-wrapper,
+#map .leaflet-popup-tip {
+  background: #f3edda;
+  color: #29452d;
+}
+
+#map .leaflet-popup-content {
+  font-weight: bold;
+}
+
+#map .leaflet-control-zoom a {
+  color: #294d32;
+  background: #f3edda;
+  border-color: #9baa83;
+}
+
+
+/* VADLESŐ – saját GPS iránytűjelölő */
+.vadleso-player-icon {
+  background: transparent;
+  border: 0;
+}
+
+.player-location-pin {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #f7e9bd;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #477b43, #214b32);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+  font-size: 25px;
+  animation: vadleso-pin-pulse 2s ease-in-out infinite;
+}
+
+@keyframes vadleso-pin-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.09); }
+}
+

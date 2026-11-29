@@ -1,0 +1,32 @@
+{
+  "foods": [
+    {
+      "id": "fox-fruit",
+      "name": "Erdei gyümölcsök",
+      "icon": "🫐",
+      "species": ["red-fox"],
+      "description": "A rókák változatos étrendjének egyik lehetséges része."
+    },
+    {
+      "id": "fox-egg",
+      "name": "Tojás",
+      "icon": "🥚",
+      "species": ["red-fox"],
+      "description": "A róka mindenevő, alkalomadtán tojást is fogyaszt."
+    },
+    {
+      "id": "hedgehog-insects",
+      "name": "Rovarok",
+      "icon": "🪲",
+      "species": ["hedgehog"],
+      "description": "A sünök természetes táplálékának fontos részét alkotják."
+    },
+    {
+      "id": "otter-fish",
+      "name": "Hal",
+      "icon": "🐟",
+      "species": ["otter"],
+      "description": "A vidrák étrendjében sok helyen fontos szerepet játszanak a halak."
+    }
+  ]
+}

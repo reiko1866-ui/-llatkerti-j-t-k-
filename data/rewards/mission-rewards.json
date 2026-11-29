@@ -1,0 +1,46 @@
+{
+  "rewards": [
+    {
+      "id": "first-discovery",
+      "name": "Első felfedezés",
+      "description": "Az első sikeres állatfelfedezés jutalma.",
+      "event": "discovery",
+      "target": 1,
+      "items": [
+        {"itemId": "observation-notebook", "quantity": 1},
+        {"itemId": "fox-fruit", "quantity": 2}
+      ]
+    },
+    {
+      "id": "nature-observer",
+      "name": "Figyelmes természetjáró",
+      "description": "Három sikeres állatmegfigyelés jutalma.",
+      "event": "observe",
+      "target": 3,
+      "items": [
+        {"itemId": "observation-notebook", "quantity": 2},
+        {"itemId": "forest-badge", "quantity": 1}
+      ]
+    },
+    {
+      "id": "animal-care",
+      "name": "Gondos állatbarát",
+      "description": "Öt sikeres állatgondozási tevékenység jutalma.",
+      "event": "care",
+      "target": 5,
+      "items": [
+        {"itemId": "fox-fruit", "quantity": 3},
+        {"itemId": "hedgehog-insects", "quantity": 2}
+      ]
+    },
+    {
+      "id": "world-explorer",
+      "name": "Világjáró felfedező",
+      "description": "Egy világexpedíció teljesítésének jutalma.",
+      "items": [
+        {"itemId": "otter-fish", "quantity": 2},
+        {"itemId": "forest-badge", "quantity": 1}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "dialogues": [
+    {
+      "species": "red-fox",
+      "personality": "Óvatos, kíváncsi és leleményes",
+      "levels": [
+        {
+          "trust": 0,
+          "text": "A róka óvatosan figyel téged a fák közül."
+        },
+        {
+          "trust": 20,
+          "text": "A róka már bátrabban merészkedik elő a rejtekhelyéről."
+        },
+        {
+          "trust": 40,
+          "text": "A róka kíváncsian vizsgálja a környezetét melletted."
+        },
+        {
+          "trust": 60,
+          "text": "Egyre több érdekes viselkedését figyelheted meg."
+        },
+        {
+          "trust": 80,
+          "text": "Már sok különleges megfigyelést gyűjtöttél erről a rókáról!"
+        }
+      ],
+      "facts": [
+        "A vörös róka rendkívül alkalmazkodó ragadozó és mindenevő.",
+        "A róka hallása és szaglása is nagyon fejlett.",
+        "A rókák sokféle élőhelyen képesek megélni."
+      ]
+    },
+    {
+      "species": "hedgehog",
+      "personality": "Visszahúzódó, békés és felfedező",
+      "levels": [
+        {
+          "trust": 0,
+          "text": "A sün összegömbölyödve figyeli a környezetét."
+        },
+        {
+          "trust": 20,
+          "text": "A sün lassan előbújik, és tovább szimatol."
+        },
+        {
+          "trust": 40,
+          "text": "A sün egyre több időt tölt a környezet felfedezésével."
+        },
+        {
+          "trust": 60,
+          "text": "Sok érdekes sünszokást sikerült megfigyelned!"
+        },
+        {
+          "trust": 80,
+          "text": "Már igazán jól ismered ennek a kis éjszakai felfedezőnek a szokásait."
+        }
+      ],
+      "facts": [
+        "A sünök többsége főként éjszaka aktív.",
+        "A sünök tüskéi módosult szőrszálak.",
+        "Sok sünfaj rovarokat és más apró gerincteleneket fogyaszt."
+      ]
+    },
+    {
+      "species": "otter",
+      "personality": "Játékos, ügyes és kíváncsi",
+      "levels": [
+        {
+          "trust": 0,
+          "text": "A vidra játékosan úszik a vízben."
+        },
+        {
+          "trust": 20,
+          "text": "A vidra kíváncsian figyeli a víz felszínét."
+        },
+        {
+          "trust": 40,
+          "text": "Egyre több különleges vidraviselkedést figyelhetsz meg."
+        },
+        {
+          "trust": 60,
+          "text": "A vidra ügyes mozdulatai már ismerősek számodra."
+        },
+        {
+          "trust": 80,
+          "text": "Már sok mindent megtudtál erről a különleges vízi emlősről!"
+        }
+      ],
+      "facts": [
+        "A vidrák a menyétfélék családjába tartoznak.",
+        "Sok vidrafaj kiváló úszó.",
+        "A vidrák táplálékának jelentős részét halak és más vízi állatok alkothatják."
+      ]
+    },
+    {
+      "species": "default",
+      "personality": "Felfedezésre váró egyedi személyiség",
+      "levels": [
+        {
+          "trust": 0,
+          "text": "Figyeld meg alaposan ezt az állatot!"
+        },
+        {
+          "trust": 20,
+          "text": "Már egyre többet tudsz róla."
+        },
+        {
+          "trust": 40,
+          "text": "Újabb érdekes szokásait ismerheted meg."
+        },
+        {
+          "trust": 60,
+          "text": "Egyre jobban megismered ezt a fajt."
+        },
+        {
+          "trust": 80,
+          "text": "Különleges megfigyelővé váltál!"
+        }
+      ],
+      "facts": [
+        "Minden állatnak fontos szerepe van az ökoszisztémában."
+      ]
+    }
+  ]
+}

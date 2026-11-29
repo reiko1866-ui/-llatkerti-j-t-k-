@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+<defs>
+  <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffbd62"/>
+    <stop offset=".45" stop-color="#e87927"/>
+    <stop offset="1" stop-color="#a83c19"/>
+  </linearGradient>
+  <linearGradient id="tail" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f9a044"/>
+    <stop offset=".65" stop-color="#c65320"/>
+    <stop offset="1" stop-color="#fff0d9"/>
+  </linearGradient>
+  <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fffaf0"/>
+    <stop offset="1" stop-color="#e8d5b9"/>
+  </linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="5"/>
+  </filter>
+</defs>
+
+<!-- Talajárnyék -->
+<ellipse cx="198" cy="458" rx="125" ry="15" fill="#241b16" opacity=".22" filter="url(#shadow)"/>
+
+<!-- Bozontos farok -->
+<path d="M235 344 C300 302 370 329 370 385 C370 440 319 462 270 428 C244 410 220 393 190 400 C202 373 216 355 235 344Z" fill="url(#tail)"/>
+<path d="M354 398 C337 447 289 453 258 420 C288 431 314 415 318 389 C324 368 348 374 354 398Z" fill="url(#cream)"/>
+<path d="M249 354 C293 328 331 346 344 373" fill="none" stroke="#ffbf70" stroke-width="8" opacity=".5"/>
+
+<!-- Hátsó test -->
+<path d="M111 275 C75 307 72 369 104 415 C126 449 184 455 222 424 C260 394 273 335 242 291Z" fill="url(#orange)"/>
+
+<!-- Mellkas -->
+<path d="M155 279 C124 315 126 378 151 423 C167 448 210 442 226 413 C246 373 230 313 207 280Z" fill="url(#cream)"/>
+
+<!-- Lábak -->
+<path d="M113 383 C91 405 91 437 111 451 L160 451 C170 435 157 410 151 386Z" fill="#b84d20"/>
+<path d="M198 386 C186 411 187 437 202 451 L250 451 C260 429 247 404 235 383Z" fill="#9d3e1b"/>
+<path d="M105 439 Q130 429 159 441 L158 457 L105 457 Q95 449 105 439Z" fill="#30231e"/>
+<path d="M199 439 Q224 429 253 441 L258 457 L202 457 Q191 449 199 439Z" fill="#30231e"/>
+
+<!-- Nyak és fej -->
+<path d="M117 167 C91 197 98 273 139 310 C169 340 226 324 256 289 C282 258 279 197 248 168Z" fill="url(#orange)"/>
+
+<!-- Fülek -->
+<path d="M111 151 L92 28 Q91 14 105 25 L176 113Z" fill="#d96825"/>
+<path d="M117 104 L105 46 L146 107Z" fill="#51271f"/>
+<path d="M220 112 L293 25 Q305 12 304 31 L283 159Z" fill="#d96825"/>
+<path d="M253 105 L293 47 L274 126Z" fill="#51271f"/>
+
+<!-- Arc -->
+<path d="M108 151 C126 102 235 99 268 153 C291 201 262 267 201 283 C142 280 92 218 108 151Z" fill="url(#orange)"/>
+
+<!-- Fehér pofák -->
+<path d="M112 190 C120 234 155 262 192 267 C163 285 119 257 104 223Z" fill="url(#cream)"/>
+<path d="M268 190 C258 234 226 262 192 267 C221 285 260 257 276 223Z" fill="url(#cream)"/>
+
+<!-- Homlok -->
+<path d="M159 130 Q194 111 227 131 Q214 162 193 181 Q171 159 159 130Z" fill="#f59a43" opacity=".8"/>
+
+<!-- Szemek -->
+<path d="M133 174 Q151 158 170 174 Q154 192 137 183Z" fill="#38231d"/>
+<path d="M215 174 Q234 158 252 174 Q246 192 225 183Z" fill="#38231d"/>
+<ellipse cx="153" cy="175" rx="4" ry="7" fill="#fff"/>
+<ellipse cx="234" cy="175" rx="4" ry="7" fill="#fff"/>
+
+<!-- Orr és pofa -->
+<path d="M179 226 Q194 214 208 226 Q194 244 179 226Z" fill="#30201d"/>
+<path d="M193 240 Q187 253 174 255 M193 240 Q201 253 215 255" fill="none" stroke="#74412d" stroke-width="3" stroke-linecap="round"/>
+
+<!-- Bunda részletei -->
+<g fill="none" stroke="#ffcb82" stroke-width="3" opacity=".65" stroke-linecap="round">
+  <path d="M125 292 Q112 330 130 354"/>
+  <path d="M145 309 Q135 351 151 378"/>
+  <path d="M241 293 Q260 325 246 355"/>
+  <path d="M222 310 Q240 348 220 378"/>
+  <path d="M145 118 Q160 109 173 116"/>
+  <path d="M213 116 Q231 108 247 121"/>
+</g>
+
+</svg>

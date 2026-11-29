@@ -1,0 +1,34 @@
+window.VadlesoNotice = {
+  show(message) {
+    let notice = document.getElementById("discovery-notice");
+
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.id = "discovery-notice";
+      notice.setAttribute("role", "status");
+      notice.style.cssText = `
+        position: relative;
+        margin: 14px 0;
+        padding: 16px;
+        border: 2px solid #b9c98d;
+        border-radius: 16px;
+        background: linear-gradient(145deg, #315c3c, #1d3d2c);
+        color: #fff4d5;
+        text-align: center;
+        font-weight: bold;
+        box-shadow: 0 5px 16px rgba(0,0,0,.22);
+      `;
+
+      const exploreView = document.getElementById("explore-view");
+      if (exploreView) {
+        const map = document.getElementById("map");
+        if (map) map.insertAdjacentElement("afterend", notice);
+        else exploreView.appendChild(notice);
+      }
+    }
+
+    notice.textContent = message;
+  }
+};
+
+console.log("Vadleső felfedezési értesítő betöltve.");

@@ -1,6 +1,5 @@
 let vadlesoMap = null;
 let playerMarker = null;
-let foxMarker = null;
 let accuracyCircle = null;
 
 window.initVadlesoMap = function () {
@@ -8,7 +7,9 @@ window.initVadlesoMap = function () {
   const message = document.getElementById("location-message");
 
   if (!mapElement || typeof L === "undefined") {
-    message.textContent = "HIBA: A térkép vagy a Leaflet nem töltődött be.";
+    if (message) {
+      message.textContent = "HIBA: A térkép vagy a Leaflet nem töltődött be.";
+    }
     return;
   }
 
@@ -16,7 +17,7 @@ window.initVadlesoMap = function () {
     vadlesoMap = L.map("map").setView([47.1625, 19.5033], 7);
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: '&copy; OpenStreetMap',
+      attribution: "&copy; OpenStreetMap",
       maxZoom: 19
     }).addTo(vadlesoMap);
   }
@@ -24,44 +25,20 @@ window.initVadlesoMap = function () {
   setTimeout(() => vadlesoMap.invalidateSize(), 300);
 };
 
-function addFoxTestMarker(lat, lon) {
-  if (foxMarker) {
-    vadlesoMap.removeLayer(foxMarker);
-  }
-
-  const foxIcon = L.divIcon({
-    className: "vadleso-animal-icon",
-    html: '<div style="font-size:32px;text-align:center;">🦊</div>',
-    iconSize: [40, 40],
-    iconAnchor: [20, 20]
-  });
-
-  foxMarker = L.marker([lat + 0.0015, lon + 0.0015], {
-    icon: foxIcon
-  }).addTo(vadlesoMap);
-
-  foxMarker.bindPopup(`
-    <div style="min-width:190px;">
-      <h3>🦊 Vörös róka</h3>
-      <p><strong>Ritkaság:</strong> Gyakori</p>
-      <p>A vörös róka ügyes, alkalmazkodó ragadozó. Főként alkonyatkor és éjszaka aktív.</p>
-      <p><em>Ez egy próba-jelölő, nem valódi állatészlelés.</em></p>
-    </div>
-  `);
-}
-
-document.getElementById("locate-button").addEventListener("click", async function () {
+window.locateVadlesoPlayer = async function () {
   const message = document.getElementById("location-message");
 
-  message.textContent = "1/5 – A GPS-rendszer ellenőrzése...";
+  if (!message) return;
+
+  message.textContent = "A telefon helyzetének meghatározása...";
 
   if (!window.isSecureContext) {
-    message.textContent = "HIBA: A weboldal nem biztonságos környezetben fut. Használd a telefonon a localhost címet!";
+    message.textContent = "A helymeghatározáshoz biztonságos kapcsolat szükséges. Használd a localhost címet!";
     return;
   }
 
-  if (!("geolocation" in navigator)) {
-    message.textContent = "HIBA: A böngésző nem biztosít helymeghatározási funkciót.";
+  if (!navigator.geolocation) {
+    message.textContent = "Ez a böngésző nem támogatja a helymeghatározást.";
     return;
   }
 
@@ -69,52 +46,27 @@ document.getElementById("locate-button").addEventListener("click", async functio
     window.initVadlesoMap();
   }
 
-  if (navigator.permissions && navigator.permissions.query) {
-    try {
-      const permission = await navigator.permissions.query({
-        name: "geolocation"
-      });
-
-      message.textContent = "2/5 – Böngészőengedély állapota: " + permission.state;
-    } catch (error) {
-      message.textContent = "2/5 – Az engedélyállapot nem kérdezhető le. GPS-kérés indul...";
-    }
-  } else {
-    message.textContent = "2/5 – Engedélyállapot ellenőrzése nem támogatott. GPS-kérés indul...";
-  }
-
-  message.textContent += " Helyzet lekérése...";
-
-  let finished = false;
-
-  const watchdog = setTimeout(() => {
-    if (!finished) {
-      message.textContent =
-        "3/5 – A böngésző még nem válaszolt. A GPS-kérés folyamatban lehet.";
-    }
-  }, 10000);
+  message.textContent = "Helyengedély kérése, illetve GPS-helyzet lekérése...";
 
   navigator.geolocation.getCurrentPosition(
     function (position) {
-      finished = true;
-      clearTimeout(watchdog);
-
       const lat = position.coords.latitude;
       const lon = position.coords.longitude;
       const accuracy = Math.round(position.coords.accuracy);
 
-      if (playerMarker) {
-        vadlesoMap.removeLayer(playerMarker);
-      }
+      if (playerMarker) vadlesoMap.removeLayer(playerMarker);
+      if (accuracyCircle) vadlesoMap.removeLayer(accuracyCircle);
 
-      playerMarker = L.marker([lat, lon])
+      playerMarker = L.marker([lat, lon], {
+        icon: L.divIcon({
+          className: "vadleso-player-icon",
+          html: '<div class="player-location-pin">🧭</div>',
+          iconSize: [46, 46],
+          iconAnchor: [23, 23]
+        })
+      })
         .addTo(vadlesoMap)
-        .bindPopup("📍 Itt vagy most!")
-        .openPopup();
-
-      if (accuracyCircle) {
-        vadlesoMap.removeLayer(accuracyCircle);
-      }
+        .bindPopup("🌿 Itt vagy most, felfedező!");
 
       accuracyCircle = L.circle([lat, lon], {
         radius: accuracy,
@@ -122,20 +74,34 @@ document.getElementById("locate-button").addEventListener("click", async functio
       }).addTo(vadlesoMap);
 
       vadlesoMap.setView([lat, lon], 16);
-
-      addFoxTestMarker(lat, lon);
+      playerMarker.openPopup();
 
       message.textContent =
-        "SIKER! A telefon helyzete megérkezett. Pontosság: körülbelül " +
-        accuracy + " méter. A róka próba-jelölője is megjelent!";
+        "Sikeres helymeghatározás! Pontosság: körülbelül " +
+        accuracy + " méter.";
+
+      if (window.VadlesoSpots && window.VadlesoNotice) {
+        window.VadlesoSpots.checkNearby(lat, lon).then(nearby => {
+          if (nearby.length > 0) {
+            window.VadlesoNotice.showNearby(nearby[0]);
+          } else {
+            window.VadlesoNotice.show(
+              "🧭 A környék ellenőrizve. Itt még nincs nyilvántartott felfedezőhely."
+            );
+          }
+        });
+      }
     },
 
     function (error) {
-      finished = true;
-      clearTimeout(watchdog);
+      const messages = {
+        1: "A helymeghatározási engedélyt nem adtad meg.",
+        2: "A telefon helyzete jelenleg nem határozható meg.",
+        3: "A helymeghatározás túllépte az időkorlátot."
+      };
 
       message.textContent =
-        "GPS-HIBA – Kód: " + error.code + " – " + error.message;
+        "GPS-hiba: " + (messages[error.code] || error.message);
     },
 
     {
@@ -144,4 +110,12 @@ document.getElementById("locate-button").addEventListener("click", async functio
       maximumAge: 0
     }
   );
-});
+};
+
+const locateButton = document.getElementById("locate-button");
+
+if (locateButton) {
+  locateButton.addEventListener("click", function () {
+    window.locateVadlesoPlayer();
+  });
+}

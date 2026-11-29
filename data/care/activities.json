@@ -1,0 +1,38 @@
+{
+  "activities": [
+    {
+      "id": "observe",
+      "name": "Megfigyelés",
+      "icon": "👀",
+      "trustReward": 5,
+      "description": "Figyeld meg az állat természetes viselkedését."
+    },
+    {
+      "id": "care",
+      "name": "Gondoskodás",
+      "icon": "🌿",
+      "trustReward": 5,
+      "description": "Válassz az állat fajához illő virtuális gondoskodási lehetőséget."
+    },
+    {
+      "id": "play",
+      "name": "Játék",
+      "icon": "🎾",
+      "trustReward": 8,
+      "description": "Játssz egy, az állat természetéhez illő játékot."
+    },
+    {
+      "id": "talk",
+      "name": "Beszélgetés",
+      "icon": "💬",
+      "trustReward": 4,
+      "description": "Ismerd meg az állat szokásait és személyiségét."
+    }
+  ],
+  "speciesActivities": {
+    "red-fox": ["observe", "care", "play", "talk"],
+    "hedgehog": ["observe", "care", "play", "talk"],
+    "otter": ["observe", "care", "play", "talk"],
+    "default": ["observe", "care", "play", "talk"]
+  }
+}

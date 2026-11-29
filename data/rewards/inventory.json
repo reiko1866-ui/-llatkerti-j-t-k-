@@ -1,0 +1,70 @@
+{
+  "inventory": {
+    "foods": [],
+    "careItems": [],
+    "specialItems": []
+  },
+  "items": [
+    {
+      "id": "fox-fruit",
+      "name": "Erdei gyümölcsök",
+      "icon": "🫐",
+      "type": "food",
+      "species": [
+        "red-fox"
+      ],
+      "quantity": 0
+    },
+    {
+      "id": "fox-egg",
+      "name": "Tojás",
+      "icon": "🥚",
+      "type": "food",
+      "species": [
+        "red-fox"
+      ],
+      "quantity": 0
+    },
+    {
+      "id": "hedgehog-insects",
+      "name": "Rovarok",
+      "icon": "🪲",
+      "type": "food",
+      "species": [
+        "hedgehog"
+      ],
+      "quantity": 0
+    },
+    {
+      "id": "otter-fish",
+      "name": "Hal",
+      "icon": "🐟",
+      "type": "food",
+      "species": [
+        "otter"
+      ],
+      "quantity": 0
+    },
+    {
+      "id": "observation-notebook",
+      "name": "Megfigyelőfüzet",
+      "icon": "📓",
+      "type": "careItem",
+      "quantity": 0
+    },
+    {
+      "id": "forest-badge",
+      "name": "Erdőjáró jelvény",
+      "icon": "🏅",
+      "type": "specialItem",
+      "quantity": 0
+    },
+    {
+      "id": "care-kit",
+      "name": "Gondozási csomag",
+      "icon": "🎒",
+      "type": "careItem",
+      "quantity": 0
+    }
+  ]
+}

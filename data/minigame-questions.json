@@ -1,0 +1,18 @@
+{
+  "questions": [
+    {
+      "id": "fox-habitat-001",
+      "type": "quiz",
+      "speciesId": "red-fox",
+      "rarity": "common",
+      "question": "Melyik élőhelyen találkozhatunk gyakran vörös rókával?",
+      "answers": [
+        "Erdők szélén és mezőkön",
+        "Csak a sarkvidéki jégmezőkön",
+        "Kizárólag a nyílt tengeren"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A vörös róka sokféle élőhelyhez alkalmazkodik, például erdőkhöz, mezőkhöz és városok környékéhez."
+    }
+  ]
+}

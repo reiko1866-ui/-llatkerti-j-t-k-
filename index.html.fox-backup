@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173d2b">
+  <title>Vadleső</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+  <main id="start-screen" class="start-screen">
+    <button id="start-button" class="start-button" aria-label="Kaland indul">
+      <picture class="start-picture">
+        <source media="(orientation: portrait)" srcset="assets/images/start-portrait.jpg">
+        <img class="start-image" src="assets/images/start.png" alt="Vadleső – Kaland indul">
+      </picture>
+    </button>
+  </main>
+
+  <main id="game-screen" class="game-screen hidden">
+    <header class="game-header">
+      <div class="brand">🌿 VADLESŐ</div>
+      <div class="subtitle">Fedezd fel a természet titkait!</div>
+    </header>
+
+    <section id="home-view" class="view">
+      <h1>Üdvözöl a természet!</h1>
+      <p class="intro">Induljon a felfedezés! Vajon milyen állatokkal találkozol?</p>
+
+      <div class="menu-grid">
+        <button class="menu-card" data-view="explore">
+          <span class="menu-icon">🧭</span>
+          <strong>Felfedezés</strong>
+          <small>Indulj kalandra!</small>
+        </button>
+        <button class="menu-card" data-view="collection">
+          <span class="menu-icon">📖</span>
+          <strong>Gyűjtemény</strong>
+          <small>Saját felfedezéseid</small>
+        </button>
+        <button class="menu-card" data-view="encyclopedia">
+          <span class="menu-icon">🦉</span>
+          <strong>Állatlexikon</strong>
+          <small>Ismerd meg az állatokat!</small>
+        </button>
+        <button class="menu-card" data-view="missions">
+          <span class="menu-icon">🏕️</span>
+          <strong>Küldetések</strong>
+          <small>Új kihívások várnak</small>
+        </button>
+        <button class="menu-card" data-view="settings">
+          <span class="menu-icon">⚙️</span>
+          <strong>Beállítások</strong>
+          <small>Játék testreszabása</small>
+        </button>
+      </div>
+    </section>
+
+    <section id="explore-view" class="view hidden">
+      <h1>🧭 Felfedezőtérkép</h1>
+      <p class="intro">Nézz körül a természetben, és fedezd fel a környékedet!</p>
+      <div id="map"></div>
+      <button id="locate-button" class="action-button">📍 Mutasd a helyzetemet</button>
+      <p id="location-message" class="location-message">A térkép használatra kész. A helyzeted megjelenítéséhez engedélyezd a helyhozzáférést.</p>
+
+      <div id="camera-panel" class="camera-panel hidden">
+        <h2>🦊 Találkozás a rókával</h2>
+        <p>Figyeld meg a rókát a kameraképen!</p>
+        <div class="camera-stage">
+          <video id="camera-video" autoplay playsinline muted></video>
+          <div id="fox-overlay" aria-label="Virtuális róka">🦊</div>
+        </div>
+        <button id="take-photo-button" class="action-button hidden">📸 Fénykép készítése</button>
+        <canvas id="photo-canvas" class="hidden"></canvas>
+        <img id="photo-preview" class="photo-preview hidden" alt="Az elkészített rókás próbakép">
+        <button id="discover-fox-button" class="action-button hidden">❤️ Felfedezem a rókát</button>
+        <button id="close-camera-button" class="action-button">Kamera bezárása</button>
+        <p id="camera-message" class="location-message">A kamera még nem aktív.</p>
+      </div>
+    </section>
+
+    <section id="collection-view" class="view hidden">
+      <h1>📖 Saját gyűjtemény</h1>
+      <div class="feature-panel">
+        <div class="large-icon">🍃</div>
+        <h2>Még nincs felfedezett állatod</h2>
+        <p>A kalandod most kezdődik! Az első megfigyelt állatod itt fog megjelenni.</p>
+        <p class="collection-count">Felfedezett állatok: <strong id="animal-count">0</strong></p>
+      </div>
+    </section>
+
+    <section id="encyclopedia-view" class="view hidden">
+      <h1>🦉 Állatlexikon</h1>
+      <div class="feature-panel">
+        <div class="large-icon">📚</div>
+        <h2>A természet tudástára</h2>
+        <p>Itt találod majd az állatok fajleírásait, élőhelyeit és érdekes tulajdonságait.</p>
+        <p class="coming-soon">Az állatlexikon készül.</p>
+      </div>
+    </section>
+
+    <section id="missions-view" class="view hidden">
+      <h1>🏕️ Küldetések</h1>
+      <div class="feature-panel">
+        <div class="large-icon">🌍</div>
+        <h2>Várnak a kihívások!</h2>
+        <p>Természetvédelmi feladatok, megfigyelések és izgalmas expedíciók várnak majd rád.</p>
+        <p class="coming-soon">A küldetések hamarosan érkeznek.</p>
+      </div>
+    </section>
+
+    <section id="settings-view" class="view hidden">
+      <h1>⚙️ Beállítások</h1>
+      <div class="feature-panel">
+        <h2>Játékbeállítások</h2>
+        <label class="setting-row">
+          <span>Hangok</span>
+          <input type="checkbox" id="sound-toggle" checked>
+        </label>
+      </div>
+    </section>
+
+    <button id="back-button" class="back-button hidden">← Vissza a főmenübe</button>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/map.js?v=20261127-3"></script>
+  <script src="js/camera.js?v=20261127-4"></script>
+</body>
+</html>

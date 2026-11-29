@@ -1,0 +1,109 @@
+let vadlesoMap = null;
+let playerMarker = null;
+let accuracyCircle = null;
+
+window.initVadlesoMap = function () {
+  const mapElement = document.getElementById("map");
+  const message = document.getElementById("location-message");
+
+  if (!mapElement || typeof L === "undefined") {
+    if (message) {
+      message.textContent = "HIBA: A térkép vagy a Leaflet nem töltődött be.";
+    }
+    return;
+  }
+
+  if (!vadlesoMap) {
+    vadlesoMap = L.map("map").setView([47.1625, 19.5033], 7);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap",
+      maxZoom: 19
+    }).addTo(vadlesoMap);
+  }
+
+  setTimeout(() => vadlesoMap.invalidateSize(), 300);
+};
+
+window.locateVadlesoPlayer = async function () {
+  const message = document.getElementById("location-message");
+
+  if (!message) return;
+
+  message.textContent = "A telefon helyzetének meghatározása...";
+
+  if (!window.isSecureContext) {
+    message.textContent = "A helymeghatározáshoz biztonságos kapcsolat szükséges. Használd a localhost címet!";
+    return;
+  }
+
+  if (!navigator.geolocation) {
+    message.textContent = "Ez a böngésző nem támogatja a helymeghatározást.";
+    return;
+  }
+
+  if (!vadlesoMap) {
+    window.initVadlesoMap();
+  }
+
+  message.textContent = "Helyengedély kérése, illetve GPS-helyzet lekérése...";
+
+  navigator.geolocation.getCurrentPosition(
+    function (position) {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+      const accuracy = Math.round(position.coords.accuracy);
+
+      if (playerMarker) vadlesoMap.removeLayer(playerMarker);
+      if (accuracyCircle) vadlesoMap.removeLayer(accuracyCircle);
+
+      playerMarker = L.marker([lat, lon], {
+        icon: L.divIcon({
+          className: "vadleso-player-icon",
+          html: '<div class="player-location-pin">🧭</div>',
+          iconSize: [46, 46],
+          iconAnchor: [23, 23]
+        })
+      })
+        .addTo(vadlesoMap)
+        .bindPopup("🌿 Itt vagy most, felfedező!");
+
+      accuracyCircle = L.circle([lat, lon], {
+        radius: accuracy,
+        color: "#2b8a3e"
+      }).addTo(vadlesoMap);
+
+      vadlesoMap.setView([lat, lon], 16);
+      playerMarker.openPopup();
+
+      message.textContent =
+        "Sikeres helymeghatározás! Pontosság: körülbelül " +
+        accuracy + " méter.";
+    },
+
+    function (error) {
+      const messages = {
+        1: "A helymeghatározási engedélyt nem adtad meg.",
+        2: "A telefon helyzete jelenleg nem határozható meg.",
+        3: "A helymeghatározás túllépte az időkorlátot."
+      };
+
+      message.textContent =
+        "GPS-hiba: " + (messages[error.code] || error.message);
+    },
+
+    {
+      enableHighAccuracy: true,
+      timeout: 60000,
+      maximumAge: 0
+    }
+  );
+};
+
+const locateButton = document.getElementById("locate-button");
+
+if (locateButton) {
+  locateButton.addEventListener("click", function () {
+    window.locateVadlesoPlayer();
+  });
+}

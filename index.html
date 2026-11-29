@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  }
+}
+</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#173d2b">
@@ -40,6 +47,11 @@
           <strong>Gyűjtemény</strong>
           <small>Saját felfedezéseid</small>
         </button>
+        <button class="menu-card" data-view="animal-care">
+          <span class="menu-icon">🐾</span>
+          <strong>Állatnevelés</strong>
+          <small>Gondoskodj felfedezett állataidról</small>
+        </button>
         <button class="menu-card" data-view="encyclopedia">
           <span class="menu-icon">🦉</span>
           <strong>Állatlexikon</strong>
@@ -49,6 +61,11 @@
           <span class="menu-icon">🏕️</span>
           <strong>Küldetések</strong>
           <small>Új kihívások várnak</small>
+        </button>
+        <button class="menu-card" data-view="inventory">
+          <span class="menu-icon">🎒</span>
+          <strong>Készlet</strong>
+          <small>Összegyűjtött tárgyaid és jutalmaid</small>
         </button>
         <button class="menu-card" data-view="settings">
           <span class="menu-icon">⚙️</span>
@@ -64,6 +81,7 @@
       <div id="map"></div>
       <button id="locate-button" class="action-button">📍 Mutasd a helyzetemet</button>
       <p id="location-message" class="location-message">A térkép használatra kész. A helyzeted megjelenítéséhez engedélyezd a helyhozzáférést.</p>
+
     </section>
 
     <section id="collection-view" class="view hidden">
@@ -76,6 +94,21 @@
       </div>
     </section>
 
+    <section id="animal-care-view" class="view hidden">
+      <h1>🐾 Saját állatbarátaid</h1>
+      <p class="intro">Ismerd meg közelebbről kedvenc felfedezett állataidat!</p>
+
+      <div id="care-animal-list" class="care-animal-list">
+        <div class="feature-panel">
+          <div class="large-icon">🌿</div>
+          <h2>Még nincs gondozható állatod</h2>
+          <p>Fedezz fel állatokat a természetben, majd jelöld őket kedvencnek, hogy gondoskodhass róluk!</p>
+        </div>
+      </div>
+
+      <div id="care-animal-profile" class="care-animal-profile hidden"></div>
+    </section>
+
     <section id="encyclopedia-view" class="view hidden">
       <h1>🦉 Állatlexikon</h1>
       <div class="feature-panel">
@@ -86,13 +119,19 @@
       </div>
     </section>
 
+    <section id="inventory-view" class="view hidden">
+      <h1>🎒 Saját készlet</h1>
+      <p class="intro">Itt találod az összegyűjtött élelmeket, gondozási eszközöket és különleges jutalmakat.</p>
+      <div id="inventory-list" class="care-animal-list">
+        <div class="feature-panel">A készlet betöltése...</div>
+      </div>
+    </section>
+
     <section id="missions-view" class="view hidden">
       <h1>🏕️ Küldetések</h1>
-      <div class="feature-panel">
-        <div class="large-icon">🌍</div>
-        <h2>Várnak a kihívások!</h2>
-        <p>Természetvédelmi feladatok, megfigyelések és izgalmas expedíciók várnak majd rád.</p>
-        <p class="coming-soon">A küldetések hamarosan érkeznek.</p>
+      <p class="intro">Teljesíts természetismereti kihívásokat, és gyűjts jutalmakat!</p>
+      <div id="mission-list" class="care-animal-list">
+        <div class="feature-panel">A küldetések betöltése...</div>
       </div>
     </section>
 
@@ -111,7 +150,15 @@
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="js/game.js"></script>
+  <script src="js/discovery.js"></script>
+    <script src="js/discovery-spots.js"></script>
+    <script src="js/discovery-notice.js"></script>
+    <script src="js/minigames/quiz.js"></script>
+    <script src="js/minigames/engine.js"></script>
+    <script src="js/inventory.js?v=20261129-1"></script>
+<script src="js/animal-care.js"></script>
+    <script src="js/missions/missions.js"></script>\n    <script src="js/game.js"></script>
   <script src="js/map.js?v=20261127-3"></script>
+  <script src="js/audio.js?v=20261128-3"></script>
 </body>
 </html>

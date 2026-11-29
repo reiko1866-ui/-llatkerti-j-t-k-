@@ -1,0 +1,68 @@
+{
+  "system": {
+    "enabled": true,
+    "dailyPenalty": false,
+    "hungerPenalty": false,
+    "favoriteAnimalsOnly": true,
+    "optionalNaming": true,
+    "preserveProgressWhenUnfavorited": true,
+    "multipleFavoritesAllowed": true
+  },
+  "progression": {
+    "trustMax": 100,
+    "levels": [
+      {
+        "level": 1,
+        "name": "Ismerkedés",
+        "trustRequired": 0
+      },
+      {
+        "level": 2,
+        "name": "Kezdődő bizalom",
+        "trustRequired": 20
+      },
+      {
+        "level": 3,
+        "name": "Barátság",
+        "trustRequired": 40
+      },
+      {
+        "level": 4,
+        "name": "Erős kötődés",
+        "trustRequired": 60
+      },
+      {
+        "level": 5,
+        "name": "Különleges kapcsolat",
+        "trustRequired": 80
+      }
+    ]
+  },
+  "activities": [
+    {
+      "id": "observe",
+      "name": "Megfigyelés",
+      "icon": "👀",
+      "enabled": true
+    },
+    {
+      "id": "care",
+      "name": "Gondoskodás",
+      "icon": "🌿",
+      "enabled": true
+    },
+    {
+      "id": "play",
+      "name": "Játék",
+      "icon": "🎾",
+      "enabled": true
+    },
+    {
+      "id": "talk",
+      "name": "Beszélgetés",
+      "icon": "💬",
+      "enabled": true
+    }
+  ],
+  "species": {}
+}

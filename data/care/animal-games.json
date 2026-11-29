@@ -1,0 +1,36 @@
+{
+  "games": [
+    {
+      "id": "fox-scent-trail",
+      "species": "red-fox",
+      "name": "Szagnyomok követése",
+      "icon": "🦊",
+      "description": "Kövesd a megfelelő nyomot, és találd meg az erdei rejtekhelyet!",
+      "type": "pattern"
+    },
+    {
+      "id": "hedgehog-search",
+      "species": "hedgehog",
+      "name": "Rejtett kincsek",
+      "icon": "🦔",
+      "description": "Találd meg, hol rejtőznek az erdei apróságok!",
+      "type": "memory"
+    },
+    {
+      "id": "otter-water-play",
+      "species": "otter",
+      "name": "Vidra ügyességi próba",
+      "icon": "🦦",
+      "description": "Segíts a vidrának végigmenni a játékos vízi pályán!",
+      "type": "skill"
+    },
+    {
+      "id": "general-nature-game",
+      "species": "default",
+      "name": "Természetfigyelő játék",
+      "icon": "🌿",
+      "description": "Oldj meg egy rövid természetismereti kihívást!",
+      "type": "quiz"
+    }
+  ]
+}

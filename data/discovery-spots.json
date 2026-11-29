@@ -1,0 +1,31 @@
+{
+  "discoveryRadiusMeters": 250,
+  "locationTypes": [
+    {
+      "id": "forest_hide",
+      "name": "Erdei megfigyelőles",
+      "icon": "🛖"
+    },
+    {
+      "id": "lake",
+      "name": "Tópart",
+      "icon": "🏞️"
+    },
+    {
+      "id": "waterfall",
+      "name": "Vízesés",
+      "icon": "💧"
+    },
+    {
+      "id": "meadow",
+      "name": "Erdei tisztás",
+      "icon": "🌼"
+    },
+    {
+      "id": "mountain",
+      "name": "Hegyi megfigyelőpont",
+      "icon": "⛰️"
+    }
+  ],
+  "locations": []
+}
