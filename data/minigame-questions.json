@@ -13,6 +13,20 @@
       ],
       "correctAnswer": 0,
       "explanation": "A vörös róka sokféle élőhelyhez alkalmazkodik, például erdőkhöz, mezőkhöz és városok környékéhez."
+    },
+    {
+      "id": "frog-habitat-001",
+      "type": "quiz",
+      "speciesId": "rana-dalmatina",
+      "rarity": "uncommon",
+      "question": "Milyen környezetben találkozhatunk az erdei békával?",
+      "answers": [
+        "Nedves erdőkben és patakok közelében",
+        "Forró sivatagok homokjában",
+        "Nyílt tengerek mélyén"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Az erdei béka nedves erdőkben, ligetekben és vízhez közeli élőhelyeken is előfordul."
     }
   ]
 }

@@ -65,6 +65,16 @@
       "icon": "🎒",
       "type": "careItem",
       "quantity": 0
+    },
+    {
+      "id": "frog-insects",
+      "name": "Virtuális rovarok",
+      "icon": "🦗",
+      "type": "food",
+      "species": [
+        "rana-dalmatina"
+      ],
+      "quantity": 0
     }
   ]
 }

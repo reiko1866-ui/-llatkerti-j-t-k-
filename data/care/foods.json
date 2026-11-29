@@ -4,29 +4,46 @@
       "id": "fox-fruit",
       "name": "Erdei gyümölcsök",
       "icon": "🫐",
-      "species": ["red-fox"],
+      "species": [
+        "red-fox"
+      ],
       "description": "A rókák változatos étrendjének egyik lehetséges része."
     },
     {
       "id": "fox-egg",
       "name": "Tojás",
       "icon": "🥚",
-      "species": ["red-fox"],
+      "species": [
+        "red-fox"
+      ],
       "description": "A róka mindenevő, alkalomadtán tojást is fogyaszt."
     },
     {
       "id": "hedgehog-insects",
       "name": "Rovarok",
       "icon": "🪲",
-      "species": ["hedgehog"],
+      "species": [
+        "hedgehog"
+      ],
       "description": "A sünök természetes táplálékának fontos részét alkotják."
     },
     {
       "id": "otter-fish",
       "name": "Hal",
       "icon": "🐟",
-      "species": ["otter"],
+      "species": [
+        "otter"
+      ],
       "description": "A vidrák étrendjében sok helyen fontos szerepet játszanak a halak."
+    },
+    {
+      "id": "frog-insects",
+      "name": "Virtuális rovarok",
+      "icon": "🦗",
+      "species": [
+        "rana-dalmatina"
+      ],
+      "description": "A játékban használható virtuális gondozási elem. A vadon élő békákat ne etesd!"
     }
   ]
 }

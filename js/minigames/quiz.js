@@ -16,32 +16,60 @@ window.VadlesoQuiz = {
   },
 
   async start(speciesId, onComplete) {
-    if (!await this.load()) return;
+    const fail = message => {
+      console.error(message);
+      if (onComplete) onComplete(false, { error: message });
+    };
+
+    if (!await this.load()) {
+      fail("Nem sikerült betölteni a kvízkérdéseket.");
+      return false;
+    }
 
     const available = this.questions.filter(
       question => !speciesId || question.speciesId === speciesId
     );
 
     if (!available.length) {
-      console.warn("Ehhez az állathoz még nincs kvízkérdés.");
-      return;
+      fail("Ehhez az állathoz még nincs elérhető kihívás.");
+      return false;
+    }
+
+    if (!window.VadlesoMinigames) {
+      fail("A minijáték-motor nem töltődött be.");
+      return false;
     }
 
     const question = available[
       Math.floor(Math.random() * available.length)
     ];
 
-    window.VadlesoMinigames.start(question, (success, task) => {
-      if (success && task.explanation) {
-        const panel = document.getElementById("minigame-panel");
-        const explanation = document.createElement("p");
-        explanation.textContent = "📖 Tudtad? " + task.explanation;
-        explanation.style.cssText = "margin-top:16px;line-height:1.5;";
-        panel?.appendChild(explanation);
+    try {
+      const started = window.VadlesoMinigames.start(
+        question,
+        (success, task) => {
+          if (success && task.explanation) {
+            const panel = document.getElementById("minigame-panel");
+            const explanation = document.createElement("p");
+            explanation.textContent = "📖 Tudtad? " + task.explanation;
+            explanation.style.cssText = "margin-top:16px;line-height:1.5;";
+            panel?.appendChild(explanation);
+          }
+
+          if (onComplete) onComplete(success, task);
+        }
+      );
+
+      if (started !== true) {
+        fail("A kihívást nem sikerült elindítani.");
+        return false;
       }
 
-      if (onComplete) onComplete(success, task);
-    });
+      return true;
+    } catch (error) {
+      fail("Hiba történt a kihívás indításakor: " + error.message);
+      return false;
+    }
   }
 };
 

@@ -19,7 +19,18 @@ window.VadlesoSpots = {
 
     const radius = this.data.discoveryRadiusMeters || 250;
 
-    return this.data.locations
+    let customSpots = [];
+    try {
+      customSpots = JSON.parse(
+        localStorage.getItem("vadlesoCustomDiscoverySpots") || "[]"
+      );
+    } catch (error) {
+      customSpots = [];
+    }
+
+    const allSpots = [...this.data.locations, ...customSpots];
+
+    return allSpots
       .filter(place =>
         Number.isFinite(place.latitude) &&
         Number.isFinite(place.longitude)

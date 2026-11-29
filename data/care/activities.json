@@ -30,9 +30,35 @@
     }
   ],
   "speciesActivities": {
-    "red-fox": ["observe", "care", "play", "talk"],
-    "hedgehog": ["observe", "care", "play", "talk"],
-    "otter": ["observe", "care", "play", "talk"],
-    "default": ["observe", "care", "play", "talk"]
+    "red-fox": [
+      "observe",
+      "care",
+      "play",
+      "talk"
+    ],
+    "hedgehog": [
+      "observe",
+      "care",
+      "play",
+      "talk"
+    ],
+    "otter": [
+      "observe",
+      "care",
+      "play",
+      "talk"
+    ],
+    "default": [
+      "observe",
+      "care",
+      "play",
+      "talk"
+    ],
+    "rana-dalmatina": [
+      "observe",
+      "care",
+      "play",
+      "talk"
+    ]
   }
 }

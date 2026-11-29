@@ -52,6 +52,14 @@ window.locateVadlesoPlayer = async function () {
     function (position) {
       const lat = position.coords.latitude;
       const lon = position.coords.longitude;
+      window.VadlesoCurrentPosition = {
+        latitude: lat,
+        longitude: lon,
+        accuracy: position.coords.accuracy
+      };
+
+      const saveSpotButton = document.getElementById("save-test-spot-button");
+      if (saveSpotButton) saveSpotButton.disabled = false;
       const accuracy = Math.round(position.coords.accuracy);
 
       if (playerMarker) vadlesoMap.removeLayer(playerMarker);
@@ -117,5 +125,52 @@ const locateButton = document.getElementById("locate-button");
 if (locateButton) {
   locateButton.addEventListener("click", function () {
     window.locateVadlesoPlayer();
+  });
+}
+
+
+const saveTestSpotButton = document.getElementById("save-test-spot-button");
+
+if (saveTestSpotButton) {
+  saveTestSpotButton.addEventListener("click", function () {
+    const position = window.VadlesoCurrentPosition;
+
+    if (!position) {
+      alert("Először nyomd meg a Mutasd a helyzetemet gombot!");
+      return;
+    }
+
+    const confirmed = confirm(
+      "Elmented ezt a GPS-pontot Alsó-Tápió – erdei béka megfigyelőhelyként? A koordináták csak ezen a telefonon tárolódnak."
+    );
+
+    if (!confirmed) return;
+
+    let spots = [];
+    try {
+      spots = JSON.parse(
+        localStorage.getItem("vadlesoCustomDiscoverySpots") || "[]"
+      );
+    } catch (error) {
+      spots = [];
+    }
+
+    spots = spots.filter(spot => spot.id !== "also-tapio-frog-test");
+
+    spots.push({
+      id: "also-tapio-frog-test",
+      name: "Alsó-Tápió – erdei béka megfigyelőhely",
+      type: "stream",
+      speciesId: "rana-dalmatina",
+      latitude: position.latitude,
+      longitude: position.longitude
+    });
+
+    localStorage.setItem(
+      "vadlesoCustomDiscoverySpots",
+      JSON.stringify(spots)
+    );
+
+    alert("🐸 A patakparti teszthelyet elmentettük!");
   });
 }

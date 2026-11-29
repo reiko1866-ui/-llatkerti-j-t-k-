@@ -122,5 +122,35 @@
         "Minden állatnak fontos szerepe van az ökoszisztémában."
       ]
     }
-  ]
+  ],
+  "rana-dalmatina": {
+    "personality": "Éber, fürge és óvatos kis erdőlakó",
+    "dialogues": [
+      {
+        "trust": 0,
+        "text": "Brekeke! Még nem ismerlek. Inkább a biztonságos rejtekhelyem közelében maradok."
+      },
+      {
+        "trust": 20,
+        "text": "Már kezdem megszokni a jelenlétedet. Szeretek a nedves avarban pihenni."
+      },
+      {
+        "trust": 40,
+        "text": "Tudtad, hogy az erdei béka hosszú hátsó lábaival nagyokat tud ugrani?"
+      },
+      {
+        "trust": 60,
+        "text": "Eső után különösen jó felfedezni az erdő nedves zugait!"
+      },
+      {
+        "trust": 80,
+        "text": "Örülök, hogy ilyen figyelmesen megfigyelsz. A természetben mindig akad valami új!"
+      }
+    ],
+    "facts": [
+      "Az erdei béka tudományos neve Rana dalmatina.",
+      "Hosszú hátsó lábai segítik a nagy ugrásokban.",
+      "Szaporodásához vízre van szüksége, de ideje nagy részét szárazföldön tölti."
+    ]
+  }
 }

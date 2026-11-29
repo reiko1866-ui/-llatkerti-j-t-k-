@@ -5,12 +5,13 @@ window.VadlesoMinigames = {
   start(task, onComplete) {
     if (!task || !task.question || !Array.isArray(task.answers)) {
       console.error("Hibás minijáték-feladat.");
-      return;
+      return false;
     }
 
     this.currentTask = task;
     this.onComplete = onComplete || null;
     this.render();
+    return true;
   },
 
   render() {

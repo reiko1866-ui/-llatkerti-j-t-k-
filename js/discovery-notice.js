@@ -73,6 +73,58 @@ window.VadlesoNotice = {
             button.textContent = "✨ Sikeres kihívás!";
 
             const speciesId = place.speciesId || null;
+
+            // Sikeres felfedezés: az állat mentése a gyűjteménybe
+            if (speciesId) {
+              let animals = [];
+              try {
+                animals = JSON.parse(
+                  localStorage.getItem("vadlesoAnimals") || "[]"
+                );
+              } catch (error) {
+                animals = [];
+              }
+
+              if (!animals.some(animal => animal.id === speciesId)) {
+                let animalData = null;
+
+                if (
+                  speciesId === "rana-dalmatina" &&
+                  window.VadlesoAnimalDatabase
+                ) {
+                  animalData = await window.VadlesoAnimalDatabase.lookup(
+                    "Rana dalmatina"
+                  );
+                }
+
+                const discoveredAnimal = {
+                  id: speciesId,
+                  icon: speciesId === "rana-dalmatina" ? "🐸" : "🐾",
+                  species: animalData?.success === false
+                    ? "Erdei béka"
+                    : animalData?.commonName || "Erdei béka",
+                  scientificName:
+                    animalData?.scientificName || "Rana dalmatina",
+                  gbifId: animalData?.gbifId || null,
+                  inaturalistId: animalData?.inaturalistId || null,
+                  photo: animalData?.photos?.[0] || null,
+                  name: "",
+                  favorite: false,
+                  rarity: "Nem gyakori",
+                  discoveredAt: new Date().toISOString()
+                };
+
+                animals.push(discoveredAnimal);
+                localStorage.setItem(
+                  "vadlesoAnimals",
+                  JSON.stringify(animals)
+                );
+
+                if (typeof renderCollection === "function") {
+                  renderCollection();
+                }
+              }
+            }
             const placeId = String(
               place.id || place.name ||
               `${place.latitude || ""}-${place.longitude || ""}`

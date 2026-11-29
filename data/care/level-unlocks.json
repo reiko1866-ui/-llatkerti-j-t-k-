@@ -1,0 +1,48 @@
+{
+  "levels": [
+    {
+      "level": 1,
+      "trustRequired": 0,
+      "name": "Ismerkedés",
+      "unlocks": [
+        "Alapvető megfigyelés",
+        "Virtuális etetés",
+        "Alapvető gondoskodás"
+      ]
+    },
+    {
+      "level": 2,
+      "trustRequired": 20,
+      "name": "Kezdődő bizalom",
+      "unlocks": [
+        "Új személyes párbeszédek"
+      ]
+    },
+    {
+      "level": 3,
+      "trustRequired": 40,
+      "name": "Barátság",
+      "unlocks": [
+        "Különleges, fajhoz illő játék"
+      ]
+    },
+    {
+      "level": 4,
+      "trustRequired": 60,
+      "name": "Erős kötődés",
+      "unlocks": [
+        "Ritkább viselkedések megfigyelése",
+        "Új természetismereti érdekességek"
+      ]
+    },
+    {
+      "level": 5,
+      "trustRequired": 80,
+      "name": "Különleges kapcsolat",
+      "unlocks": [
+        "Egyedi párbeszédek",
+        "Különleges közös élmény"
+      ]
+    }
+  ]
+}

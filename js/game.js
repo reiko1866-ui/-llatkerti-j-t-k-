@@ -6,6 +6,9 @@ const backButton = document.getElementById("back-button");
 const views = document.querySelectorAll(".view");
 
 function showView(viewName) {
+  if (viewName === "encyclopedia" && window.VadlesoEncyclopedia) {
+    window.VadlesoEncyclopedia.init();
+  }
   if (viewName === "missions" && window.VadlesoMissions) {
     window.VadlesoMissions.render();
   }
@@ -111,11 +114,31 @@ function renderCollection() {
     card.style.cssText =
       "background:linear-gradient(145deg,#203b2c,#365b40);color:#fff;padding:20px;margin:16px 0;border-radius:18px;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.2);border:1px solid #718b67;";
 
-    const animalIcon = document.createElement("div");
-    animalIcon.textContent = animal.icon || "🐾";
-    animalIcon.style.cssText =
-      "font-size:64px;text-align:center;padding:10px;";
-    card.appendChild(animalIcon);
+    if (animal.photo?.url) {
+      const photo = document.createElement("img");
+      photo.src = animal.photo.url;
+      photo.alt = animal.species || "Felfedezett állat";
+      photo.loading = "lazy";
+      photo.style.cssText =
+        "display:block;width:100%;max-width:360px;max-height:230px;object-fit:cover;margin:10px auto;border-radius:15px;";
+      card.appendChild(photo);
+
+      if (animal.photo.attribution) {
+        const credit = document.createElement("p");
+        credit.textContent =
+          animal.photo.attribution + " · " +
+          (animal.photo.license || "").toUpperCase();
+        credit.style.cssText =
+          "font-size:11px;text-align:center;opacity:.8;";
+        card.appendChild(credit);
+      }
+    } else {
+      const animalIcon = document.createElement("div");
+      animalIcon.textContent = animal.icon || "🐾";
+      animalIcon.style.cssText =
+        "font-size:64px;text-align:center;padding:10px;";
+      card.appendChild(animalIcon);
+    }
 
     const name = document.createElement("h3");
     name.textContent = animal.name || animal.species || "Ismeretlen állat";
@@ -126,6 +149,13 @@ function renderCollection() {
     const species = document.createElement("p");
     species.textContent = "Faj: " + (animal.species || "Ismeretlen");
     card.appendChild(species);
+
+    if (animal.scientificName) {
+      const scientific = document.createElement("p");
+      scientific.textContent = "Tudományos név: " + animal.scientificName;
+      scientific.style.cssText = "font-style:italic;opacity:.85;";
+      card.appendChild(scientific);
+    }
 
     const rarity = document.createElement("p");
     rarity.textContent = "Ritkaság: " + (animal.rarity || "Gyakori");

@@ -31,6 +31,14 @@
       "icon": "🌿",
       "description": "Oldj meg egy rövid természetismereti kihívást!",
       "type": "quiz"
+    },
+    {
+      "id": "frog-jump-trail",
+      "species": "rana-dalmatina",
+      "name": "Patakparti ugrópróba",
+      "icon": "🐸",
+      "description": "Ismerd meg az erdei béka különleges ugróképességét egy rövid kihívásban!",
+      "type": "quiz"
     }
   ]
 }
