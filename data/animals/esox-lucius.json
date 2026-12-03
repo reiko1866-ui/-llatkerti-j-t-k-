@@ -1,0 +1,81 @@
+{
+  "id": "esox-lucius",
+  "names": {
+    "hu": "Csuka",
+    "scientific": "Esox lucius",
+    "en": "Northern pike"
+  },
+  "taxonomy": {
+    "class": "Sugarúszójú halak (Actinopterygii)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "A hazai elterjedés pontosítása ellenőrzést igényel"
+    ],
+    "habitat": [
+      "Növényzettel benőtt tavak, holtágak, folyók és csatornák"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Halak, békák és más kisebb vízi állatok"
+    ],
+    "behavior": [
+      "Lesből támadó ragadozó; hosszú ideig mozdulatlanul várakozhat"
+    ],
+    "reproduction": "Ikráit sekély, növényzettel borított területekre szórja",
+    "lifespan": null,
+    "description": "Hosszúkás testű ragadozóhal, széles, kacsacsőrszerű fejjel.",
+    "interestingFacts": [
+      "Éles fogai hátrafelé hajlanak, így nehezen engedik el a zsákmányt."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Haltani Társaság",
+      "url": "https://haltanitarsasag.hu/",
+      "usedFor": [
+        "Magyarországi halfajok és halismereti háttér"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "FishBase",
+      "url": "https://www.fishbase.se/",
+      "usedFor": [
+        "Halfajok biológiai és taxonómiai háttéradatai"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

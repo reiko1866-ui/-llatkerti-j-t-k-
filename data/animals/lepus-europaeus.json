@@ -1,0 +1,121 @@
+{
+  "id": "lepus-europaeus",
+  "names": {
+    "hu": "Mezei nyúl",
+    "scientific": "Lepus europaeus",
+    "en": "European hare"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Nyúlalakúak (Lagomorpha)",
+    "family": "Nyúlfélék (Leporidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa",
+      "Ázsia"
+    ],
+    "countries": [
+      "Magyarország",
+      "Ausztria",
+      "Szlovákia",
+      "Románia",
+      "Horvátország",
+      "Szerbia",
+      "Európa nagy része"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű síkvidéki, dombvidéki és hegyvidéki tájai; a faj élőhelyigénye szerint."
+    ],
+    "habitat": [
+      "Mezőgazdasági területek",
+      "Gyepek",
+      "Rétek",
+      "Szántóföldek mozaikos környezete",
+      "Nyílt bokros területek"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert. A pontos gyakoriság területenként változik; országos egyedszámot ez az adatlap nem állít."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Füvek",
+      "Lágyszárú növények",
+      "Gabonafélék",
+      "Hajtások",
+      "Kéreg és rügyek"
+    ],
+    "behavior": [
+      "Leginkább alkonyatkor és éjszaka aktív",
+      "Nappal sekély mélyedésben, úgynevezett vacokban pihen",
+      "Veszély esetén gyors futással menekül",
+      "Magányos életmódú"
+    ],
+    "reproduction": "A szaporodási időszak hosszú, kedvező körülmények között az év nagy részére kiterjedhet. A nőstény több alkalommal is ellhet, egy alomban rendszerint több gida születik.",
+    "lifespan": null,
+    "description": "Hosszú fülű, erős hátsó lábú emlős. Bundája barnásszürke, a fülek vége fekete. A mezei nyúl nyílt területek gyors futója, amely veszély esetén hosszú ugrásokkal menekül.",
+    "interestingFacts": [
+      "A mezei nyúl szemei a fej két oldalán helyezkednek el, így széles látómezővel rendelkezik.",
+      "A nyúlfiókák nyitott szemmel és szőrösen születnek.",
+      "A mezei nyúl nem ás saját üreget, hanem felszíni vacokban pihen."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "LC – nem fenyegetett; a legfrissebb fajértékelés dátuma ellenőrzendő.",
+    "hungarianStatus": "Magyarországon vadászható apróvadfaj.",
+    "populationTrend": "Egyes mezőgazdasági tájakon csökkenés tapasztalható; a helyi állományok változók.",
+    "threats": [
+      "Intenzív mezőgazdaság és élőhelyegyszerűsödés",
+      "Kasza és mezőgazdasági gépek okozta pusztulás",
+      "Közúti gázolás"
+    ]
+  },
+  "photos": [
+    {
+      "url": "assets/images/animals/mammals/lepus-europaeus.jpg",
+      "attribution": "caroline legg",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:European_Brown_Hare_(50341079472).jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Fertő–Hanság Nemzeti Park Igazgatóság – Természeti értékeink, állatvilág",
+      "url": "https://www.ferto-hansag.hu/kh/termeszetvedelem/termeszeti-ertekeink/programok/termeszetvedelem/termeszeti-ertekeink/allatvilag.html",
+      "usedFor": [
+        "Hazai előfordulás",
+        "Élőhelyi és védettségi háttér"
+      ],
+      "license": "A szöveg és képek újrafelhasználási feltételeit külön ellenőrizni kell."
+    },
+    {
+      "name": "Sóstói-erdő – Emlősök",
+      "url": "https://www.sostoierdo.hu/elovilag/emlosoek",
+      "usedFor": [
+        "Hazai emlősök ismertetése és ökológiai háttér"
+      ],
+      "license": "A felhasználási feltételeket külön ellenőrizni kell."
+    },
+    {
+      "name": "Nemzeti Jogszabálytár – 79/2004. (V. 4.) FVM rendelet",
+      "url": "https://njt.jog.gov.hu/jogszabaly/2004-79-20-82.50",
+      "usedFor": [
+        "Vadászható vadfajok jogi besorolása"
+      ],
+      "license": "Jogszabályi szöveg."
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "A fajleírások és az ökológiai összefoglalók előzetes lexikoni szövegek.",
+      "A magyarországi jogi státusz a megjelölt hazai források alapján került rögzítésre; a jogszabályi változásokat időszakosan ellenőrizni kell.",
+      "Az IUCN-besorolás fajspecifikus dátuma és legfrissebb értékelése további ellenőrzést igényel.",
+      "A felsorolt országok példák, nem teljes elterjedési listák.",
+      "Fénykép még nincs hozzárendelve. Csak ellenőrzött licencű, forrásmegjelöléssel ellátott kép használható."
+    ]
+  }
+}

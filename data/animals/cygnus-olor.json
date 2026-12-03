@@ -1,0 +1,81 @@
+{
+  "id": "cygnus-olor",
+  "names": {
+    "hu": "Bütykös hattyú",
+    "scientific": "Cygnus olor",
+    "en": "Mute swan"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyein; pontos elterjedés ellenőrzés alatt"
+    ],
+    "habitat": [
+      "Tavak, holtágak, folyók és nádasok"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és az évszakos jelenlét fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Főként vízinövények és azok gyökerei, kisebb vízi állatok"
+    ],
+    "behavior": [
+      "Nagy testű, többnyire párban vagy családban látható vízimadár"
+    ],
+    "reproduction": "Nagy növényi fészket épít a vízparton vagy sekély vízben",
+    "lifespan": null,
+    "description": "Hosszú nyakú, fehér tollazatú vízimadár, narancsvörös csőrrel.",
+    "interestingFacts": [
+      "A csőr tövén fekete bütyök található."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Madártani és Természetvédelmi Egyesület – MMM trendadatok",
+      "url": "https://mmm.mme.hu/charts/trends",
+      "usedFor": [
+        "Magyarországi állománytrendek és vonulási háttér"
+      ],
+      "license": "Forrásmegjelöléssel hivatkozott háttérforrás"
+    },
+    {
+      "name": "MME Madárgyűrűzési Központ – 2024. évi beszámoló",
+      "url": "https://mme.hu/sites/default/files/2026-01/Madargyuruzesi_Kozpont_2024._evi_beszamoloja_0.pdf",
+      "usedFor": [
+        "Magyarországi madárgyűrűzési adatok"
+      ],
+      "license": "Forrásmegjelöléssel hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap. A taxonómiai besorolás, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A megadott források háttérforrások; nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

@@ -1,0 +1,1108 @@
+{
+  "title": "Vadleső – Magyarország 100 vadon élő állata",
+  "version": 1,
+  "totalSpecies": 100,
+  "note": "Előzetes fajjelölt-lista. Minden faj hazai előfordulását, rendszertani nevét és státuszát ellenőrizni kell. Az idegenhonos fajokat külön jelöljük.",
+  "species": [
+    {
+      "id": "vulpes-vulpes",
+      "name": {
+        "hu": "Vörös róka",
+        "scientific": "Vulpes vulpes"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "vulpes-vulpes.json"
+    },
+    {
+      "id": "capreolus-capreolus",
+      "name": {
+        "hu": "Őz",
+        "scientific": "Capreolus capreolus"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "capreolus-capreolus.json"
+    },
+    {
+      "id": "cervus-elaphus",
+      "name": {
+        "hu": "Gímszarvas",
+        "scientific": "Cervus elaphus"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "cervus-elaphus.json"
+    },
+    {
+      "id": "sus-scrofa",
+      "name": {
+        "hu": "Vaddisznó",
+        "scientific": "Sus scrofa"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "sus-scrofa.json"
+    },
+    {
+      "id": "lepus-europaeus",
+      "name": {
+        "hu": "Mezei nyúl",
+        "scientific": "Lepus europaeus"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "lepus-europaeus.json"
+    },
+    {
+      "id": "sciurus-vulgaris",
+      "name": {
+        "hu": "Mókus",
+        "scientific": "Sciurus vulgaris"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "sciurus-vulgaris.json"
+    },
+    {
+      "id": "erinaceus-roumanicus",
+      "name": {
+        "hu": "Keleti sün",
+        "scientific": "Erinaceus roumanicus"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "erinaceus-roumanicus.json"
+    },
+    {
+      "id": "talpa-europaea",
+      "name": {
+        "hu": "Vakond",
+        "scientific": "Talpa europaea"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "talpa-europaea.json"
+    },
+    {
+      "id": "castor-fiber",
+      "name": {
+        "hu": "Eurázsiai hód",
+        "scientific": "Castor fiber"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "castor-fiber.json"
+    },
+    {
+      "id": "lutra-lutra",
+      "name": {
+        "hu": "Vidra",
+        "scientific": "Lutra lutra"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "lutra-lutra.json"
+    },
+    {
+      "id": "meles-meles",
+      "name": {
+        "hu": "Borz",
+        "scientific": "Meles meles"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "meles-meles.json"
+    },
+    {
+      "id": "martes-foina",
+      "name": {
+        "hu": "Nyest",
+        "scientific": "Martes foina"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "martes-foina.json"
+    },
+    {
+      "id": "martes-martes",
+      "name": {
+        "hu": "Nyuszt",
+        "scientific": "Martes martes"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "martes-martes.json"
+    },
+    {
+      "id": "mustela-nivalis",
+      "name": {
+        "hu": "Menyét",
+        "scientific": "Mustela nivalis"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "mustela-nivalis.json"
+    },
+    {
+      "id": "mustela-putorius",
+      "name": {
+        "hu": "Közönséges görény",
+        "scientific": "Mustela putorius"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "mustela-putorius.json"
+    },
+    {
+      "id": "felis-silvestris",
+      "name": {
+        "hu": "Vadmacska",
+        "scientific": "Felis silvestris"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "felis-silvestris.json"
+    },
+    {
+      "id": "canis-aureus",
+      "name": {
+        "hu": "Aranysakál",
+        "scientific": "Canis aureus"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "canis-aureus.json"
+    },
+    {
+      "id": "canis-lupus",
+      "name": {
+        "hu": "Szürke farkas",
+        "scientific": "Canis lupus"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "canis-lupus.json"
+    },
+    {
+      "id": "lynx-lynx",
+      "name": {
+        "hu": "Eurázsiai hiúz",
+        "scientific": "Lynx lynx"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "lynx-lynx.json"
+    },
+    {
+      "id": "pipistrellus-pipistrellus",
+      "name": {
+        "hu": "Törpedenevér",
+        "scientific": "Pipistrellus pipistrellus"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "pipistrellus-pipistrellus.json"
+    },
+    {
+      "id": "ciconia-ciconia",
+      "name": {
+        "hu": "Fehér gólya",
+        "scientific": "Ciconia ciconia"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "ciconia-ciconia.json"
+    },
+    {
+      "id": "ardea-cinerea",
+      "name": {
+        "hu": "Szürke gém",
+        "scientific": "Ardea cinerea"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "ardea-cinerea.json"
+    },
+    {
+      "id": "anas-platyrhynchos",
+      "name": {
+        "hu": "Tőkés réce",
+        "scientific": "Anas platyrhynchos"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "anas-platyrhynchos.json"
+    },
+    {
+      "id": "cygnus-olor",
+      "name": {
+        "hu": "Bütykös hattyú",
+        "scientific": "Cygnus olor"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "cygnus-olor.json"
+    },
+    {
+      "id": "buteo-buteo",
+      "name": {
+        "hu": "Egerészölyv",
+        "scientific": "Buteo buteo"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "buteo-buteo.json"
+    },
+    {
+      "id": "falco-tinnunculus",
+      "name": {
+        "hu": "Vörös vércse",
+        "scientific": "Falco tinnunculus"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "falco-tinnunculus.json"
+    },
+    {
+      "id": "aquila-heliaca",
+      "name": {
+        "hu": "Parlagi sas",
+        "scientific": "Aquila heliaca"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "aquila-heliaca.json"
+    },
+    {
+      "id": "haliaeetus-albicilla",
+      "name": {
+        "hu": "Rétisas",
+        "scientific": "Haliaeetus albicilla"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "haliaeetus-albicilla.json"
+    },
+    {
+      "id": "strix-aluco",
+      "name": {
+        "hu": "Macskabagoly",
+        "scientific": "Strix aluco"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "strix-aluco.json"
+    },
+    {
+      "id": "athene-noctua",
+      "name": {
+        "hu": "Kuvik",
+        "scientific": "Athene noctua"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "athene-noctua.json"
+    },
+    {
+      "id": "dendrocopos-major",
+      "name": {
+        "hu": "Nagy fakopáncs",
+        "scientific": "Dendrocopos major"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "dendrocopos-major.json"
+    },
+    {
+      "id": "picus-viridis",
+      "name": {
+        "hu": "Zöld küllő",
+        "scientific": "Picus viridis"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "picus-viridis.json"
+    },
+    {
+      "id": "pica-pica",
+      "name": {
+        "hu": "Szarka",
+        "scientific": "Pica pica"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "pica-pica.json"
+    },
+    {
+      "id": "corvus-corax",
+      "name": {
+        "hu": "Holló",
+        "scientific": "Corvus corax"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "corvus-corax.json"
+    },
+    {
+      "id": "corvus-cornix",
+      "name": {
+        "hu": "Dolmányos varjú",
+        "scientific": "Corvus cornix"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "corvus-cornix.json"
+    },
+    {
+      "id": "garrulus-glandarius",
+      "name": {
+        "hu": "Szajkó",
+        "scientific": "Garrulus glandarius"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "garrulus-glandarius.json"
+    },
+    {
+      "id": "parus-major",
+      "name": {
+        "hu": "Széncinege",
+        "scientific": "Parus major"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "parus-major.json"
+    },
+    {
+      "id": "cyanistes-caeruleus",
+      "name": {
+        "hu": "Kék cinege",
+        "scientific": "Cyanistes caeruleus"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "cyanistes-caeruleus.json"
+    },
+    {
+      "id": "hirundo-rustica",
+      "name": {
+        "hu": "Füsti fecske",
+        "scientific": "Hirundo rustica"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "hirundo-rustica.json"
+    },
+    {
+      "id": "delichon-urbicum",
+      "name": {
+        "hu": "Molnárfecske",
+        "scientific": "Delichon urbicum"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "delichon-urbicum.json"
+    },
+    {
+      "id": "turdus-merula",
+      "name": {
+        "hu": "Fekete rigó",
+        "scientific": "Turdus merula"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "turdus-merula.json"
+    },
+    {
+      "id": "turdus-philomelos",
+      "name": {
+        "hu": "Énekes rigó",
+        "scientific": "Turdus philomelos"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "turdus-philomelos.json"
+    },
+    {
+      "id": "erithacus-rubecula",
+      "name": {
+        "hu": "Vörösbegy",
+        "scientific": "Erithacus rubecula"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "erithacus-rubecula.json"
+    },
+    {
+      "id": "sturnus-vulgaris",
+      "name": {
+        "hu": "Seregély",
+        "scientific": "Sturnus vulgaris"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "sturnus-vulgaris.json"
+    },
+    {
+      "id": "passer-domesticus",
+      "name": {
+        "hu": "Házi veréb",
+        "scientific": "Passer domesticus"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "passer-domesticus.json"
+    },
+    {
+      "id": "fringilla-coelebs",
+      "name": {
+        "hu": "Erdei pinty",
+        "scientific": "Fringilla coelebs"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "fringilla-coelebs.json"
+    },
+    {
+      "id": "carduelis-carduelis",
+      "name": {
+        "hu": "Tengelic",
+        "scientific": "Carduelis carduelis"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "carduelis-carduelis.json"
+    },
+    {
+      "id": "upupa-epops",
+      "name": {
+        "hu": "Búbos banka",
+        "scientific": "Upupa epops"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "upupa-epops.json"
+    },
+    {
+      "id": "merops-apiaster",
+      "name": {
+        "hu": "Gyurgyalag",
+        "scientific": "Merops apiaster"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "merops-apiaster.json"
+    },
+    {
+      "id": "vanellus-vanellus",
+      "name": {
+        "hu": "Bíbic",
+        "scientific": "Vanellus vanellus"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "vanellus-vanellus.json"
+    },
+    {
+      "id": "salamandra-salamandra",
+      "name": {
+        "hu": "Foltos szalamandra",
+        "scientific": "Salamandra salamandra"
+      },
+      "group": "Kétéltűek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "salamandra-salamandra.json"
+    },
+    {
+      "id": "ichthyosaura-alpestris",
+      "name": {
+        "hu": "Alpesi gőte",
+        "scientific": "Ichthyosaura alpestris"
+      },
+      "group": "Kétéltűek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "ichthyosaura-alpestris.json"
+    },
+    {
+      "id": "lissotriton-vulgaris",
+      "name": {
+        "hu": "Pettyes gőte",
+        "scientific": "Lissotriton vulgaris"
+      },
+      "group": "Kétéltűek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "lissotriton-vulgaris.json"
+    },
+    {
+      "id": "triturus-cristatus",
+      "name": {
+        "hu": "Közönséges tarajosgőte",
+        "scientific": "Triturus cristatus"
+      },
+      "group": "Kétéltűek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "triturus-cristatus.json"
+    },
+    {
+      "id": "triturus-dobrogicus",
+      "name": {
+        "hu": "Dunai tarajosgőte",
+        "scientific": "Triturus dobrogicus"
+      },
+      "group": "Kétéltűek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "triturus-dobrogicus.json"
+    },
+    {
+      "id": "bombina-bombina",
+      "name": {
+        "hu": "Vöröshasú unka",
+        "scientific": "Bombina bombina"
+      },
+      "group": "Kétéltűek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "bombina-bombina.json"
+    },
+    {
+      "id": "bombina-variegata",
+      "name": {
+        "hu": "Sárgahasú unka",
+        "scientific": "Bombina variegata"
+      },
+      "group": "Kétéltűek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "bombina-variegata.json"
+    },
+    {
+      "id": "pelobates-fuscus",
+      "name": {
+        "hu": "Barna ásóbéka",
+        "scientific": "Pelobates fuscus"
+      },
+      "group": "Kétéltűek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "pelobates-fuscus.json"
+    },
+    {
+      "id": "bufo-bufo",
+      "name": {
+        "hu": "Barna varangy",
+        "scientific": "Bufo bufo"
+      },
+      "group": "Kétéltűek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "bufo-bufo.json"
+    },
+    {
+      "id": "bufotes-viridis",
+      "name": {
+        "hu": "Zöld varangy",
+        "scientific": "Bufotes viridis"
+      },
+      "group": "Kétéltűek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "bufotes-viridis.json"
+    },
+    {
+      "id": "hyla-arborea",
+      "name": {
+        "hu": "Zöld levelibéka",
+        "scientific": "Hyla arborea"
+      },
+      "group": "Kétéltűek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "hyla-arborea.json"
+    },
+    {
+      "id": "rana-temporaria",
+      "name": {
+        "hu": "Gyepi béka",
+        "scientific": "Rana temporaria"
+      },
+      "group": "Kétéltűek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "rana-temporaria.json"
+    },
+    {
+      "id": "rana-arvalis",
+      "name": {
+        "hu": "Mocsári béka",
+        "scientific": "Rana arvalis"
+      },
+      "group": "Kétéltűek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "rana-arvalis.json"
+    },
+    {
+      "id": "rana-dalmatina",
+      "name": {
+        "hu": "Erdei béka",
+        "scientific": "Rana dalmatina"
+      },
+      "group": "Kétéltűek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "rana-dalmatina.json"
+    },
+    {
+      "id": "pelophylax-ridibundus",
+      "name": {
+        "hu": "Nagy tavibéka",
+        "scientific": "Pelophylax ridibundus"
+      },
+      "group": "Kétéltűek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "pelophylax-ridibundus.json"
+    },
+    {
+      "id": "pelophylax-lessonae",
+      "name": {
+        "hu": "Kis tavibéka",
+        "scientific": "Pelophylax lessonae"
+      },
+      "group": "Kétéltűek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "pelophylax-lessonae.json"
+    },
+    {
+      "id": "pelophylax-esculentus",
+      "name": {
+        "hu": "Kecskebéka",
+        "scientific": "Pelophylax kl. esculentus"
+      },
+      "group": "Kétéltűek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "pelophylax-esculentus.json"
+    },
+    {
+      "id": "zootoca-vivipara",
+      "name": {
+        "hu": "Elevenszülő gyík",
+        "scientific": "Zootoca vivipara"
+      },
+      "group": "Hüllők",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "zootoca-vivipara.json"
+    },
+    {
+      "id": "zamenis-longissimus",
+      "name": {
+        "hu": "Erdei sikló",
+        "scientific": "Zamenis longissimus"
+      },
+      "group": "Hüllők",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "zamenis-longissimus.json"
+    },
+    {
+      "id": "podarcis-muralis",
+      "name": {
+        "hu": "Fali gyík",
+        "scientific": "Podarcis muralis"
+      },
+      "group": "Hüllők",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "podarcis-muralis.json"
+    },
+    {
+      "id": "lacerta-agilis",
+      "name": {
+        "hu": "Fürge gyík",
+        "scientific": "Lacerta agilis"
+      },
+      "group": "Hüllők",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "lacerta-agilis.json"
+    },
+    {
+      "id": "podarcis-tauricus",
+      "name": {
+        "hu": "Homoki gyík",
+        "scientific": "Podarcis tauricus"
+      },
+      "group": "Hüllők",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "podarcis-tauricus.json"
+    },
+    {
+      "id": "dolichophis-caspius",
+      "name": {
+        "hu": "Kaszpi haragossikló",
+        "scientific": "Dolichophis caspius"
+      },
+      "group": "Hüllők",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "dolichophis-caspius.json"
+    },
+    {
+      "id": "anguis-colchica",
+      "name": {
+        "hu": "Kékpettyes lábatlangyík",
+        "scientific": "Anguis colchica"
+      },
+      "group": "Hüllők",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "anguis-colchica.json"
+    },
+    {
+      "id": "vipera-berus",
+      "name": {
+        "hu": "Keresztes vipera",
+        "scientific": "Vipera berus"
+      },
+      "group": "Hüllők",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "vipera-berus.json"
+    },
+    {
+      "id": "natrix-tessellata",
+      "name": {
+        "hu": "Kockás sikló",
+        "scientific": "Natrix tessellata"
+      },
+      "group": "Hüllők",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "natrix-tessellata.json"
+    },
+    {
+      "id": "anguis-fragilis",
+      "name": {
+        "hu": "Közönséges lábatlangyík",
+        "scientific": "Anguis fragilis"
+      },
+      "group": "Hüllők",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "anguis-fragilis.json"
+    },
+    {
+      "id": "emys-orbicularis",
+      "name": {
+        "hu": "Mocsári teknős",
+        "scientific": "Emys orbicularis"
+      },
+      "group": "Hüllők",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "emys-orbicularis.json"
+    },
+    {
+      "id": "ablepharus-kitaibelii",
+      "name": {
+        "hu": "Pannongyík",
+        "scientific": "Ablepharus kitaibelii"
+      },
+      "group": "Hüllők",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "ablepharus-kitaibelii.json"
+    },
+    {
+      "id": "vipera-ursinii-rakosiensis",
+      "name": {
+        "hu": "Rákosi vipera",
+        "scientific": "Vipera ursinii rakosiensis"
+      },
+      "group": "Hüllők",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "vipera-ursinii-rakosiensis.json"
+    },
+    {
+      "id": "coronella-austriaca",
+      "name": {
+        "hu": "Rézsikló",
+        "scientific": "Coronella austriaca"
+      },
+      "group": "Hüllők",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "coronella-austriaca.json"
+    },
+    {
+      "id": "natrix-natrix",
+      "name": {
+        "hu": "Vízisikló",
+        "scientific": "Natrix natrix"
+      },
+      "group": "Hüllők",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "natrix-natrix.json"
+    },
+    {
+      "id": "lacerta-viridis",
+      "name": {
+        "hu": "Zöld gyík",
+        "scientific": "Lacerta viridis"
+      },
+      "group": "Hüllők",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "lacerta-viridis.json"
+    },
+    {
+      "id": "trachemys-scripta",
+      "name": {
+        "hu": "Vörösfülű ékszerteknős",
+        "scientific": "Trachemys scripta"
+      },
+      "group": "Hüllők",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "trachemys-scripta.json"
+    },
+    {
+      "id": "testudo-hermanni",
+      "name": {
+        "hu": "Görög teknős",
+        "scientific": "Testudo hermanni"
+      },
+      "group": "Hüllők",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "testudo-hermanni.json"
+    },
+    {
+      "id": "cyprinus-carpio",
+      "name": {
+        "hu": "Ponty",
+        "scientific": "Cyprinus carpio"
+      },
+      "group": "Halak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "cyprinus-carpio.json"
+    },
+    {
+      "id": "esox-lucius",
+      "name": {
+        "hu": "Csuka",
+        "scientific": "Esox lucius"
+      },
+      "group": "Halak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "esox-lucius.json"
+    },
+    {
+      "id": "sander-lucioperca",
+      "name": {
+        "hu": "Fogassüllő",
+        "scientific": "Sander lucioperca"
+      },
+      "group": "Halak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "sander-lucioperca.json"
+    },
+    {
+      "id": "silurus-glanis",
+      "name": {
+        "hu": "Harcsa",
+        "scientific": "Silurus glanis"
+      },
+      "group": "Halak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "silurus-glanis.json"
+    },
+    {
+      "id": "tinca-tinca",
+      "name": {
+        "hu": "Compó",
+        "scientific": "Tinca tinca"
+      },
+      "group": "Halak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "tinca-tinca.json"
+    },
+    {
+      "id": "scardinius-erythrophthalmus",
+      "name": {
+        "hu": "Vörösszárnyú keszeg",
+        "scientific": "Scardinius erythrophthalmus"
+      },
+      "group": "Halak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "scardinius-erythrophthalmus.json"
+    },
+    {
+      "id": "rutilus-rutilus",
+      "name": {
+        "hu": "Bodorka",
+        "scientific": "Rutilus rutilus"
+      },
+      "group": "Halak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "rutilus-rutilus.json"
+    },
+    {
+      "id": "barbus-barbus",
+      "name": {
+        "hu": "Márna",
+        "scientific": "Barbus barbus"
+      },
+      "group": "Halak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "barbus-barbus.json"
+    },
+    {
+      "id": "squalius-cephalus",
+      "name": {
+        "hu": "Domolykó",
+        "scientific": "Squalius cephalus"
+      },
+      "group": "Halak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "squalius-cephalus.json"
+    },
+    {
+      "id": "salmo-trutta",
+      "name": {
+        "hu": "Sebes pisztráng",
+        "scientific": "Salmo trutta"
+      },
+      "group": "Halak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "salmo-trutta.json"
+    },
+    {
+      "id": "lucanus-cervus",
+      "name": {
+        "hu": "Nagy szarvasbogár",
+        "scientific": "Lucanus cervus"
+      },
+      "group": "Gerinctelenek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "lucanus-cervus.json"
+    },
+    {
+      "id": "cerambyx-cerdo",
+      "name": {
+        "hu": "Nagy hőscincér",
+        "scientific": "Cerambyx cerdo"
+      },
+      "group": "Gerinctelenek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "cerambyx-cerdo.json"
+    },
+    {
+      "id": "papilio-machaon",
+      "name": {
+        "hu": "Fecskefarkú lepke",
+        "scientific": "Papilio machaon"
+      },
+      "group": "Gerinctelenek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "papilio-machaon.json"
+    },
+    {
+      "id": "aglais-io",
+      "name": {
+        "hu": "Nappali pávaszem",
+        "scientific": "Aglais io"
+      },
+      "group": "Gerinctelenek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "aglais-io.json"
+    },
+    {
+      "id": "aglais-urticae",
+      "name": {
+        "hu": "Kis rókalepke",
+        "scientific": "Aglais urticae"
+      },
+      "group": "Gerinctelenek",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "aglais-urticae.json"
+    }
+  ]
+}

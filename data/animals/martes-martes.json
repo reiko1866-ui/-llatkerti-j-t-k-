@@ -1,0 +1,109 @@
+{
+  "id": "martes-martes",
+  "names": {
+    "hu": "Nyuszt",
+    "scientific": "Martes martes",
+    "en": "European pine marten"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Ragadozók (Carnivora)",
+    "family": "Menyétfélék (Mustelidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa",
+      "Ázsia"
+    ],
+    "countries": [
+      "Magyarország",
+      "Európa nagy része",
+      "Nyugat-Ázsia egyes területei"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű térségei; a pontos hazai elterjedés fajonként ellenőrzendő."
+    ],
+    "habitat": [
+      "Lombos erdők",
+      "Fenyvesek",
+      "Vegyes erdők",
+      "Idős, odvas fákkal rendelkező erdők"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj magyarországi előfordulása ismert vagy dokumentált. A pontos gyakoriság és állományadat külön ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Kisemlősök",
+      "Madarak",
+      "Tojások",
+      "Rovarok",
+      "Gyümölcsök",
+      "Bogyók"
+    ],
+    "behavior": [
+      "Többnyire alkonyatkor és éjszaka aktív",
+      "Ügyesen mászik a fákon",
+      "Magányos életmódú",
+      "Odvas fákban és más védett helyeken pihen"
+    ],
+    "reproduction": "A párzás nyáron történik. A késleltetett beágyazódás után a kölykök rendszerint tavasszal születnek.",
+    "lifespan": null,
+    "description": "Karcsú, hosszú farkú erdei ragadozó. Bundája barnás, torkán jellegzetes sárgás vagy narancsos torokfolt látható. A nyesthez hasonlít, de elsősorban erdei élőhelyekhez kötődik.",
+    "interestingFacts": [
+      "A nyuszt kiválóan mozog a fák lombkoronájában.",
+      "A gyümölcsök és bogyók is fontos részei lehetnek étrendjének.",
+      "Az idős, odvas fákkal teli erdők értékes búvóhelyeket biztosítanak számára."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "A legfrissebb globális IUCN-besorolás ellenőrzendő.",
+    "hungarianStatus": "Magyarországi vadászati és természetvédelmi jogi státusza külön ellenőrzendő.",
+    "populationTrend": "Pontos hazai állománytrend külön felmérést igényel.",
+    "threats": [
+      "Idős erdők eltűnése",
+      "Élőhelyek feldarabolódása",
+      "Közúti gázolás"
+    ]
+  },
+  "photos": [
+    {
+      "url": "assets/images/animals/mammals/martes-martes.jpg",
+      "attribution": "Dani Kropivnik",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Martes_martes_crop_(cropped).jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "IUCN Red List – fajkereső",
+      "url": "https://www.iucnredlist.org/search?query=martes-martes&searchType=species",
+      "usedFor": [
+        "Globális természetvédelmi besorolás ellenőrzése"
+      ],
+      "license": "A felhasználási feltételek ellenőrzendők."
+    },
+    {
+      "name": "Nemzeti Jogszabálytár – természetvédelmi és vadászati jogszabályok",
+      "url": "https://njt.jog.gov.hu/",
+      "usedFor": [
+        "Magyarországi jogi védettség ellenőrzése"
+      ],
+      "license": "Jogszabályi szövegek."
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Az adatlap előzetes, szerkesztett lexikoni összefoglaló.",
+      "A fajspecifikus IUCN-besorolás és annak dátuma ellenőrzendő.",
+      "A magyarországi jogi státuszt a hatályos jogszabályok alapján külön ellenőrizni kell.",
+      "A felsorolt országok példák, nem teljes elterjedési listák.",
+      "A regionális gyakoriság és az állománytrend további ellenőrzést igényel.",
+      "Fénykép még nincs hozzárendelve; csak ellenőrzött licencű és megfelelően attribuált kép használható."
+    ]
+  }
+}

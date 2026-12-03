@@ -1,0 +1,81 @@
+{
+  "id": "merops-apiaster",
+  "names": {
+    "hu": "Gyurgyalag",
+    "scientific": "Merops apiaster",
+    "en": "European bee-eater"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "A hazai elterjedés pontosítása ellenőrzést igényel"
+    ],
+    "habitat": [
+      "Meleg, nyílt tájak, homokfalak, löszfalak és folyóparti partfalak"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Repülő rovarok, különösen méhek, darazsak és szitakötők"
+    ],
+    "behavior": [
+      "Röptében kapja el zsákmányát; gyakran kiülőhelyről vadászik"
+    ],
+    "reproduction": "Homokos vagy löszös partfalba vájt üregben költ",
+    "lifespan": null,
+    "description": "Színpompás, karcsú testű madár, hosszú faroktollakkal.",
+    "interestingFacts": [
+      "A fullánkos rovarokat fogyasztás előtt gyakran ágakhoz ütögeti."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Madártani és Természetvédelmi Egyesület",
+      "url": "https://mme.hu/",
+      "usedFor": [
+        "Magyarországi madárfajok és madárvédelmi háttér"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "BirdLife International",
+      "url": "https://www.birdlife.org/",
+      "usedFor": [
+        "Madárfajok természetvédelmi és elterjedési háttéradatai"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

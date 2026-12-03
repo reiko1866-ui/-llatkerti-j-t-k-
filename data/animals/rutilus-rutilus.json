@@ -1,0 +1,81 @@
+{
+  "id": "rutilus-rutilus",
+  "names": {
+    "hu": "Bodorka",
+    "scientific": "Rutilus rutilus",
+    "en": "Common roach"
+  },
+  "taxonomy": {
+    "class": "Sugarúszójú halak (Actinopterygii)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "A hazai elterjedés pontosítása ellenőrzést igényel"
+    ],
+    "habitat": [
+      "Tavak, folyók, csatornák és holtágak"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Apró gerinctelenek, algák, növényi részek és szerves törmelék"
+    ],
+    "behavior": [
+      "Rajokban mozog; a víz különböző rétegeiben táplálkozhat"
+    ],
+    "reproduction": "Tavasszal növényzetre vagy más víz alatti felületekre ívik",
+    "lifespan": null,
+    "description": "Ezüstös testű, vöröses szemű és úszójú gyakori pontyféle.",
+    "interestingFacts": [
+      "A fiatal példányok gyakran nagyobb rajokban figyelhetők meg."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Haltani Társaság",
+      "url": "https://haltanitarsasag.hu/",
+      "usedFor": [
+        "Magyarországi halfajok és halismereti háttér"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "FishBase",
+      "url": "https://www.fishbase.se/",
+      "usedFor": [
+        "Halfajok biológiai és taxonómiai háttéradatai"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

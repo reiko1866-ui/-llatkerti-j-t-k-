@@ -1,0 +1,81 @@
+{
+  "id": "bufotes-viridis",
+  "names": {
+    "hu": "Zöld varangy",
+    "scientific": "Bufotes viridis",
+    "en": "European green toad"
+  },
+  "taxonomy": {
+    "class": "Kétéltűek (Amphibia)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyein; pontos elterjedés ellenőrzés alatt"
+    ],
+    "habitat": [
+      "Nyílt, szárazabb területek, kertek, települések és sekély vizek"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és elterjedés fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Rovarok, hangyák, pókok és más gerinctelenek"
+    ],
+    "behavior": [
+      "Meleg, szárazabb élőhelyeken is előfordul; főként éjszaka aktív"
+    ],
+    "reproduction": "Petéit hosszú zsinórokban rakja sekély vizekbe",
+    "lifespan": null,
+    "description": "Világos alapon zöld foltokkal tarkított hátáról könnyen felismerhető.",
+    "interestingFacts": [
+      "Települések közelében is megjelenhet."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Állami Természetvédelem – fajadatbázis",
+      "url": "https://termeszetvedelem.hu/",
+      "usedFor": [
+        "Magyarországi védettségi adatok ellenőrzéséhez"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "AmphibiaWeb",
+      "url": "https://amphibiaweb.org/",
+      "usedFor": [
+        "Kétéltűek biológiai és elterjedési háttéradatai"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A források háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

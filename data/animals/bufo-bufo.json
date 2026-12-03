@@ -1,0 +1,81 @@
+{
+  "id": "bufo-bufo",
+  "names": {
+    "hu": "Barna varangy",
+    "scientific": "Bufo bufo",
+    "en": "Common toad"
+  },
+  "taxonomy": {
+    "class": "Kétéltűek (Amphibia)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyein; pontos elterjedés ellenőrzés alatt"
+    ],
+    "habitat": [
+      "Erdők, kertek, parkok, rétek és vizes élőhelyek"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és elterjedés fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Rovarok, csigák, férgek és más gerinctelenek"
+    ],
+    "behavior": [
+      "Többnyire alkonyatkor és éjszaka aktív; nappal rejtekhelyen pihen"
+    ],
+    "reproduction": "Petéit hosszú zsinórokban rakja tavakba és más állóvizekbe",
+    "lifespan": null,
+    "description": "Zömök testű, szemölcsös bőrű, barnás színű kétéltű.",
+    "interestingFacts": [
+      "Tavasszal sok példány vonul a szaporodóhelyek felé."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Állami Természetvédelem – fajadatbázis",
+      "url": "https://termeszetvedelem.hu/",
+      "usedFor": [
+        "Magyarországi védettségi adatok ellenőrzéséhez"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "AmphibiaWeb",
+      "url": "https://amphibiaweb.org/",
+      "usedFor": [
+        "Kétéltűek biológiai és elterjedési háttéradatai"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A források háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

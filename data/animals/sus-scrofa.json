@@ -1,0 +1,122 @@
+{
+  "id": "sus-scrofa",
+  "names": {
+    "hu": "Vaddisznó",
+    "scientific": "Sus scrofa",
+    "en": "Wild boar"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Párosujjú patások (Artiodactyla)",
+    "family": "Disznófélék (Suidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa",
+      "Ázsia"
+    ],
+    "countries": [
+      "Magyarország",
+      "Ausztria",
+      "Szlovákia",
+      "Románia",
+      "Horvátország",
+      "Szerbia",
+      "Európa és Ázsia nagy része"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű síkvidéki, dombvidéki és hegyvidéki tájai; a faj élőhelyigénye szerint."
+    ],
+    "habitat": [
+      "Lombos erdők",
+      "Nádasok",
+      "Mocsaras területek",
+      "Bokrosok",
+      "Mezőgazdasági területek"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert. A pontos gyakoriság területenként változik; országos egyedszámot ez az adatlap nem állít."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Gyökerek és gumók",
+      "Makk és más magvak",
+      "Giliszták",
+      "Rovarok és lárvák",
+      "Kisebb gerincesek",
+      "Mezőgazdasági növények"
+    ],
+    "behavior": [
+      "Többnyire alkonyatkor és éjszaka táplálkozik",
+      "A kocák malacaikkal kondában élhetnek",
+      "Erős orrával feltúrja a talajt",
+      "Sárfürdővel hűti testét és segíthet a külső élősködők eltávolításában"
+    ],
+    "reproduction": "A szaporodás időszaka változó, gyakran késő ősszel és télen zajlik. A koca tavasszal több malacot hozhat világra, amelyeket jellegzetes csíkos bunda borít.",
+    "lifespan": null,
+    "description": "Zömök testű, erős lábú vadon élő sertés. Sötét, sörteszerű szőrzete van, hosszú orra kiválóan alkalmas a talaj feltúrására. A kanoknál jól fejlett agyarak találhatók.",
+    "interestingFacts": [
+      "A malacok csíkos mintázata rejtőszínként szolgál.",
+      "A vaddisznó mindenevő, táplálékát a talajban is keresi.",
+      "A sárfürdőzés a test hűtésében és a bőr ápolásában is szerepet játszik."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "LC – nem fenyegetett; a legfrissebb fajértékelés dátuma ellenőrzendő.",
+    "hungarianStatus": "Magyarországon vadászható vadfaj.",
+    "populationTrend": "Állománya és területi jelenléte jelentősen változhat; helyenként nagy egyedszámban fordul elő.",
+    "threats": [
+      "Közúti ütközések",
+      "Élőhelyek változása",
+      "Betegségek és járványok"
+    ]
+  },
+  "photos": [
+    {
+      "url": "assets/images/animals/mammals/sus-scrofa.jpg",
+      "attribution": "Richard Bartz, Munich Makro Freak",
+      "license": "CC BY-SA 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Wild_Boar_Habbitat_3.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Fertő–Hanság Nemzeti Park Igazgatóság – Természeti értékeink, állatvilág",
+      "url": "https://www.ferto-hansag.hu/kh/termeszetvedelem/termeszeti-ertekeink/programok/termeszetvedelem/termeszeti-ertekeink/allatvilag.html",
+      "usedFor": [
+        "Hazai előfordulás",
+        "Élőhelyi és védettségi háttér"
+      ],
+      "license": "A szöveg és képek újrafelhasználási feltételeit külön ellenőrizni kell."
+    },
+    {
+      "name": "Sóstói-erdő – Emlősök",
+      "url": "https://www.sostoierdo.hu/elovilag/emlosoek",
+      "usedFor": [
+        "Hazai emlősök ismertetése és ökológiai háttér"
+      ],
+      "license": "A felhasználási feltételeket külön ellenőrizni kell."
+    },
+    {
+      "name": "Nemzeti Jogszabálytár – 79/2004. (V. 4.) FVM rendelet",
+      "url": "https://njt.jog.gov.hu/jogszabaly/2004-79-20-82.50",
+      "usedFor": [
+        "Vadászható vadfajok jogi besorolása"
+      ],
+      "license": "Jogszabályi szöveg."
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "A fajleírások és az ökológiai összefoglalók előzetes lexikoni szövegek.",
+      "A magyarországi jogi státusz a megjelölt hazai források alapján került rögzítésre; a jogszabályi változásokat időszakosan ellenőrizni kell.",
+      "Az IUCN-besorolás fajspecifikus dátuma és legfrissebb értékelése további ellenőrzést igényel.",
+      "A felsorolt országok példák, nem teljes elterjedési listák.",
+      "Fénykép még nincs hozzárendelve. Csak ellenőrzött licencű, forrásmegjelöléssel ellátott kép használható."
+    ]
+  }
+}

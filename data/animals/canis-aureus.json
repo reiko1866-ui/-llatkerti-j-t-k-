@@ -1,0 +1,112 @@
+{
+  "id": "canis-aureus",
+  "names": {
+    "hu": "Aranysakál",
+    "scientific": "Canis aureus",
+    "en": "Golden jackal"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Ragadozók (Carnivora)",
+    "family": "Kutyafélék (Canidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa",
+      "Ázsia"
+    ],
+    "countries": [
+      "Magyarország",
+      "Balkán országai",
+      "Délkelet-Európa",
+      "Közel-Kelet",
+      "Dél-Ázsia egyes részei"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű térségei; a pontos hazai elterjedés fajonként ellenőrzendő."
+    ],
+    "habitat": [
+      "Nádasok",
+      "Ártéri erdők",
+      "Bokros területek",
+      "Mezőgazdasági tájak",
+      "Gyepek"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj magyarországi előfordulása ismert vagy dokumentált. A pontos gyakoriság és állományadat külön ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Kisemlősök",
+      "Rovarok",
+      "Gyümölcsök",
+      "Dög",
+      "Madarak",
+      "Alkalmanként növényi táplálék"
+    ],
+    "behavior": [
+      "Többnyire alkonyatkor és éjszaka aktív",
+      "Párban vagy családi csoportban élhet",
+      "Változatos táplálékot fogyaszt",
+      "Hangos vonyítással kommunikálhat"
+    ],
+    "reproduction": "A párok rendszerint tavasszal nevelnek kölyköket. A kölykök védett kotorékban vagy más rejtett helyen születnek.",
+    "lifespan": null,
+    "description": "Közepes termetű, karcsú kutyaféle. Bundája sárgás, szürkés és vöröses árnyalatokat vegyíthet. Megjelenése a rókáéra és a kisebb farkaséra is emlékeztethet.",
+    "interestingFacts": [
+      "Az aranysakál természetes úton terjedt vissza Közép-Európa több területére.",
+      "Mindenevő, ezért jól alkalmazkodik a változó táplálékkínálathoz.",
+      "A párban élő sakálok gyakran közösen nevelik kölykeiket."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "A legfrissebb globális IUCN-besorolás ellenőrzendő.",
+    "hungarianStatus": "Magyarországon vadászható faj; az aktuális szabályozás ellenőrzendő.",
+    "populationTrend": "Magyarországon az utóbbi évtizedekben terjedését dokumentálták; helyi állományai változóak.",
+    "threats": [
+      "Élőhelyek átalakulása",
+      "Közúti gázolás",
+      "Betegségek és emberi konfliktusok"
+    ]
+  },
+  "photos": [
+    {
+      "url": "assets/images/animals/mammals/canis-aureus.jpg",
+      "attribution": "Giles Laurent",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:001_Golden_jackal_and_azureum_flowers_in_Jim_Corbett_National_Park_Photo_by_Giles_Laurent.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "IUCN Red List – fajkereső",
+      "url": "https://www.iucnredlist.org/search?query=canis-aureus&searchType=species",
+      "usedFor": [
+        "Globális természetvédelmi besorolás ellenőrzése"
+      ],
+      "license": "A felhasználási feltételek ellenőrzendők."
+    },
+    {
+      "name": "Nemzeti Jogszabálytár – természetvédelmi és vadászati jogszabályok",
+      "url": "https://njt.jog.gov.hu/",
+      "usedFor": [
+        "Magyarországi jogi védettség ellenőrzése"
+      ],
+      "license": "Jogszabályi szövegek."
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Az adatlap előzetes, szerkesztett lexikoni összefoglaló.",
+      "A fajspecifikus IUCN-besorolás és annak dátuma ellenőrzendő.",
+      "A magyarországi jogi státuszt a hatályos jogszabályok alapján külön ellenőrizni kell.",
+      "A felsorolt országok példák, nem teljes elterjedési listák.",
+      "A regionális gyakoriság és az állománytrend további ellenőrzést igényel.",
+      "Fénykép még nincs hozzárendelve; csak ellenőrzött licencű és megfelelően attribuált kép használható."
+    ]
+  }
+}

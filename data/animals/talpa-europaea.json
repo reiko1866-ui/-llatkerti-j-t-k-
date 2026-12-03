@@ -1,0 +1,118 @@
+{
+  "id": "talpa-europaea",
+  "names": {
+    "hu": "Vakond",
+    "scientific": "Talpa europaea",
+    "en": "European mole"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Eulipotyphla",
+    "family": "Vakondfélék (Talpidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa",
+      "Ázsia"
+    ],
+    "countries": [
+      "Magyarország",
+      "Ausztria",
+      "Szlovákia",
+      "Románia",
+      "Horvátország",
+      "Európa mérsékelt övi területei"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű síkvidéki, dombvidéki és hegyvidéki tájai; a faj élőhelyigénye szerint."
+    ],
+    "habitat": [
+      "Rétek",
+      "Legelők",
+      "Kertek",
+      "Lombos erdők talaja",
+      "Laza, nedves talajú területek"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert. A pontos gyakoriság területenként változik; országos egyedszámot ez az adatlap nem állít."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Földigiliszták",
+      "Rovarok lárvái",
+      "Talajlakó gerinctelenek"
+    ],
+    "behavior": [
+      "A föld alatt járatrendszert épít",
+      "A felszínen ritkán látható",
+      "Erős mellső lábaival ás",
+      "A járatokban zsákmányt keres és raktározhat"
+    ],
+    "reproduction": "A szaporodás jellemzően tavasszal történik. A nőstény föld alatti fészekkamrában hozza világra kölykeit.",
+    "lifespan": null,
+    "description": "Hengeres testű, bársonyos bundájú emlős. Szeme apró, fülei kívülről alig láthatók. Lapátszerű, kifelé forduló mellső lábai kiválóan alkalmasak ásásra.",
+    "interestingFacts": [
+      "A vakond nem rágcsáló, hanem rovarevő emlős.",
+      "A föld alatti járatokban főként gilisztákat és rovarlárvákat keres.",
+      "A vakondtúrás a föld alatti ásás során felszínre tolt talajból keletkezik."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "LC – nem fenyegetett; a legfrissebb fajértékelés dátuma ellenőrzendő.",
+    "hungarianStatus": "Magyarországon védett faj.",
+    "populationTrend": "Hazánkban sokféle talajú, megfelelő táplálékot kínáló területen előfordul.",
+    "threats": [
+      "Talajbolygatás és élőhelyvesztés",
+      "Talajszennyezés",
+      "Közvetlen emberi irtás"
+    ]
+  },
+  "photos": [
+    {
+      "url": "assets/images/animals/mammals/talpa-europaea.jpg",
+      "attribution": "Didier Descouens",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Talpa_europaea_MHNT.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Fertő–Hanság Nemzeti Park Igazgatóság – Természeti értékeink, állatvilág",
+      "url": "https://www.ferto-hansag.hu/kh/termeszetvedelem/termeszeti-ertekeink/programok/termeszetvedelem/termeszeti-ertekeink/allatvilag.html",
+      "usedFor": [
+        "Hazai előfordulás",
+        "Élőhelyi és védettségi háttér"
+      ],
+      "license": "A szöveg és képek újrafelhasználási feltételeit külön ellenőrizni kell."
+    },
+    {
+      "name": "Sóstói-erdő – Emlősök",
+      "url": "https://www.sostoierdo.hu/elovilag/emlosoek",
+      "usedFor": [
+        "Hazai emlősök ismertetése és ökológiai háttér"
+      ],
+      "license": "A felhasználási feltételeket külön ellenőrizni kell."
+    },
+    {
+      "name": "Nemzeti Jogszabálytár – 79/2004. (V. 4.) FVM rendelet",
+      "url": "https://njt.jog.gov.hu/jogszabaly/2004-79-20-82.50",
+      "usedFor": [
+        "Vadászható vadfajok jogi besorolása"
+      ],
+      "license": "Jogszabályi szöveg."
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "A fajleírások és az ökológiai összefoglalók előzetes lexikoni szövegek.",
+      "A magyarországi jogi státusz a megjelölt hazai források alapján került rögzítésre; a jogszabályi változásokat időszakosan ellenőrizni kell.",
+      "Az IUCN-besorolás fajspecifikus dátuma és legfrissebb értékelése további ellenőrzést igényel.",
+      "A felsorolt országok példák, nem teljes elterjedési listák.",
+      "Fénykép még nincs hozzárendelve. Csak ellenőrzött licencű, forrásmegjelöléssel ellátott kép használható."
+    ]
+  }
+}

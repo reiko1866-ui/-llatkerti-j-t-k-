@@ -1,0 +1,81 @@
+{
+  "id": "silurus-glanis",
+  "names": {
+    "hu": "Harcsa",
+    "scientific": "Silurus glanis",
+    "en": "Wels catfish"
+  },
+  "taxonomy": {
+    "class": "Sugarúszójú halak (Actinopterygii)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "A hazai elterjedés pontosítása ellenőrzést igényel"
+    ],
+    "habitat": [
+      "Nagy folyók, tavak, holtágak és mélyebb vízterületek"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Halak, rákok, kétéltűek és más vízi állatok"
+    ],
+    "behavior": [
+      "Többnyire a meder közelében tartózkodik; bajuszszálai érzékelésre szolgálnak"
+    ],
+    "reproduction": "A hím fészket készíthet sekélyebb, növényzettel borított részen és őrzi az ikrákat",
+    "lifespan": null,
+    "description": "Európa egyik legnagyobb termetű édesvízi hala; széles fejű, bajuszos.",
+    "interestingFacts": [
+      "Nagyon nagyra növő példányai több méteres hosszúságot is elérhetnek."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Haltani Társaság",
+      "url": "https://haltanitarsasag.hu/",
+      "usedFor": [
+        "Magyarországi halfajok és halismereti háttér"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "FishBase",
+      "url": "https://www.fishbase.se/",
+      "usedFor": [
+        "Halfajok biológiai és taxonómiai háttéradatai"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

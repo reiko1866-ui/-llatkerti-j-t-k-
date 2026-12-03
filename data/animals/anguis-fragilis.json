@@ -1,0 +1,81 @@
+{
+  "id": "anguis-fragilis",
+  "names": {
+    "hu": "Közönséges lábatlangyík",
+    "scientific": "Anguis fragilis",
+    "en": "Slow worm"
+  },
+  "taxonomy": {
+    "class": "Hüllők (Reptilia)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország (fajspecifikus előfordulás ellenőrzendő)"
+    ],
+    "hungarianRegions": [
+      "A hazai előfordulás és elterjedés fajspecifikus ellenőrzést igényel"
+    ],
+    "habitat": [
+      "Erdők, kertek, rétek, avaros és bokros területek"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és elterjedés fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Csigák, férgek és más puha testű gerinctelenek"
+    ],
+    "behavior": [
+      "Rejtőzködő, többnyire alkonyatkor és nedves időben aktív"
+    ],
+    "reproduction": "Elevenszülő",
+    "lifespan": null,
+    "description": "Lábatlan gyík sima, fényes pikkelyekkel.",
+    "interestingFacts": [
+      "Nem kígyó, hanem gyík; pislogni is képes."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Állami Természetvédelem",
+      "url": "https://termeszetvedelem.hu/",
+      "usedFor": [
+        "Magyarországi fajvédelmi és természetvédelmi háttér"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/",
+      "usedFor": [
+        "Hüllők taxonómiai és elterjedési háttéradatai"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A források háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

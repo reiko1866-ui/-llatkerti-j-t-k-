@@ -1,0 +1,81 @@
+{
+  "id": "sander-lucioperca",
+  "names": {
+    "hu": "Fogassüllő",
+    "scientific": "Sander lucioperca",
+    "en": "Zander"
+  },
+  "taxonomy": {
+    "class": "Sugarúszójú halak (Actinopterygii)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "A hazai elterjedés pontosítása ellenőrzést igényel"
+    ],
+    "habitat": [
+      "Nagyobb tavak, folyók, víztározók és csatornák"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Főként halak, kisebb korban vízi gerinctelenek is"
+    ],
+    "behavior": [
+      "Ragadozó; gyakran alkonyatkor és éjszaka aktív"
+    ],
+    "reproduction": "Ikráit a hím által őrzött, megtisztított aljzatra rakja",
+    "lifespan": null,
+    "description": "Karcsú testű ragadozó, nagy szemekkel és két hátúszóval.",
+    "interestingFacts": [
+      "Szeme gyenge fényben is jól alkalmazkodik a vadászathoz."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Haltani Társaság",
+      "url": "https://haltanitarsasag.hu/",
+      "usedFor": [
+        "Magyarországi halfajok és halismereti háttér"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "FishBase",
+      "url": "https://www.fishbase.se/",
+      "usedFor": [
+        "Halfajok biológiai és taxonómiai háttéradatai"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

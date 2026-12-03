@@ -1,0 +1,81 @@
+{
+  "id": "trachemys-scripta",
+  "names": {
+    "hu": "Vörösfülű ékszerteknős",
+    "scientific": "Trachemys scripta",
+    "en": "Pond slider"
+  },
+  "taxonomy": {
+    "class": "Hüllők (Reptilia)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország (fajspecifikus előfordulás ellenőrzendő)"
+    ],
+    "hungarianRegions": [
+      "A hazai előfordulás és elterjedés fajspecifikus ellenőrzést igényel"
+    ],
+    "habitat": [
+      "Tavak, csatornák, lassú folyók és városi vizek"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és elterjedés fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Vízinövények, rovarok, csigák, halak és kétéltűek"
+    ],
+    "behavior": [
+      "Sokat napozik vízből kiálló ágakon és köveken"
+    ],
+    "reproduction": "Tojásait szárazföldi talajba rakja",
+    "lifespan": null,
+    "description": "Észak-amerikai eredetű ékszerteknős; a fül mögötti vörös folt az alfajra jellemző.",
+    "interestingFacts": [
+      "Behurcolt inváziós faj lehet; szabadon engedni tilos."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Állami Természetvédelem",
+      "url": "https://termeszetvedelem.hu/",
+      "usedFor": [
+        "Magyarországi fajvédelmi és természetvédelmi háttér"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/",
+      "usedFor": [
+        "Hüllők taxonómiai és elterjedési háttéradatai"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A források háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

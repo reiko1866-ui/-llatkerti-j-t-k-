@@ -1,0 +1,122 @@
+{
+  "id": "cervus-elaphus",
+  "names": {
+    "hu": "Gímszarvas",
+    "scientific": "Cervus elaphus",
+    "en": "Red deer"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Párosujjú patások (Artiodactyla)",
+    "family": "Szarvasfélék (Cervidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa",
+      "Ázsia"
+    ],
+    "countries": [
+      "Magyarország",
+      "Ausztria",
+      "Szlovákia",
+      "Románia",
+      "Horvátország",
+      "Szlovénia",
+      "Európa és Ázsia több országa"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű síkvidéki, dombvidéki és hegyvidéki tájai; a faj élőhelyigénye szerint."
+    ],
+    "habitat": [
+      "Nagy kiterjedésű erdők",
+      "Erdőszélek",
+      "Ligetes területek",
+      "Hegyi erdők",
+      "Erdős-mocsaras élőhelyek"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert. A pontos gyakoriság területenként változik; országos egyedszámot ez az adatlap nem állít."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Füvek",
+      "Lágyszárú növények",
+      "Levelek",
+      "Hajtások",
+      "Rügyek",
+      "Fák kérge"
+    ],
+    "behavior": [
+      "A tehenek és borjak gyakran csapatokban élnek",
+      "A bikák a párzási időszakon kívül külön csoportokat alkothatnak",
+      "Ősszel zajlik a szarvasbőgés",
+      "Érzékeny hallása és szaglása segíti a tájékozódásban"
+    ],
+    "reproduction": "A párzási időszak, a szarvasbőgés jellemzően szeptemberben és októberben zajlik. A borjak többnyire a következő év késő tavaszán születnek.",
+    "lifespan": null,
+    "description": "Nagy termetű szarvasféle. A bikák évente megújuló, ágas agancsot növesztenek. Nyári bundájuk vörösesbarna, télen sötétebb és szürkés árnyalatú.",
+    "interestingFacts": [
+      "A szarvasbőgés a bikák közötti versengés és a párkeresés része.",
+      "Az agancs minden évben lehullik, majd újranő.",
+      "A gímszarvas fontos növényevő nagyvad, táplálkozása alakítja az erdei növényzetet."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "LC – nem fenyegetett; a legfrissebb fajértékelés dátuma ellenőrzendő.",
+    "hungarianStatus": "Magyarországon vadászható vadfaj.",
+    "populationTrend": "A hazai állomány helyenként jelentős, de az országos trendet külön vadgazdálkodási adatok alapján kell értékelni.",
+    "threats": [
+      "Élőhelyek feldarabolódása",
+      "Közúti és vasúti ütközések",
+      "Erdőfelújítási területeken okozott táplálkozási nyomás"
+    ]
+  },
+  "photos": [
+    {
+      "url": "assets/images/animals/mammals/cervus-elaphus.jpg",
+      "attribution": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_deer_(Cervus_elaphus)_hind.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Fertő–Hanság Nemzeti Park Igazgatóság – Természeti értékeink, állatvilág",
+      "url": "https://www.ferto-hansag.hu/kh/termeszetvedelem/termeszeti-ertekeink/programok/termeszetvedelem/termeszeti-ertekeink/allatvilag.html",
+      "usedFor": [
+        "Hazai előfordulás",
+        "Élőhelyi és védettségi háttér"
+      ],
+      "license": "A szöveg és képek újrafelhasználási feltételeit külön ellenőrizni kell."
+    },
+    {
+      "name": "Sóstói-erdő – Emlősök",
+      "url": "https://www.sostoierdo.hu/elovilag/emlosoek",
+      "usedFor": [
+        "Hazai emlősök ismertetése és ökológiai háttér"
+      ],
+      "license": "A felhasználási feltételeket külön ellenőrizni kell."
+    },
+    {
+      "name": "Nemzeti Jogszabálytár – 79/2004. (V. 4.) FVM rendelet",
+      "url": "https://njt.jog.gov.hu/jogszabaly/2004-79-20-82.50",
+      "usedFor": [
+        "Vadászható vadfajok jogi besorolása"
+      ],
+      "license": "Jogszabályi szöveg."
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "A fajleírások és az ökológiai összefoglalók előzetes lexikoni szövegek.",
+      "A magyarországi jogi státusz a megjelölt hazai források alapján került rögzítésre; a jogszabályi változásokat időszakosan ellenőrizni kell.",
+      "Az IUCN-besorolás fajspecifikus dátuma és legfrissebb értékelése további ellenőrzést igényel.",
+      "A felsorolt országok példák, nem teljes elterjedési listák.",
+      "Fénykép még nincs hozzárendelve. Csak ellenőrzött licencű, forrásmegjelöléssel ellátott kép használható."
+    ]
+  }
+}

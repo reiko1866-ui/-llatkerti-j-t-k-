@@ -1,0 +1,89 @@
+{
+  "id": "lucanus-cervus",
+  "names": {
+    "hu": "Nagy szarvasbogár",
+    "scientific": "Lucanus cervus",
+    "en": "European stag beetle"
+  },
+  "taxonomy": {
+    "class": "Rovarok (Insecta)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "A hazai elterjedés pontosítása ellenőrzést igényel"
+    ],
+    "habitat": [
+      "Idős tölgyesek, lombos erdők, parkok és fás területek"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "A lárvák korhadó faanyaggal táplálkoznak; a kifejlett bogarak fa kifolyó nedveit is fogyaszthatják"
+    ],
+    "behavior": [
+      "A hímek nagy, agancsszerű rágóikról ismerhetők fel"
+    ],
+    "reproduction": "Lárvája több évig fejlődik korhadó fában, majd bebábozódik",
+    "lifespan": null,
+    "description": "Európa egyik legnagyobb bogara; a hímek rágói feltűnően nagyok.",
+    "interestingFacts": [
+      "A lárvák fejlődése akár több évig is eltarthat."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Madártani és Természetvédelmi Egyesület",
+      "url": "https://mme.hu/",
+      "usedFor": [
+        "Természetvédelmi háttér és fajismeret"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "European Red List of Butterflies",
+      "url": "https://www.iucn.org/",
+      "usedFor": [
+        "Lepkék természetvédelmi háttere"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "Magyar Állami Természetvédelem",
+      "url": "https://termeszetvedelem.hu/",
+      "usedFor": [
+        "Magyarországi természetvédelmi háttér"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

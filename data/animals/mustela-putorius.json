@@ -1,0 +1,109 @@
+{
+  "id": "mustela-putorius",
+  "names": {
+    "hu": "Közönséges görény",
+    "scientific": "Mustela putorius",
+    "en": "European polecat"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Ragadozók (Carnivora)",
+    "family": "Menyétfélék (Mustelidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa",
+      "Ázsia"
+    ],
+    "countries": [
+      "Magyarország",
+      "Európa nagy része"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű térségei; a pontos hazai elterjedés fajonként ellenőrzendő."
+    ],
+    "habitat": [
+      "Vizes élőhelyek széle",
+      "Nádasok",
+      "Bokros területek",
+      "Erdőszélek",
+      "Mezőgazdasági tájak"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj magyarországi előfordulása ismert vagy dokumentált. A pontos gyakoriság és állományadat külön ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Rágcsálók",
+      "Békák",
+      "Kisemlősök",
+      "Madarak",
+      "Rovarok",
+      "Alkalmanként nyulak"
+    ],
+    "behavior": [
+      "Többnyire éjszaka aktív",
+      "Üregekben és rejtett búvóhelyeken pihen",
+      "Magányosan vadászik",
+      "Erős szagú váladékot bocsáthat ki veszély esetén"
+    ],
+    "reproduction": "A párzás rendszerint tavasszal történik. A nőstény védett búvóhelyen hozza világra kölykeit.",
+    "lifespan": null,
+    "description": "Zömökebb testű, rövid lábú menyétféle. Sötét bundáját világosabb arcmaszk és fülszegély teszi jellegzetessé. Elsősorban kisebb állatokkal táplálkozik.",
+    "interestingFacts": [
+      "A görény kiválóan alkalmazkodik a rejtett, bokros élőhelyekhez.",
+      "Táplálékában kétéltűek is szerepelhetnek.",
+      "A háziasított görény vad őse a közönséges görény."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "A legfrissebb globális IUCN-besorolás ellenőrzendő.",
+    "hungarianStatus": "Magyarországi jogi védettségi és vadászati besorolása ellenőrzendő.",
+    "populationTrend": "Hazai állományának pontos trendje külön felmérést igényel.",
+    "threats": [
+      "Vizes élőhelyek eltűnése",
+      "Közúti gázolás",
+      "Élőhelyek feldarabolódása"
+    ]
+  },
+  "photos": [
+    {
+      "url": "assets/images/animals/mammals/mustela-putorius.jpg",
+      "attribution": "Peter Trimming",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Storm_the_polecat.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "IUCN Red List – fajkereső",
+      "url": "https://www.iucnredlist.org/search?query=mustela-putorius&searchType=species",
+      "usedFor": [
+        "Globális természetvédelmi besorolás ellenőrzése"
+      ],
+      "license": "A felhasználási feltételek ellenőrzendők."
+    },
+    {
+      "name": "Nemzeti Jogszabálytár – természetvédelmi és vadászati jogszabályok",
+      "url": "https://njt.jog.gov.hu/",
+      "usedFor": [
+        "Magyarországi jogi védettség ellenőrzése"
+      ],
+      "license": "Jogszabályi szövegek."
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Az adatlap előzetes, szerkesztett lexikoni összefoglaló.",
+      "A fajspecifikus IUCN-besorolás és annak dátuma ellenőrzendő.",
+      "A magyarországi jogi státuszt a hatályos jogszabályok alapján külön ellenőrizni kell.",
+      "A felsorolt országok példák, nem teljes elterjedési listák.",
+      "A regionális gyakoriság és az állománytrend további ellenőrzést igényel.",
+      "Fénykép még nincs hozzárendelve; csak ellenőrzött licencű és megfelelően attribuált kép használható."
+    ]
+  }
+}

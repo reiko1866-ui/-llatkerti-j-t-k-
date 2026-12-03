@@ -1,0 +1,122 @@
+{
+  "id": "meles-meles",
+  "names": {
+    "hu": "Borz",
+    "scientific": "Meles meles",
+    "en": "European badger"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Ragadozók (Carnivora)",
+    "family": "Menyétfélék (Mustelidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa",
+      "Ázsia"
+    ],
+    "countries": [
+      "Magyarország",
+      "Ausztria",
+      "Szlovákia",
+      "Románia",
+      "Horvátország",
+      "Szerbia",
+      "Európa és Ázsia egyes részei"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű síkvidéki, dombvidéki és hegyvidéki tájai; a faj élőhelyigénye szerint."
+    ],
+    "habitat": [
+      "Lombos erdők",
+      "Erdőszélek",
+      "Bokros területek",
+      "Mezőgazdasági tájak",
+      "Ligetek"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert. A pontos gyakoriság területenként változik; országos egyedszámot ez az adatlap nem állít."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Földigiliszták",
+      "Rovarok és lárvák",
+      "Gyümölcsök",
+      "Gumók és gyökerek",
+      "Kisebb gerincesek",
+      "Dög"
+    ],
+    "behavior": [
+      "Többnyire éjszaka aktív",
+      "Kiterjedt föld alatti kotorékrendszert épít",
+      "Családi csoportokban is élhet",
+      "Járatait rendszeresen tisztítja és alommal béleli"
+    ],
+    "reproduction": "A párzás az év több időszakában is történhet, de a megtermékenyített petesejt fejlődése késleltetett. A kölykök rendszerint tél végén vagy tavasszal születnek a kotorékban.",
+    "lifespan": null,
+    "description": "Zömök testű, erős ásólábú ragadozó. Fehér fején két jellegzetes fekete sáv húzódik az orrtól a fülek felé. Bundája szürkés, lábai sötétek.",
+    "interestingFacts": [
+      "A borz kotorékrendszere több generáción át használatban maradhat.",
+      "Tápláléka változatos, évszakonként jelentősen módosulhat.",
+      "A borz erős karmaival hatékonyan ás."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "LC – nem fenyegetett; a legfrissebb fajértékelés dátuma ellenőrzendő.",
+    "hungarianStatus": "Magyarországon vadászható vadfaj.",
+    "populationTrend": "Hazánkban erdős és mozaikos mezőgazdasági tájakon is előfordul.",
+    "threats": [
+      "Közúti gázolás",
+      "Kotorékok zavarása és élőhelyvesztés",
+      "Betegségek"
+    ]
+  },
+  "photos": [
+    {
+      "url": "assets/images/animals/mammals/meles-meles.jpg",
+      "attribution": "Byrdyak",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D1%80%D1%81%D1%83%D0%BA.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Fertő–Hanság Nemzeti Park Igazgatóság – Természeti értékeink, állatvilág",
+      "url": "https://www.ferto-hansag.hu/kh/termeszetvedelem/termeszeti-ertekeink/programok/termeszetvedelem/termeszeti-ertekeink/allatvilag.html",
+      "usedFor": [
+        "Hazai előfordulás",
+        "Élőhelyi és védettségi háttér"
+      ],
+      "license": "A szöveg és képek újrafelhasználási feltételeit külön ellenőrizni kell."
+    },
+    {
+      "name": "Sóstói-erdő – Emlősök",
+      "url": "https://www.sostoierdo.hu/elovilag/emlosoek",
+      "usedFor": [
+        "Hazai emlősök ismertetése és ökológiai háttér"
+      ],
+      "license": "A felhasználási feltételeket külön ellenőrizni kell."
+    },
+    {
+      "name": "Nemzeti Jogszabálytár – 79/2004. (V. 4.) FVM rendelet",
+      "url": "https://njt.jog.gov.hu/jogszabaly/2004-79-20-82.50",
+      "usedFor": [
+        "Vadászható vadfajok jogi besorolása"
+      ],
+      "license": "Jogszabályi szöveg."
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "A fajleírások és az ökológiai összefoglalók előzetes lexikoni szövegek.",
+      "A magyarországi jogi státusz a megjelölt hazai források alapján került rögzítésre; a jogszabályi változásokat időszakosan ellenőrizni kell.",
+      "Az IUCN-besorolás fajspecifikus dátuma és legfrissebb értékelése további ellenőrzést igényel.",
+      "A felsorolt országok példák, nem teljes elterjedési listák.",
+      "Fénykép még nincs hozzárendelve. Csak ellenőrzött licencű, forrásmegjelöléssel ellátott kép használható."
+    ]
+  }
+}

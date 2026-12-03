@@ -1,0 +1,81 @@
+{
+  "id": "zamenis-longissimus",
+  "names": {
+    "hu": "Erdei sikló",
+    "scientific": "Zamenis longissimus",
+    "en": "Aesculapian snake"
+  },
+  "taxonomy": {
+    "class": "Hüllők (Reptilia)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország (fajspecifikus előfordulás ellenőrzendő)"
+    ],
+    "hungarianRegions": [
+      "A hazai előfordulás és elterjedés fajspecifikus ellenőrzést igényel"
+    ],
+    "habitat": [
+      "Lombos erdők, erdőszélek, bokros területek és régi épületek környéke"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és elterjedés fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Kisemlősök, madarak és tojások"
+    ],
+    "behavior": [
+      "Jól mászik; gyakran bokrokon és fákon is mozog"
+    ],
+    "reproduction": "Tojásait meleg, korhadó növényi anyagba vagy más védett helyre rakja",
+    "lifespan": null,
+    "description": "Nagy termetű, karcsú, nem mérges sikló.",
+    "interestingFacts": [
+      "Az ókori gyógyítás egyik jelképe, az Aszklépiosz-bot köré tekeredő kígyó ehhez a fajhoz kötődik."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Állami Természetvédelem",
+      "url": "https://termeszetvedelem.hu/",
+      "usedFor": [
+        "Magyarországi fajvédelmi és természetvédelmi háttér"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/",
+      "usedFor": [
+        "Hüllők taxonómiai és elterjedési háttéradatai"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A források háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

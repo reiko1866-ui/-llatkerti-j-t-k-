@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vadleső állat-adatlap",
+  "type": "object",
+  "required": [
+    "id",
+    "names",
+    "taxonomy",
+    "distribution",
+    "ecology",
+    "conservation",
+    "photos",
+    "sources",
+    "dataQuality"
+  ],
+  "properties": {
+    "id": {"type": "string"},
+    "names": {
+      "type": "object",
+      "required": ["hu", "scientific"],
+      "properties": {
+        "hu": {"type": "string"},
+        "scientific": {"type": "string"},
+        "en": {"type": "string"}
+      }
+    },
+    "taxonomy": {"type": "object"},
+    "distribution": {
+      "type": "object",
+      "properties": {
+        "continents": {"type": "array", "items": {"type": "string"}},
+        "countries": {"type": "array", "items": {"type": "string"}},
+        "hungarianRegions": {"type": "array", "items": {"type": "string"}},
+        "habitat": {"type": "array", "items": {"type": "string"}},
+        "frequency": {"type": "object"}
+      }
+    },
+    "ecology": {"type": "object"},
+    "conservation": {"type": "object"},
+    "photos": {"type": "array"},
+    "sources": {"type": "array"},
+    "dataQuality": {"type": "object"}
+  }
+}

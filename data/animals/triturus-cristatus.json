@@ -1,0 +1,81 @@
+{
+  "id": "triturus-cristatus",
+  "names": {
+    "hu": "Közönséges tarajosgőte",
+    "scientific": "Triturus cristatus",
+    "en": "Great crested newt"
+  },
+  "taxonomy": {
+    "class": "Kétéltűek (Amphibia)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyein; pontos elterjedés ellenőrzés alatt"
+    ],
+    "habitat": [
+      "Növényzettel gazdag tavak, mocsarak és erdős-vizes élőhelyek"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és elterjedés fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Rovarok, lárvák, férgek, csigák és kisebb vízi állatok"
+    ],
+    "behavior": [
+      "A szaporodási időszakban vízi életmódú, később szárazföldön rejtőzik"
+    ],
+    "reproduction": "A petéket vízinövények leveleire hajtogatja",
+    "lifespan": null,
+    "description": "Nagy termetű gőte; a hím hátán és farkán feltűnő taraj látható.",
+    "interestingFacts": [
+      "A hím násztaraja különösen látványos."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Állami Természetvédelem – fajadatbázis",
+      "url": "https://termeszetvedelem.hu/",
+      "usedFor": [
+        "Magyarországi védettségi adatok ellenőrzéséhez"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "AmphibiaWeb",
+      "url": "https://amphibiaweb.org/",
+      "usedFor": [
+        "Kétéltűek biológiai és elterjedési háttéradatai"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A források háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

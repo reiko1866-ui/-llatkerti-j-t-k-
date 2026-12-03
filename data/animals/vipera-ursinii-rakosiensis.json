@@ -1,0 +1,81 @@
+{
+  "id": "vipera-ursinii-rakosiensis",
+  "names": {
+    "hu": "Rákosi vipera",
+    "scientific": "Vipera ursinii rakosiensis",
+    "en": "Hungarian meadow viper"
+  },
+  "taxonomy": {
+    "class": "Hüllők (Reptilia)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország (fajspecifikus előfordulás ellenőrzendő)"
+    ],
+    "hungarianRegions": [
+      "A hazai előfordulás és elterjedés fajspecifikus ellenőrzést igényel"
+    ],
+    "habitat": [
+      "Síkvidéki, természetközeli gyepek és nedvesebb rétek"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és elterjedés fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Főként sáskák és más nagyobb rovarok, alkalmanként kisebb gerincesek"
+    ],
+    "behavior": [
+      "Rejtőzködő, kis termetű vipera; többnyire a növényzet között mozog"
+    ],
+    "reproduction": "Elevenszülő",
+    "lifespan": null,
+    "description": "Kis termetű, ritka mérges kígyó, hazánk kiemelt természetvédelmi értéke.",
+    "interestingFacts": [
+      "A világ egyik legritkább viperája; megőrzése különösen fontos."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Állami Természetvédelem",
+      "url": "https://termeszetvedelem.hu/",
+      "usedFor": [
+        "Magyarországi fajvédelmi és természetvédelmi háttér"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/",
+      "usedFor": [
+        "Hüllők taxonómiai és elterjedési háttéradatai"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A források háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

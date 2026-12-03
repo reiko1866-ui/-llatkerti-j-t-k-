@@ -1,0 +1,81 @@
+{
+  "id": "lacerta-agilis",
+  "names": {
+    "hu": "Fürge gyík",
+    "scientific": "Lacerta agilis",
+    "en": "Sand lizard"
+  },
+  "taxonomy": {
+    "class": "Hüllők (Reptilia)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország (fajspecifikus előfordulás ellenőrzendő)"
+    ],
+    "hungarianRegions": [
+      "A hazai előfordulás és elterjedés fajspecifikus ellenőrzést igényel"
+    ],
+    "habitat": [
+      "Rétek, erdőszélek, homokos területek és cserjések"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és elterjedés fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Rovarok, pókok és más gerinctelenek"
+    ],
+    "behavior": [
+      "Nappal aktív; napozik, majd veszély esetén gyorsan fedezékbe húzódik"
+    ],
+    "reproduction": "Tojásait laza, napos talajba rakja",
+    "lifespan": null,
+    "description": "Zömökebb testű gyík; a hím nászidőszakban zöld oldalszínt viselhet.",
+    "interestingFacts": [
+      "A hímek tavaszi színezete különösen feltűnő."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Állami Természetvédelem",
+      "url": "https://termeszetvedelem.hu/",
+      "usedFor": [
+        "Magyarországi fajvédelmi és természetvédelmi háttér"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "The Reptile Database",
+      "url": "https://reptile-database.reptarium.cz/",
+      "usedFor": [
+        "Hüllők taxonómiai és elterjedési háttéradatai"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A források háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

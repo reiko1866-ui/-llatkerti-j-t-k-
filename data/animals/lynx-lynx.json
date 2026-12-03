@@ -1,0 +1,112 @@
+{
+  "id": "lynx-lynx",
+  "names": {
+    "hu": "Eurázsiai hiúz",
+    "scientific": "Lynx lynx",
+    "en": "Eurasian lynx"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Ragadozók (Carnivora)",
+    "family": "Macskafélék (Felidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa",
+      "Ázsia"
+    ],
+    "countries": [
+      "Magyarország",
+      "Szlovákia",
+      "Románia",
+      "Ausztria",
+      "Európa és Ázsia erdős vidékei"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű térségei; a pontos hazai elterjedés fajonként ellenőrzendő."
+    ],
+    "habitat": [
+      "Összefüggő erdők",
+      "Hegyvidéki erdők",
+      "Sziklás erdőszélek",
+      "Sűrű aljnövényzetű területek"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj magyarországi előfordulása ismert vagy dokumentált. A pontos gyakoriság és állományadat külön ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Őz",
+      "Szarvasfélék fiatal egyedei",
+      "Mezei nyúl",
+      "Rókák",
+      "Kisebb emlősök",
+      "Madarak"
+    ],
+    "behavior": [
+      "Magányos és rejtőzködő életmódú",
+      "Többnyire alkonyatkor és éjszaka aktív",
+      "Nagy területet járhat be",
+      "Csendben, lesből vadászik"
+    ],
+    "reproduction": "A párzás rendszerint tél végén vagy kora tavasszal történik. A nőstény rejtett helyen hozza világra kölykeit, és egyedül gondoskodik róluk.",
+    "lifespan": null,
+    "description": "Nagy termetű macskaféle, jellegzetes fülpamacsokkal és rövid, fekete végű farokkal. Bundája világos vagy vörösesbarna, gyakran sötét foltokkal tarkított.",
+    "interestingFacts": [
+      "A hiúz fülpamacsai jellegzetes külső bélyegek.",
+      "Nagy, szőrös mancsai segítik a havas terepen való mozgásban.",
+      "A hiúz zsákmányát többnyire lesből közelíti meg."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "A globális IUCN-besorolás és a helyi európai állományok helyzete külön ellenőrzendő.",
+    "hungarianStatus": "Magyarországon fokozottan védett faj.",
+    "populationTrend": "Hazánkban ritka, elsősorban az északi hegyvidékhez kötődő faj; rendszeres jelenléte külön megfigyelésekkel követhető.",
+    "threats": [
+      "Élőhelyek feldarabolódása",
+      "Orvvadászat",
+      "Zavarás",
+      "Zsákmányállatok csökkenése"
+    ]
+  },
+  "photos": [
+    {
+      "url": "assets/images/animals/mammals/lynx-lynx.jpg",
+      "attribution": "Bernard Landgraf (User:Baerni)",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lynx_lynx_poing.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "IUCN Red List – fajkereső",
+      "url": "https://www.iucnredlist.org/search?query=lynx-lynx&searchType=species",
+      "usedFor": [
+        "Globális természetvédelmi besorolás ellenőrzése"
+      ],
+      "license": "A felhasználási feltételek ellenőrzendők."
+    },
+    {
+      "name": "Nemzeti Jogszabálytár – természetvédelmi és vadászati jogszabályok",
+      "url": "https://njt.jog.gov.hu/",
+      "usedFor": [
+        "Magyarországi jogi védettség ellenőrzése"
+      ],
+      "license": "Jogszabályi szövegek."
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Az adatlap előzetes, szerkesztett lexikoni összefoglaló.",
+      "A fajspecifikus IUCN-besorolás és annak dátuma ellenőrzendő.",
+      "A magyarországi jogi státuszt a hatályos jogszabályok alapján külön ellenőrizni kell.",
+      "A felsorolt országok példák, nem teljes elterjedési listák.",
+      "A regionális gyakoriság és az állománytrend további ellenőrzést igényel.",
+      "Fénykép még nincs hozzárendelve; csak ellenőrzött licencű és megfelelően attribuált kép használható."
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "pelophylax-ridibundus",
+  "names": {
+    "hu": "Nagy tavibéka",
+    "scientific": "Pelophylax ridibundus",
+    "en": "Marsh frog"
+  },
+  "taxonomy": {
+    "class": "Kétéltűek (Amphibia)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyein; pontos elterjedés ellenőrzés alatt"
+    ],
+    "habitat": [
+      "Tavak, folyók, csatornák, holtágak és mocsarak"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és elterjedés fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Rovarok, pókok, vízi gerinctelenek, kisebb halak és kétéltűek"
+    ],
+    "behavior": [
+      "A vízparton gyakran napozik, veszély esetén gyorsan a vízbe ugrik"
+    ],
+    "reproduction": "Petéit nagyobb csomókban rakja vízinövények közé",
+    "lifespan": null,
+    "description": "Nagy termetű, többnyire zöldes színű vízibéka.",
+    "interestingFacts": [
+      "Erőteljes hangja messzire hallatszik a vízparton."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Állami Természetvédelem – fajadatbázis",
+      "url": "https://termeszetvedelem.hu/",
+      "usedFor": [
+        "Magyarországi védettségi adatok ellenőrzéséhez"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "AmphibiaWeb",
+      "url": "https://amphibiaweb.org/",
+      "usedFor": [
+        "Kétéltűek biológiai és elterjedési háttéradatai"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A források háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

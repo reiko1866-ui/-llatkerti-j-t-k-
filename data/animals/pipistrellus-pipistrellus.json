@@ -1,0 +1,111 @@
+{
+  "id": "pipistrellus-pipistrellus",
+  "names": {
+    "hu": "Törpedenevér",
+    "scientific": "Pipistrellus pipistrellus",
+    "en": "Common pipistrelle"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Denevérek (Chiroptera)",
+    "family": "Simaorrú denevérek (Vespertilionidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa",
+      "Ázsia"
+    ],
+    "countries": [
+      "Magyarország",
+      "Európa nagy része",
+      "Észak-Afrika egyes területei",
+      "Nyugat-Ázsia"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű térségei; a pontos hazai elterjedés fajonként ellenőrzendő."
+    ],
+    "habitat": [
+      "Erdőszélek",
+      "Parkok",
+      "Kertek",
+      "Vizes élőhelyek",
+      "Települések épületei"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj magyarországi előfordulása ismert vagy dokumentált. A pontos gyakoriság és állományadat külön ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Szúnyogok",
+      "Apró éjszakai lepkék",
+      "Legyek",
+      "Szúnyogszerű rovarok",
+      "Más repülő rovarok"
+    ],
+    "behavior": [
+      "Éjszaka aktív",
+      "Ultrahangos tájékozódást használ",
+      "Alkonyatkor gyakran épületek és fák körül vadászik",
+      "Nappal védett résekben és épületekben pihen"
+    ],
+    "reproduction": "A nőstények tavasszal vagy kora nyáron szülőkolóniákat alkotnak. Többnyire egy kölyköt hoznak világra, amelyet az anya gondoz.",
+    "lifespan": null,
+    "description": "Apró termetű denevér, barnás bundával és keskeny szárnyakkal. Gyors, fordulékony repülő, amely elsősorban kisebb rovarokra vadászik.",
+    "interestingFacts": [
+      "A törpedenevér ultrahangok segítségével tájékozódik és találja meg zsákmányát.",
+      "Egyetlen éjszaka alatt sok apró rovart fogyaszthat el.",
+      "A denevérek fontos szerepet játszanak az éjszakai rovarok természetes szabályozásában."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "A legfrissebb globális IUCN-besorolás ellenőrzendő.",
+    "hungarianStatus": "Magyarországon védett denevérfaj; az aktuális jogi besorolás ellenőrzendő.",
+    "populationTrend": "Hazai előfordulása településeken és természetes élőhelyeken is ismert; állománytrendje külön monitorozást igényel.",
+    "threats": [
+      "Épületek felújítása során eltűnő búvóhelyek",
+      "Rovarirtó szerek",
+      "Táplálékforrások csökkenése",
+      "Zavarás a telelőhelyeken"
+    ]
+  },
+  "photos": [
+    {
+      "url": "assets/images/animals/mammals/pipistrellus-pipistrellus.jpg",
+      "attribution": "Égoïté",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pipistrellus-pipistrellus.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "IUCN Red List – fajkereső",
+      "url": "https://www.iucnredlist.org/search?query=pipistrellus-pipistrellus&searchType=species",
+      "usedFor": [
+        "Globális természetvédelmi besorolás ellenőrzése"
+      ],
+      "license": "A felhasználási feltételek ellenőrzendők."
+    },
+    {
+      "name": "Nemzeti Jogszabálytár – természetvédelmi és vadászati jogszabályok",
+      "url": "https://njt.jog.gov.hu/",
+      "usedFor": [
+        "Magyarországi jogi védettség ellenőrzése"
+      ],
+      "license": "Jogszabályi szövegek."
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Az adatlap előzetes, szerkesztett lexikoni összefoglaló.",
+      "A fajspecifikus IUCN-besorolás és annak dátuma ellenőrzendő.",
+      "A magyarországi jogi státuszt a hatályos jogszabályok alapján külön ellenőrizni kell.",
+      "A felsorolt országok példák, nem teljes elterjedési listák.",
+      "A regionális gyakoriság és az állománytrend további ellenőrzést igényel.",
+      "Fénykép még nincs hozzárendelve; csak ellenőrzött licencű és megfelelően attribuált kép használható."
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "cerambyx-cerdo",
+  "names": {
+    "hu": "Nagy hőscincér",
+    "scientific": "Cerambyx cerdo",
+    "en": "Great capricorn beetle"
+  },
+  "taxonomy": {
+    "class": "Rovarok (Insecta)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "A hazai elterjedés pontosítása ellenőrzést igényel"
+    ],
+    "habitat": [
+      "Melegkedvelő, idős tölgyesek és magányos öreg tölgyfák"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "A lárvák tölgyfák elhalt vagy legyengült faanyagában fejlődnek; a kifejlett bogár fa nedveit fogyaszthatja"
+    ],
+    "behavior": [
+      "A kifejlett bogár főként alkonyatkor és éjszaka aktív"
+    ],
+    "reproduction": "A nőstény a tölgy kérgének repedéseibe rakja petéit; a lárvák a fában fejlődnek",
+    "lifespan": null,
+    "description": "Nagy termetű cincér, rendkívül hosszú csápokkal.",
+    "interestingFacts": [
+      "Lárvája több évig élhet a tölgyfa belsejében."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Madártani és Természetvédelmi Egyesület",
+      "url": "https://mme.hu/",
+      "usedFor": [
+        "Természetvédelmi háttér és fajismeret"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "European Red List of Butterflies",
+      "url": "https://www.iucn.org/",
+      "usedFor": [
+        "Lepkék természetvédelmi háttere"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "Magyar Állami Természetvédelem",
+      "url": "https://termeszetvedelem.hu/",
+      "usedFor": [
+        "Magyarországi természetvédelmi háttér"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

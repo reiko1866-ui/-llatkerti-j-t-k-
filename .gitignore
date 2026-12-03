@@ -1,0 +1,7 @@
+*.bak
+*.backup
+*.before-*
+*.mentes-elott
+data/animals/*.json.bak
+node_modules/
+.DS_Store

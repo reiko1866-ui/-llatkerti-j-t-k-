@@ -1,0 +1,123 @@
+{
+  "id": "lutra-lutra",
+  "names": {
+    "hu": "Vidra",
+    "scientific": "Lutra lutra",
+    "en": "Eurasian otter"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Ragadozók (Carnivora)",
+    "family": "Menyétfélék (Mustelidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa",
+      "Ázsia"
+    ],
+    "countries": [
+      "Magyarország",
+      "Ausztria",
+      "Szlovákia",
+      "Románia",
+      "Horvátország",
+      "Szerbia",
+      "Európa és Ázsia jelentős része"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű síkvidéki, dombvidéki és hegyvidéki tájai; a faj élőhelyigénye szerint."
+    ],
+    "habitat": [
+      "Folyók",
+      "Tavak",
+      "Halastavak",
+      "Mocsarak",
+      "Csatornák",
+      "Nádas vízpartok"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert. A pontos gyakoriság területenként változik; országos egyedszámot ez az adatlap nem állít."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Halak",
+      "Kétéltűek",
+      "Rákok",
+      "Vízhez kötődő gerinctelenek",
+      "Alkalmanként kisebb vízimadarak és emlősök"
+    ],
+    "behavior": [
+      "Kiválóan úszik és merül",
+      "Többnyire alkonyatkor és éjszaka aktív",
+      "A vízparton pihenőhelyeket és búvóhelyeket használ",
+      "Jelenlétét gyakran ürülékével, úgynevezett hullatékkal jelzi"
+    ],
+    "reproduction": "A vidra szaporodása nem kötődik szigorúan egyetlen évszakhoz. A nőstény védett kotorékban hozza világra kölykeit, és hosszabb ideig gondoskodik róluk.",
+    "lifespan": null,
+    "description": "Hosszúkás testű, rövid lábú, sűrű bundájú ragadozó. Ujjai között úszóhártya feszül, farka erős és izmos. A vízi életmódhoz kiválóan alkalmazkodott.",
+    "interestingFacts": [
+      "A vidra bajuszszálai segítenek érzékelni a víz alatti mozgásokat.",
+      "A vízparti növényzet és a zavartalan búvóhelyek fontosak számára.",
+      "A vidra jelenléte a vizes élőhelyek állapotáról is információt adhat."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "NT – mérsékelten fenyegetett globális IUCN-besorolásként szerepel a korábbi értékelésben; frissítés ellenőrzendő.",
+    "hungarianStatus": "Magyarországon fokozottan védett faj.",
+    "populationTrend": "A hazai előfordulás több víztest mentén ismert; a helyi állományok és élőhelyek állapota eltérő.",
+    "threats": [
+      "Vízszennyezés",
+      "Közúti gázolás vízfolyások keresztezésénél",
+      "Vízparti élőhelyek eltűnése",
+      "Halászati eszközök okozta veszélyek"
+    ]
+  },
+  "photos": [
+    {
+      "url": "assets/images/animals/mammals/lutra-lutra.jpg",
+      "attribution": "Alexander Leisser",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:European_otter_02.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Fertő–Hanság Nemzeti Park Igazgatóság – Természeti értékeink, állatvilág",
+      "url": "https://www.ferto-hansag.hu/kh/termeszetvedelem/termeszeti-ertekeink/programok/termeszetvedelem/termeszeti-ertekeink/allatvilag.html",
+      "usedFor": [
+        "Hazai előfordulás",
+        "Élőhelyi és védettségi háttér"
+      ],
+      "license": "A szöveg és képek újrafelhasználási feltételeit külön ellenőrizni kell."
+    },
+    {
+      "name": "Sóstói-erdő – Emlősök",
+      "url": "https://www.sostoierdo.hu/elovilag/emlosoek",
+      "usedFor": [
+        "Hazai emlősök ismertetése és ökológiai háttér"
+      ],
+      "license": "A felhasználási feltételeket külön ellenőrizni kell."
+    },
+    {
+      "name": "Nemzeti Jogszabálytár – 79/2004. (V. 4.) FVM rendelet",
+      "url": "https://njt.jog.gov.hu/jogszabaly/2004-79-20-82.50",
+      "usedFor": [
+        "Vadászható vadfajok jogi besorolása"
+      ],
+      "license": "Jogszabályi szöveg."
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "A fajleírások és az ökológiai összefoglalók előzetes lexikoni szövegek.",
+      "A magyarországi jogi státusz a megjelölt hazai források alapján került rögzítésre; a jogszabályi változásokat időszakosan ellenőrizni kell.",
+      "Az IUCN-besorolás fajspecifikus dátuma és legfrissebb értékelése további ellenőrzést igényel.",
+      "A felsorolt országok példák, nem teljes elterjedési listák.",
+      "Fénykép még nincs hozzárendelve. Csak ellenőrzött licencű, forrásmegjelöléssel ellátott kép használható."
+    ]
+  }
+}

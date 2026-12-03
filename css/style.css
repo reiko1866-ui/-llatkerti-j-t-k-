@@ -504,3 +504,202 @@ body {
   background: rgba(255, 255, 255, .35);
   line-height: 1.5;
 }
+
+/* VADLESŐ – lexikon adatlap: nyugodt, természetes színek */
+#encyclopedia-results .feature-panel {
+  background: #E9DFC5;
+  color: #3A3027;
+  border: 1px solid #789078;
+  text-align: left;
+}
+
+#encyclopedia-results .feature-panel h2,
+#encyclopedia-results .feature-panel h3 {
+  color: #263F32;
+}
+
+#encyclopedia-results .feature-panel p,
+#encyclopedia-results .feature-panel li {
+  color: #3A3027;
+}
+
+#encyclopedia-results .feature-panel a,
+#encyclopedia-results .feature-panel a:visited {
+  color: #526F54;
+  text-decoration: underline;
+}
+
+#encyclopedia-results .feature-panel a:hover,
+#encyclopedia-results .feature-panel a:focus {
+  color: #263F32;
+}
+
+/* VADLESŐ – egységes, jól olvasható világos panelek */
+.feature-panel {
+  background: #E9DFC5;
+  color: #3A3027;
+  border-color: #789078;
+}
+
+.feature-panel h2,
+.feature-panel h3 {
+  color: #263F32;
+}
+
+.feature-panel p,
+.feature-panel li {
+  color: #3A3027;
+}
+
+.feature-panel .coming-soon,
+.coming-soon {
+  color: #263F32 !important;
+}
+
+.camera-panel {
+  color: #3A3027;
+}
+
+.camera-panel h1,
+.camera-panel h2,
+.camera-panel h3,
+.camera-panel p,
+.camera-panel label {
+  color: #3A3027;
+}
+
+.care-habitat {
+  color: #263F32;
+  text-shadow: none;
+}
+
+/* VADLESŐ – egységes, szemkímélő kontraszt minden játékbeli nézetben */
+.view .feature-panel,
+.view .camera-panel,
+.view .care-animal-profile,
+.view .animal-card {
+  background: #E9DFC5 !important;
+  color: #3A3027 !important;
+  border-color: #789078 !important;
+  text-shadow: none !important;
+}
+
+.view .feature-panel *,
+.view .camera-panel *,
+.view .care-animal-profile *,
+.view .animal-card * {
+  text-shadow: none !important;
+}
+
+.view .feature-panel h1,
+.view .feature-panel h2,
+.view .feature-panel h3,
+.view .camera-panel h1,
+.view .camera-panel h2,
+.view .camera-panel h3,
+.view .care-animal-profile h1,
+.view .care-animal-profile h2,
+.view .care-animal-profile h3,
+.view .animal-card h1,
+.view .animal-card h2,
+.view .animal-card h3 {
+  color: #263F32 !important;
+}
+
+.view .feature-panel p,
+.view .feature-panel label,
+.view .feature-panel li,
+.view .camera-panel p,
+.view .camera-panel label,
+.view .care-animal-profile p,
+.view .care-animal-profile li,
+.view .animal-card p {
+  color: #3A3027 !important;
+}
+
+.view .feature-panel a,
+.view .care-animal-profile a {
+  color: #365F45 !important;
+}
+
+.view .feature-panel button,
+.view .camera-panel button,
+.view .care-animal-profile button,
+.view .animal-card button {
+  background: #DCE8C9 !important;
+  color: #263D2D !important;
+  border: 1px solid #789078 !important;
+}
+
+/* Kedvencek – olvasható, szemkímélő színek */
+#animal-care-view .care-animal-card {
+  background: #E9DFC5 !important;
+  color: #263F32 !important;
+  border-color: #789078 !important;
+}
+
+#animal-care-view .care-animal-profile {
+  background: #E9DFC5 !important;
+  color: #3A3027 !important;
+  border-color: #789078 !important;
+}
+
+#animal-care-view .care-animal-profile h1,
+#animal-care-view .care-animal-profile h2,
+#animal-care-view .care-animal-profile h3,
+#animal-care-view .care-animal-profile strong,
+#animal-care-view .care-animal-profile label {
+  color: #263F32 !important;
+}
+
+#animal-care-view .care-animal-profile p,
+#animal-care-view .care-animal-profile li,
+#animal-care-view .care-animal-profile span {
+  color: #3A3027 !important;
+}
+
+#animal-care-view .care-animal-profile .care-habitat {
+  background: #DCE8C9 !important;
+  color: #263F32 !important;
+  text-shadow: none !important;
+  border-color: #789078 !important;
+}
+
+#animal-care-view .care-animal-profile .coming-soon {
+  background: #DCE8C9 !important;
+  color: #263F32 !important;
+}
+
+#animal-care-view .care-animal-profile button {
+  background: #DCE8C9 !important;
+  color: #263F32 !important;
+  border-color: #789078 !important;
+}
+
+/* Kedvenc adatlap – élőhelypanel olvasható színei */
+#care-animal-profile .care-habitat {
+  background: #E9DFC5 !important;
+  color: #263F32 !important;
+  text-shadow: none !important;
+  border: 2px solid #789078 !important;
+}
+
+#care-animal-profile .care-habitat strong,
+#care-animal-profile .care-habitat p,
+#care-animal-profile .care-habitat div {
+  color: #263F32 !important;
+  text-shadow: none !important;
+}
+
+/* Kedvenc adatlap – következő szint és közös élmények szöveg */
+#care-animal-profile .coming-soon {
+  background: #DCE8C9 !important;
+  color: #263F32 !important;
+  border: 1px solid #789078 !important;
+  text-shadow: none !important;
+}
+
+#care-animal-profile .coming-soon * {
+  color: #263F32 !important;
+  text-shadow: none !important;
+}

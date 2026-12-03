@@ -1,0 +1,81 @@
+{
+  "id": "cyprinus-carpio",
+  "names": {
+    "hu": "Ponty",
+    "scientific": "Cyprinus carpio",
+    "en": "Common carp"
+  },
+  "taxonomy": {
+    "class": "Sugarúszójú halak (Actinopterygii)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "A hazai elterjedés pontosítása ellenőrzést igényel"
+    ],
+    "habitat": [
+      "Tavak, holtágak, csatornák és lassú folyású folyók"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Férgek, rovarlárvák, puhatestűek, növényi részek és magvak"
+    ],
+    "behavior": [
+      "A meder közelében keresgél; táplálkozás közben felkavarhatja az üledéket"
+    ],
+    "reproduction": "Íváskor sekély, növényzettel benőtt vízterületekre húzódik; ikráit növényekre rakja",
+    "lifespan": null,
+    "description": "Magas hátú, nagy pikkelyű, bajuszszálakkal rendelkező pontyféle.",
+    "interestingFacts": [
+      "A tógazdaságok egyik legfontosabb tenyésztett halfaja."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Haltani Társaság",
+      "url": "https://haltanitarsasag.hu/",
+      "usedFor": [
+        "Magyarországi halfajok és halismereti háttér"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "FishBase",
+      "url": "https://www.fishbase.se/",
+      "usedFor": [
+        "Halfajok biológiai és taxonómiai háttéradatai"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

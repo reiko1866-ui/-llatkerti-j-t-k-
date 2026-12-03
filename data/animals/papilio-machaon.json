@@ -1,0 +1,89 @@
+{
+  "id": "papilio-machaon",
+  "names": {
+    "hu": "Fecskefarkú lepke",
+    "scientific": "Papilio machaon",
+    "en": "Old world swallowtail"
+  },
+  "taxonomy": {
+    "class": "Rovarok (Insecta)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "A hazai elterjedés pontosítása ellenőrzést igényel"
+    ],
+    "habitat": [
+      "Nyílt rétek, kertek, mezők és napos területek"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Hernyója ernyősvirágzatú növények, például vadmurok és kapor leveleit fogyasztja; a kifejlett lepke nektárt szív"
+    ],
+    "behavior": [
+      "Nappal aktív, erőteljesen és messzire repül"
+    ],
+    "reproduction": "Petéit tápnövényeire rakja; hernyója bábbá alakul, majd kikel a lepke",
+    "lifespan": null,
+    "description": "Nagy termetű, sárga-fekete mintázatú lepke, hátsó szárnyain farokszerű nyúlványokkal.",
+    "interestingFacts": [
+      "Hernyója veszély esetén narancsszínű, villás szervet, úgynevezett osmeteriumot fordíthat ki."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Madártani és Természetvédelmi Egyesület",
+      "url": "https://mme.hu/",
+      "usedFor": [
+        "Természetvédelmi háttér és fajismeret"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "European Red List of Butterflies",
+      "url": "https://www.iucn.org/",
+      "usedFor": [
+        "Lepkék természetvédelmi háttere"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "Magyar Állami Természetvédelem",
+      "url": "https://termeszetvedelem.hu/",
+      "usedFor": [
+        "Magyarországi természetvédelmi háttér"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

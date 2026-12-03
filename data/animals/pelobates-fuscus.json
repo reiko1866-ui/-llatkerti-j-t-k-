@@ -1,0 +1,81 @@
+{
+  "id": "pelobates-fuscus",
+  "names": {
+    "hu": "Barna ásóbéka",
+    "scientific": "Pelobates fuscus",
+    "en": "Common spadefoot"
+  },
+  "taxonomy": {
+    "class": "Kétéltűek (Amphibia)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyein; pontos elterjedés ellenőrzés alatt"
+    ],
+    "habitat": [
+      "Laza talajú síkvidéki területek, homokos és löszös vidékek"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és elterjedés fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Rovarok, pókok, férgek és más talajlakó gerinctelenek"
+    ],
+    "behavior": [
+      "Nappal a talajba ássa magát, éjjel táplálkozik"
+    ],
+    "reproduction": "Petéit hosszú zsinórokban rakja vízbe",
+    "lifespan": null,
+    "description": "Zömök testű béka, függőleges pupillával és ásásra alkalmas hátsó lábbal.",
+    "interestingFacts": [
+      "Hátsó lábának ásósarkantyújával gyorsan beássa magát."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Állami Természetvédelem – fajadatbázis",
+      "url": "https://termeszetvedelem.hu/",
+      "usedFor": [
+        "Magyarországi védettségi adatok ellenőrzéséhez"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "AmphibiaWeb",
+      "url": "https://amphibiaweb.org/",
+      "usedFor": [
+        "Kétéltűek biológiai és elterjedési háttéradatai"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A források háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "turdus-philomelos",
+  "names": {
+    "hu": "Énekes rigó",
+    "scientific": "Turdus philomelos",
+    "en": "Song thrush"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "A hazai elterjedés pontosítása ellenőrzést igényel"
+    ],
+    "habitat": [
+      "Lombos és vegyes erdők, parkok, kertek"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Földigiliszták, csigák, rovarok és bogyók"
+    ],
+    "behavior": [
+      "A talajon keresgél, gyakran köveken töri fel a csigaházakat"
+    ],
+    "reproduction": "Fészkét bokrokra vagy fákra építi; tojásait a tojó költi ki",
+    "lifespan": null,
+    "description": "Barna hátú, pettyes mellű énekesmadár.",
+    "interestingFacts": [
+      "Énekében változatos, ismétlődő motívumok hallhatók."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Madártani és Természetvédelmi Egyesület",
+      "url": "https://mme.hu/",
+      "usedFor": [
+        "Magyarországi madárfajok és madárvédelmi háttér"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "BirdLife International",
+      "url": "https://www.birdlife.org/",
+      "usedFor": [
+        "Madárfajok természetvédelmi és elterjedési háttéradatai"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

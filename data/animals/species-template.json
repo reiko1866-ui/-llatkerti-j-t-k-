@@ -1,0 +1,44 @@
+{
+  "id": "",
+  "names": {
+    "hu": "",
+    "scientific": "",
+    "en": ""
+  },
+  "taxonomy": {
+    "class": "",
+    "order": "",
+    "family": ""
+  },
+  "distribution": {
+    "continents": [],
+    "countries": ["Magyarország"],
+    "hungarianRegions": [],
+    "habitat": [],
+    "frequency": {
+      "label": "Nincs ellenőrzött adat",
+      "details": null
+    }
+  },
+  "ecology": {
+    "diet": [],
+    "behavior": [],
+    "reproduction": null,
+    "lifespan": null,
+    "description": null,
+    "interestingFacts": []
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [],
+  "sources": [],
+  "dataQuality": {
+    "status": "incomplete",
+    "lastVerified": null,
+    "notes": []
+  }
+}

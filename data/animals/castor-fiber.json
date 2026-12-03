@@ -1,0 +1,121 @@
+{
+  "id": "castor-fiber",
+  "names": {
+    "hu": "Eurázsiai hód",
+    "scientific": "Castor fiber",
+    "en": "Eurasian beaver"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Rágcsálók (Rodentia)",
+    "family": "Hód-félék (Castoridae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa",
+      "Ázsia"
+    ],
+    "countries": [
+      "Magyarország",
+      "Ausztria",
+      "Szlovákia",
+      "Románia",
+      "Horvátország",
+      "Szerbia",
+      "Európa és Ázsia mérsékelt övi vidékei"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű síkvidéki, dombvidéki és hegyvidéki tájai; a faj élőhelyigénye szerint."
+    ],
+    "habitat": [
+      "Folyók és patakok partja",
+      "Tavak",
+      "Ártéri erdők",
+      "Csatornák",
+      "Fás vízpartok"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert. A pontos gyakoriság területenként változik; országos egyedszámot ez az adatlap nem állít."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Fűz és nyár kérge",
+      "Vízparti lágyszárú növények",
+      "Levelek",
+      "Fiatal hajtások",
+      "Vízinövények"
+    ],
+    "behavior": [
+      "Főként alkonyatkor és éjszaka aktív",
+      "Jól úszik, víz alatt hosszabb ideig is képes haladni",
+      "Fogaival fákat dönthet ki",
+      "Várat vagy partfalba vájt üreget használhat búvóhelyként"
+    ],
+    "reproduction": "A hódok többnyire tartós családi csoportokban élnek. A nőstény évente egyszer, tavasszal hozza világra kölykeit.",
+    "lifespan": null,
+    "description": "Nagy termetű, vízhez kötődő rágcsáló. Legfeltűnőbb bélyege a széles, lapos, pikkelyes farka és erős, narancssárga metszőfoga.",
+    "interestingFacts": [
+      "A hód foga folyamatosan nő, ezért rendszeres rágással koptatja.",
+      "A hódgátak és vízparti munkái átalakíthatják a vizes élőhelyeket.",
+      "A hód úszás közben a farkát kormányzásra is használja."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "LC – nem fenyegetett; a legfrissebb fajértékelés dátuma ellenőrzendő.",
+    "hungarianStatus": "Magyarországon védett faj.",
+    "populationTrend": "A visszatelepülés és természetes terjedés nyomán hazai előfordulása több vízfolyás mentén ismert.",
+    "threats": [
+      "Vízparti élőhelyek átalakítása",
+      "Konfliktusok a vízgazdálkodással és fakitermeléssel",
+      "Közúti gázolás"
+    ]
+  },
+  "photos": [
+    {
+      "url": "assets/images/animals/mammals/castor-fiber.jpg",
+      "attribution": "Per Harald Olsen",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Beaver_pho34.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Fertő–Hanság Nemzeti Park Igazgatóság – Természeti értékeink, állatvilág",
+      "url": "https://www.ferto-hansag.hu/kh/termeszetvedelem/termeszeti-ertekeink/programok/termeszetvedelem/termeszeti-ertekeink/allatvilag.html",
+      "usedFor": [
+        "Hazai előfordulás",
+        "Élőhelyi és védettségi háttér"
+      ],
+      "license": "A szöveg és képek újrafelhasználási feltételeit külön ellenőrizni kell."
+    },
+    {
+      "name": "Sóstói-erdő – Emlősök",
+      "url": "https://www.sostoierdo.hu/elovilag/emlosoek",
+      "usedFor": [
+        "Hazai emlősök ismertetése és ökológiai háttér"
+      ],
+      "license": "A felhasználási feltételeket külön ellenőrizni kell."
+    },
+    {
+      "name": "Nemzeti Jogszabálytár – 79/2004. (V. 4.) FVM rendelet",
+      "url": "https://njt.jog.gov.hu/jogszabaly/2004-79-20-82.50",
+      "usedFor": [
+        "Vadászható vadfajok jogi besorolása"
+      ],
+      "license": "Jogszabályi szöveg."
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "A fajleírások és az ökológiai összefoglalók előzetes lexikoni szövegek.",
+      "A magyarországi jogi státusz a megjelölt hazai források alapján került rögzítésre; a jogszabályi változásokat időszakosan ellenőrizni kell.",
+      "Az IUCN-besorolás fajspecifikus dátuma és legfrissebb értékelése további ellenőrzést igényel.",
+      "A felsorolt országok példák, nem teljes elterjedési listák.",
+      "Fénykép még nincs hozzárendelve. Csak ellenőrzött licencű, forrásmegjelöléssel ellátott kép használható."
+    ]
+  }
+}

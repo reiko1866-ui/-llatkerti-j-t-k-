@@ -1,0 +1,47 @@
+{
+  "sources": [
+    {
+      "id": "wikipedia-hu",
+      "name": "Magyar Wikipédia",
+      "url": "https://hu.wikipedia.org/",
+      "purpose": ["magyar nyelvű fajleírás", "élőhely", "táplálkozás", "viselkedés"],
+      "license": "CC BY-SA 4.0 vagy az adott oldal feltüntetett licence",
+      "requirements": ["forrásmegjelölés", "licenc feltüntetése", "átdolgozás jelölése"]
+    },
+    {
+      "id": "wikidata",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "purpose": ["tudományos nevek", "rendszertani adatok", "strukturált fajadatok"],
+      "license": "CC0"
+    },
+    {
+      "id": "gbif",
+      "name": "Global Biodiversity Information Facility",
+      "url": "https://www.gbif.org/",
+      "purpose": ["fajazonosítás", "előfordulási adatok", "földrajzi elterjedés"],
+      "license": "Az egyes adatkészletek saját licence szerint"
+    },
+    {
+      "id": "inaturalist",
+      "name": "iNaturalist",
+      "url": "https://www.inaturalist.org/",
+      "purpose": ["természetfotók", "megfigyelési adatok"],
+      "license": "Fotónként ellenőrizendő"
+    },
+    {
+      "id": "iucn",
+      "name": "IUCN Red List",
+      "url": "https://www.iucnredlist.org/",
+      "purpose": ["globális természetvédelmi státusz"],
+      "license": "Felhasználás előtt ellenőrizendő"
+    },
+    {
+      "id": "mme",
+      "name": "Magyar Madártani és Természetvédelmi Egyesület",
+      "url": "https://mme.hu/",
+      "purpose": ["magyarországi fajlisták", "madarak", "kétéltűek", "hüllők"],
+      "license": "Felhasználás előtt ellenőrizendő"
+    }
+  ]
+}

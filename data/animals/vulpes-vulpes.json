@@ -1,0 +1,122 @@
+{
+  "id": "vulpes-vulpes",
+  "names": {
+    "hu": "Vörös róka",
+    "scientific": "Vulpes vulpes",
+    "en": "Red fox"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Ragadozók (Carnivora)",
+    "family": "Kutyafélék (Canidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa",
+      "Ázsia"
+    ],
+    "countries": [
+      "Magyarország",
+      "Ausztria",
+      "Szlovákia",
+      "Románia",
+      "Horvátország",
+      "Szerbia",
+      "Európa számos országa"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű síkvidéki, dombvidéki és hegyvidéki tájai; a faj élőhelyigénye szerint."
+    ],
+    "habitat": [
+      "Lombos és tűlevelű erdők",
+      "Erdőszélek",
+      "Mezőgazdasági területek",
+      "Gyepek",
+      "Települések környéke"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert. A pontos gyakoriság területenként változik; országos egyedszámot ez az adatlap nem állít."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Rágcsálók",
+      "Nyulak",
+      "Madarak és tojások",
+      "Rovarok",
+      "Gyümölcsök",
+      "Dög"
+    ],
+    "behavior": [
+      "Többnyire alkonyatkor és éjszaka aktív",
+      "Magányosan vadászik",
+      "Kotorékban pihen és neveli kölykeit",
+      "Kiváló szaglása és hallása van"
+    ],
+    "reproduction": "A párzás rendszerint télen történik. A nőstény tavasszal általában 4–6 kölyköt hoz világra a kotorékban.",
+    "lifespan": null,
+    "description": "Közepes termetű, karcsú ragadozó jellegzetes vöröses bundával, hegyes fülekkel és hosszú, bozontos farokkal. A farok vége gyakran fehér. Rendkívül alkalmazkodóképes, változatos élőhelyeken képes megélni.",
+    "interestingFacts": [
+      "A róka tápláléka az évszakok és a helyi kínálat szerint változik.",
+      "Hallása segítségével a hó vagy a magas fű alatt mozgó kisállatokat is észlelheti.",
+      "A róka fontos szerepet játszik a rágcsálóállomány természetes szabályozásában."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "LC – nem fenyegetett; a legfrissebb fajértékelés dátuma ellenőrzendő.",
+    "hungarianStatus": "Magyarországon nem védett, vadászható faj.",
+    "populationTrend": "A hazai állomány helyenként változó; egységes országos trendet ez az adatlap nem állapít meg.",
+    "threats": [
+      "Közúti gázolás",
+      "Betegségek, különösen a veszettség és a rühösség",
+      "Élőhelyek átalakulása"
+    ]
+  },
+  "photos": [
+    {
+      "url": "assets/images/animals/mammals/vulpes-vulpes.png",
+      "attribution": "Chuck Homler, Focus On Wildlife",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_Fox_Portrait.png"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Fertő–Hanság Nemzeti Park Igazgatóság – Természeti értékeink, állatvilág",
+      "url": "https://www.ferto-hansag.hu/kh/termeszetvedelem/termeszeti-ertekeink/programok/termeszetvedelem/termeszeti-ertekeink/allatvilag.html",
+      "usedFor": [
+        "Hazai előfordulás",
+        "Élőhelyi és védettségi háttér"
+      ],
+      "license": "A szöveg és képek újrafelhasználási feltételeit külön ellenőrizni kell."
+    },
+    {
+      "name": "Sóstói-erdő – Emlősök",
+      "url": "https://www.sostoierdo.hu/elovilag/emlosoek",
+      "usedFor": [
+        "Hazai emlősök ismertetése és ökológiai háttér"
+      ],
+      "license": "A felhasználási feltételeket külön ellenőrizni kell."
+    },
+    {
+      "name": "Nemzeti Jogszabálytár – 79/2004. (V. 4.) FVM rendelet",
+      "url": "https://njt.jog.gov.hu/jogszabaly/2004-79-20-82.50",
+      "usedFor": [
+        "Vadászható vadfajok jogi besorolása"
+      ],
+      "license": "Jogszabályi szöveg."
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "A fajleírások és az ökológiai összefoglalók előzetes lexikoni szövegek.",
+      "A magyarországi jogi státusz a megjelölt hazai források alapján került rögzítésre; a jogszabályi változásokat időszakosan ellenőrizni kell.",
+      "Az IUCN-besorolás fajspecifikus dátuma és legfrissebb értékelése további ellenőrzést igényel.",
+      "A felsorolt országok példák, nem teljes elterjedési listák.",
+      "Fénykép még nincs hozzárendelve. Csak ellenőrzött licencű, forrásmegjelöléssel ellátott kép használható."
+    ]
+  }
+}

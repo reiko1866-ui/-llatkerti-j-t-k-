@@ -1,0 +1,110 @@
+{
+  "id": "canis-lupus",
+  "names": {
+    "hu": "Szürke farkas",
+    "scientific": "Canis lupus",
+    "en": "Grey wolf"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Ragadozók (Carnivora)",
+    "family": "Kutyafélék (Canidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa",
+      "Ázsia"
+    ],
+    "countries": [
+      "Magyarország",
+      "Európa több országa",
+      "Észak-Amerika",
+      "Ázsia nagy része"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű térségei; a pontos hazai elterjedés fajonként ellenőrzendő."
+    ],
+    "habitat": [
+      "Nagy kiterjedésű erdők",
+      "Hegyvidékek",
+      "Bokros területek",
+      "Nyílt, ritkán lakott tájak"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj magyarországi előfordulása ismert vagy dokumentált. A pontos gyakoriság és állományadat külön ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Szarvasfélék",
+      "Vaddisznó",
+      "Őz",
+      "Kisemlősök",
+      "Dög"
+    ],
+    "behavior": [
+      "Falkában vagy kisebb családi csoportban élhet",
+      "Nagy területeket jár be",
+      "Üvöltéssel kommunikál",
+      "Rendkívül fejlett szaglással rendelkezik"
+    ],
+    "reproduction": "A falka szaporodó párja rendszerint tavasszal neveli kölykeit. A kölykök védett kotorékban vagy más búvóhelyen születnek.",
+    "lifespan": null,
+    "description": "Nagy termetű, erős testalkatú ragadozó. Bundájának színe a szürkétől a barnás árnyalatokig változhat. Hosszú lábai és erős állkapcsa a nagyobb zsákmány elejtését is lehetővé teszik.",
+    "interestingFacts": [
+      "A farkasok családi csoportjai együttműködve vadászhatnak.",
+      "A farkasok fontos szerepet töltenek be a nagy növényevők állományainak szabályozásában.",
+      "A falka tagjai hangokkal, testtartással és szagjelzésekkel kommunikálnak."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "A globális és európai állományok besorolása eltérhet; a pontos IUCN-értékelés ellenőrzendő.",
+    "hungarianStatus": "Magyarországon fokozottan védett faj; a vonatkozó jogszabályokat és kivételeket ellenőrizni kell.",
+    "populationTrend": "Hazai előfordulása elsősorban az északi hegyvidéki térségekhez kötődik; állománya nehezen becsülhető.",
+    "threats": [
+      "Élőhelyek feldarabolódása",
+      "Illegális elejtés",
+      "Közúti gázolás",
+      "Ember és nagyragadozók közötti konfliktusok"
+    ]
+  },
+  "photos": [
+    {
+      "url": "assets/images/animals/mammals/canis-lupus.jpg",
+      "attribution": "User:Mas3cf",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Eurasian_wolf_2.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "IUCN Red List – fajkereső",
+      "url": "https://www.iucnredlist.org/search?query=canis-lupus&searchType=species",
+      "usedFor": [
+        "Globális természetvédelmi besorolás ellenőrzése"
+      ],
+      "license": "A felhasználási feltételek ellenőrzendők."
+    },
+    {
+      "name": "Nemzeti Jogszabálytár – természetvédelmi és vadászati jogszabályok",
+      "url": "https://njt.jog.gov.hu/",
+      "usedFor": [
+        "Magyarországi jogi védettség ellenőrzése"
+      ],
+      "license": "Jogszabályi szövegek."
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Az adatlap előzetes, szerkesztett lexikoni összefoglaló.",
+      "A fajspecifikus IUCN-besorolás és annak dátuma ellenőrzendő.",
+      "A magyarországi jogi státuszt a hatályos jogszabályok alapján külön ellenőrizni kell.",
+      "A felsorolt országok példák, nem teljes elterjedési listák.",
+      "A regionális gyakoriság és az állománytrend további ellenőrzést igényel.",
+      "Fénykép még nincs hozzárendelve; csak ellenőrzött licencű és megfelelően attribuált kép használható."
+    ]
+  }
+}

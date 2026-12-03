@@ -1,0 +1,81 @@
+{
+  "id": "upupa-epops",
+  "names": {
+    "hu": "Búbos banka",
+    "scientific": "Upupa epops",
+    "en": "Eurasian hoopoe"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "A hazai elterjedés pontosítása ellenőrzést igényel"
+    ],
+    "habitat": [
+      "Nyílt, meleg területek, legelők, gyümölcsösök és ligetes tájak"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Rovarok, lárvák, pajorok és más talajlakó gerinctelenek"
+    ],
+    "behavior": [
+      "Hosszú csőrével a talajban kutat táplálék után"
+    ],
+    "reproduction": "Odúkban, faüregekben és épületrésekben költ",
+    "lifespan": null,
+    "description": "Narancsos tollazatú, fekete-fehér szárnyú madár, jellegzetes bóbitával.",
+    "interestingFacts": [
+      "Bóbitáját izgalmi állapotban legyezőszerűen szétterítheti."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Madártani és Természetvédelmi Egyesület",
+      "url": "https://mme.hu/",
+      "usedFor": [
+        "Magyarországi madárfajok és madárvédelmi háttér"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "BirdLife International",
+      "url": "https://www.birdlife.org/",
+      "usedFor": [
+        "Madárfajok természetvédelmi és elterjedési háttéradatai"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

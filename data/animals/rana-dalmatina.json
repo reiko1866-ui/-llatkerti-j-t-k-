@@ -1,0 +1,138 @@
+{
+  "id": "rana-dalmatina",
+  "names": {
+    "hu": "Erdei béka",
+    "scientific": "Rana dalmatina",
+    "en": "Agile frog"
+  },
+  "taxonomy": {
+    "class": "Kétéltűek (Amphibia)",
+    "order": "Farkatlan kétéltűek (Anura)",
+    "family": "Valódi békafélék (Ranidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa",
+      "Ázsia nyugati pereme"
+    ],
+    "countries": [
+      "Magyarország",
+      "Ausztria",
+      "Horvátország",
+      "Szlovákia",
+      "Szlovénia",
+      "Románia",
+      "Szerbia",
+      "Csehország",
+      "Németország",
+      "Franciaország",
+      "Olaszország",
+      "Görögország",
+      "Bulgária",
+      "Ukrajna",
+      "Törökország európai része"
+    ],
+    "hungarianRegions": [
+      "Magyarország síkvidéki és dombvidéki lombos erdős területei"
+    ],
+    "habitat": [
+      "Tölgyesek",
+      "Bükkösök",
+      "Ligeterdők",
+      "Ártéri erdők",
+      "Nedves erdei rétek",
+      "Erdei tavak és időszakos vízállások"
+    ],
+    "frequency": {
+      "label": "Hazánkban gyakori",
+      "details": "Az MME szerint a hazai tölgy- és bükkerdőkben széles körben elterjedt. Ez nem jelent minden élőhelyen azonos gyakoriságot."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Rovarok",
+      "Férgek",
+      "Meztelencsigák",
+      "Más apró gerinctelen állatok"
+    ],
+    "behavior": [
+      "Többnyire éjszaka aktív",
+      "Párás, nyirkos időben nappal is előjöhet",
+      "A párzási időszakon kívül főként szárazföldön tartózkodik",
+      "Hosszú hátsó lábaival nagyokat ugrik",
+      "Ősszel szárazföldi búvóhelyen telel"
+    ],
+    "reproduction": "Kora tavasszal, rendszerint február végétől vagy március elejétől keresi fel a szaporodóhelyeket. A nőstény több száz, általában 400–2000 petét rak le gömbölyded csomókban, sekély erdei vizekbe. Az ebihalak késő tavasszal vagy nyár elején alakulnak át.",
+    "lifespan": null,
+    "description": "Karcsú testű, hosszú hátsó lábú békafaj. Háta többnyire világosbarna vagy drapp, orra hegyes, hasa világos színű. A hátsó lábakon gyakran sötét harántsávok láthatók. A lombos erdők jellegzetes lakója, de a környező nedves réteken is vadászik.",
+    "interestingFacts": [
+      "Erős hátsó lábaival akár 1–2 méteres ugrásokra is képes.",
+      "A szaporodási időszakon kívül is viszonylag távol kerülhet a víztől.",
+      "Petéit különálló, gömbölyded csomókban helyezi el.",
+      "Hegyes orra és hosszú lábai segítenek megkülönböztetni más barna békáktól."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "LC – nem fenyegetett, európai értékelés, 2023-as felmérés",
+    "hungarianStatus": "Védett faj",
+    "populationTrend": "Az európai értékelés csökkenő trendet jelez; a magyarországi állománytrend külön ellenőrzendő.",
+    "threats": [
+      "Közúti gázolás a szaporodóhelyekre történő vándorláskor",
+      "Erdei kisvizek és szaporodóhelyek eltűnése",
+      "Élőhelyek átalakítása és feldarabolódása"
+    ]
+  },
+  "photos": [
+    {
+      "url": "assets/images/animals/rana-dalmatina.jpg",
+      "attribution": "Angelo Casto",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rana_agile,_rana_dalmatina.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Magyar Madártani és Természetvédelmi Egyesület – Erdei béka",
+      "url": "https://www.mme.hu/keteltuek-es-hullok/erdei-beka",
+      "usedFor": [
+        "Hazai élőhely",
+        "Táplálkozás",
+        "Viselkedés",
+        "Szaporodás",
+        "Hazai gyakoriság"
+      ],
+      "license": "A szöveg és képek felhasználási feltételeit külön ellenőrizni kell."
+    },
+    {
+      "name": "Magyar Állami Természetvédelem – Erdei béka",
+      "url": "https://termeszetvedelem.hu/talalati-oldal/?id=1335&type=vedett-fajok",
+      "usedFor": [
+        "Hazai jogi védettség",
+        "Természetvédelmi érték",
+        "Védelmi besorolás"
+      ],
+      "license": "Forrásmegjelölés szükséges; felhasználási feltételek ellenőrzendők."
+    },
+    {
+      "name": "IUCN Red List – Rana dalmatina",
+      "url": "https://doi.org/10.2305/IUCN.UK.2024-2.RLTS.T58584A200718410.en",
+      "usedFor": [
+        "Európai elterjedés",
+        "Élőhely",
+        "Európai természetvédelmi státusz",
+        "Európai állománytrend"
+      ],
+      "license": "Az IUCN felhasználási feltételei érvényesek."
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "A magyarországi élőhelyre, gyakoriságra és jogi védelemre vonatkozó adatokat hazai források alapján rögzítettük.",
+      "Az IUCN-adatok európai értékelést tükröznek, nem külön magyarországi állománybecslést.",
+      "A magyarországi állománytrend és a pontos regionális elterjedés további ellenőrzést igényel.",
+      "Fénykép még nincs hozzárendelve. Csak ellenőrzött licencű és megfelelően attribuált kép használható."
+    ]
+  }
+}

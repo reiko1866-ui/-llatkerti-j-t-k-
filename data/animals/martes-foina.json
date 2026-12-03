@@ -1,0 +1,110 @@
+{
+  "id": "martes-foina",
+  "names": {
+    "hu": "Nyest",
+    "scientific": "Martes foina",
+    "en": "Stone marten"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Ragadozók (Carnivora)",
+    "family": "Menyétfélék (Mustelidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa",
+      "Ázsia"
+    ],
+    "countries": [
+      "Magyarország",
+      "Közép- és Dél-Európa",
+      "Nyugat- és Közép-Ázsia"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű térségei; a pontos hazai elterjedés fajonként ellenőrzendő."
+    ],
+    "habitat": [
+      "Települések",
+      "Padlások és melléképületek",
+      "Sziklás területek",
+      "Erdőszélek",
+      "Bokros élőhelyek"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj magyarországi előfordulása ismert vagy dokumentált. A pontos gyakoriság és állományadat külön ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Kisemlősök",
+      "Madarak és tojások",
+      "Rovarok",
+      "Gyümölcsök",
+      "Bogyók",
+      "Dög"
+    ],
+    "behavior": [
+      "Többnyire éjszaka aktív",
+      "Jól mászik",
+      "Magányos életmódú",
+      "Gyakran használ épületeket búvóhelyként"
+    ],
+    "reproduction": "A párzás nyáron történik, de a késleltetett beágyazódás miatt a kölykök rendszerint a következő tavasszal születnek.",
+    "lifespan": null,
+    "description": "Karcsú testű, hosszú farkú ragadozó. Bundája barnásszürke, torkán gyakran jól látható, világos, villás alakú folt található. Jól alkalmazkodik az ember által átalakított környezethez.",
+    "interestingFacts": [
+      "A nyest gyakran megtelepszik padlásokon és épületekben.",
+      "Tápláléka az évszakok szerint változik.",
+      "Ügyesen mozog tetőkön, falakon és fákon."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "A legfrissebb globális IUCN-besorolás ellenőrzendő.",
+    "hungarianStatus": "Magyarországi vadászati és természetvédelmi jogi státusza külön ellenőrzendő.",
+    "populationTrend": "Pontos hazai állománytrend külön felmérést igényel.",
+    "threats": [
+      "Közúti gázolás",
+      "Élőhelyek átalakulása",
+      "Ember és állat közötti konfliktusok"
+    ]
+  },
+  "photos": [
+    {
+      "url": "assets/images/animals/mammals/martes-foina.jpg",
+      "attribution": "Franco Atirador",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Beech_Marten.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "IUCN Red List – fajkereső",
+      "url": "https://www.iucnredlist.org/search?query=martes-foina&searchType=species",
+      "usedFor": [
+        "Globális természetvédelmi besorolás ellenőrzése"
+      ],
+      "license": "A felhasználási feltételek ellenőrzendők."
+    },
+    {
+      "name": "Nemzeti Jogszabálytár – természetvédelmi és vadászati jogszabályok",
+      "url": "https://njt.jog.gov.hu/",
+      "usedFor": [
+        "Magyarországi jogi védettség ellenőrzése"
+      ],
+      "license": "Jogszabályi szövegek."
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Az adatlap előzetes, szerkesztett lexikoni összefoglaló.",
+      "A fajspecifikus IUCN-besorolás és annak dátuma ellenőrzendő.",
+      "A magyarországi jogi státuszt a hatályos jogszabályok alapján külön ellenőrizni kell.",
+      "A felsorolt országok példák, nem teljes elterjedési listák.",
+      "A regionális gyakoriság és az állománytrend további ellenőrzést igényel.",
+      "Fénykép még nincs hozzárendelve; csak ellenőrzött licencű és megfelelően attribuált kép használható."
+    ]
+  }
+}

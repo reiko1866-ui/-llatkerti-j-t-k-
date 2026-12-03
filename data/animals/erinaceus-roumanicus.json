@@ -1,0 +1,122 @@
+{
+  "id": "erinaceus-roumanicus",
+  "names": {
+    "hu": "Keleti sün",
+    "scientific": "Erinaceus roumanicus",
+    "en": "Northern white-breasted hedgehog"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Eulipotyphla",
+    "family": "Sünfélék (Erinaceidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa",
+      "Ázsia"
+    ],
+    "countries": [
+      "Magyarország",
+      "Ausztria keleti része",
+      "Szlovákia",
+      "Románia",
+      "Horvátország",
+      "Szerbia",
+      "Balkán és Kelet-Európa több országa"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű síkvidéki, dombvidéki és hegyvidéki tájai; a faj élőhelyigénye szerint."
+    ],
+    "habitat": [
+      "Lombos erdők széle",
+      "Cserjések",
+      "Kertek",
+      "Parkok",
+      "Sövények és bokros területek"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert. A pontos gyakoriság területenként változik; országos egyedszámot ez az adatlap nem állít."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Bogarak",
+      "Földigiliszták",
+      "Csigák",
+      "Lárvák",
+      "Más kisebb gerinctelenek"
+    ],
+    "behavior": [
+      "Többnyire éjszaka aktív",
+      "Veszély esetén tüskés labdává gömbölyödik",
+      "Nappal avarban vagy bokrok alatt rejtőzik",
+      "A hideg időszakban téli nyugalomba vonul"
+    ],
+    "reproduction": "A sünök a melegebb hónapokban szaporodnak. A nőstény védett fészekben hozza világra kölykeit, és kezdetben egyedül gondozza őket.",
+    "lifespan": null,
+    "description": "Zömök testű, rövid lábú emlős, hátát több ezer módosult szőrszálból kialakult tüske borítja. A keleti sün világos mellkasi foltjáról is felismerhető.",
+    "interestingFacts": [
+      "A sün tüskéi módosult szőrszálak.",
+      "A téli nyugalom alatt testhőmérséklete és anyagcseréje jelentősen lecsökken.",
+      "A kerti sün számára a vegyszermentes, búvóhelyekben gazdag kert kedvező."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "LC – nem fenyegetett; a legfrissebb fajértékelés dátuma ellenőrzendő.",
+    "hungarianStatus": "Magyarországon védett faj.",
+    "populationTrend": "Települési és természetközeli élőhelyeken egyaránt előfordul; országos trendje külön felmérést igényel.",
+    "threats": [
+      "Közúti gázolás",
+      "Kerti gépek és avarégetés",
+      "Rovarirtó szerek és táplálékcsökkenés",
+      "Búvóhelyek eltűnése"
+    ]
+  },
+  "photos": [
+    {
+      "url": "assets/images/animals/mammals/erinaceus-roumanicus.jpg",
+      "attribution": "George Chernilevsky",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Erinaceus_roumanicus_2013_G5.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Fertő–Hanság Nemzeti Park Igazgatóság – Természeti értékeink, állatvilág",
+      "url": "https://www.ferto-hansag.hu/kh/termeszetvedelem/termeszeti-ertekeink/programok/termeszetvedelem/termeszeti-ertekeink/allatvilag.html",
+      "usedFor": [
+        "Hazai előfordulás",
+        "Élőhelyi és védettségi háttér"
+      ],
+      "license": "A szöveg és képek újrafelhasználási feltételeit külön ellenőrizni kell."
+    },
+    {
+      "name": "Sóstói-erdő – Emlősök",
+      "url": "https://www.sostoierdo.hu/elovilag/emlosoek",
+      "usedFor": [
+        "Hazai emlősök ismertetése és ökológiai háttér"
+      ],
+      "license": "A felhasználási feltételeket külön ellenőrizni kell."
+    },
+    {
+      "name": "Nemzeti Jogszabálytár – 79/2004. (V. 4.) FVM rendelet",
+      "url": "https://njt.jog.gov.hu/jogszabaly/2004-79-20-82.50",
+      "usedFor": [
+        "Vadászható vadfajok jogi besorolása"
+      ],
+      "license": "Jogszabályi szöveg."
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "A fajleírások és az ökológiai összefoglalók előzetes lexikoni szövegek.",
+      "A magyarországi jogi státusz a megjelölt hazai források alapján került rögzítésre; a jogszabályi változásokat időszakosan ellenőrizni kell.",
+      "Az IUCN-besorolás fajspecifikus dátuma és legfrissebb értékelése további ellenőrzést igényel.",
+      "A felsorolt országok példák, nem teljes elterjedési listák.",
+      "Fénykép még nincs hozzárendelve. Csak ellenőrzött licencű, forrásmegjelöléssel ellátott kép használható."
+    ]
+  }
+}

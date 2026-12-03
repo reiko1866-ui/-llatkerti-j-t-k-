@@ -1,0 +1,110 @@
+{
+  "id": "felis-silvestris",
+  "names": {
+    "hu": "Vadmacska",
+    "scientific": "Felis silvestris",
+    "en": "European wildcat"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Ragadozók (Carnivora)",
+    "family": "Macskafélék (Felidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa",
+      "Ázsia"
+    ],
+    "countries": [
+      "Magyarország",
+      "Közép- és Dél-Európa",
+      "Kaukázus",
+      "Nyugat-Ázsia egyes részei"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű térségei; a pontos hazai elterjedés fajonként ellenőrzendő."
+    ],
+    "habitat": [
+      "Nagy kiterjedésű erdők",
+      "Ártéri erdők",
+      "Bokros erdőszélek",
+      "Sűrű aljnövényzetű élőhelyek"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj magyarországi előfordulása ismert vagy dokumentált. A pontos gyakoriság és állományadat külön ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Pockok",
+      "Egerek",
+      "Kisemlősök",
+      "Madarak",
+      "Alkalmanként kétéltűek"
+    ],
+    "behavior": [
+      "Magányos és rejtőzködő életmódú",
+      "Többnyire alkonyatkor és éjszaka aktív",
+      "Territóriumot tart fenn",
+      "Jó hallása és látása segíti a vadászatban"
+    ],
+    "reproduction": "A párzás jellemzően tél végén vagy kora tavasszal történik. A nőstény védett üregben vagy más búvóhelyen neveli kölykeit.",
+    "lifespan": null,
+    "description": "A házi macskánál általában robusztusabb testalkatú vadmacska. Bundája szürkésbarna, farkán vastag fekete gyűrűk és tompa, fekete vég található. A házi macskákkal való kereszteződés megnehezítheti a tiszta állományok fennmaradását.",
+    "interestingFacts": [
+      "A vadmacska és a házi macska külsőre könnyen összetéveszthető.",
+      "A vadmacska rejtőzködő életmódja miatt ritkán kerül szem elé.",
+      "A genetikai keveredés fontos természetvédelmi probléma."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "A legfrissebb globális IUCN-besorolás és az európai alfaj értékelése külön ellenőrzendő.",
+    "hungarianStatus": "Magyarországon fokozottan védett faj.",
+    "populationTrend": "A hazai állomány pontos nagysága és trendje nehezen becsülhető.",
+    "threats": [
+      "Házi macskákkal történő hibridizáció",
+      "Élőhelyek feldarabolódása",
+      "Közúti gázolás",
+      "Illegális elejtés"
+    ]
+  },
+  "photos": [
+    {
+      "url": "assets/images/animals/mammals/felis-silvestris.jpg",
+      "attribution": "Lviatour",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Felis_silvestris_silvestris_Luc_Viatour.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "IUCN Red List – fajkereső",
+      "url": "https://www.iucnredlist.org/search?query=felis-silvestris&searchType=species",
+      "usedFor": [
+        "Globális természetvédelmi besorolás ellenőrzése"
+      ],
+      "license": "A felhasználási feltételek ellenőrzendők."
+    },
+    {
+      "name": "Nemzeti Jogszabálytár – természetvédelmi és vadászati jogszabályok",
+      "url": "https://njt.jog.gov.hu/",
+      "usedFor": [
+        "Magyarországi jogi védettség ellenőrzése"
+      ],
+      "license": "Jogszabályi szövegek."
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Az adatlap előzetes, szerkesztett lexikoni összefoglaló.",
+      "A fajspecifikus IUCN-besorolás és annak dátuma ellenőrzendő.",
+      "A magyarországi jogi státuszt a hatályos jogszabályok alapján külön ellenőrizni kell.",
+      "A felsorolt országok példák, nem teljes elterjedési listák.",
+      "A regionális gyakoriság és az állománytrend további ellenőrzést igényel.",
+      "Fénykép még nincs hozzárendelve; csak ellenőrzött licencű és megfelelően attribuált kép használható."
+    ]
+  }
+}

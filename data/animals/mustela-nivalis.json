@@ -1,0 +1,110 @@
+{
+  "id": "mustela-nivalis",
+  "names": {
+    "hu": "Menyét",
+    "scientific": "Mustela nivalis",
+    "en": "Least weasel"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Ragadozók (Carnivora)",
+    "family": "Menyétfélék (Mustelidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa",
+      "Ázsia"
+    ],
+    "countries": [
+      "Magyarország",
+      "Európa nagy része",
+      "Észak-Afrika egyes területei",
+      "Ázsia mérsékelt övi vidékei"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű térségei; a pontos hazai elterjedés fajonként ellenőrzendő."
+    ],
+    "habitat": [
+      "Rétek",
+      "Mezőgazdasági területek",
+      "Erdőszélek",
+      "Bokrosok",
+      "Köves területek"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj magyarországi előfordulása ismert vagy dokumentált. A pontos gyakoriság és állományadat külön ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Egerek",
+      "Pockok",
+      "Kisemlősök",
+      "Madarak és tojások",
+      "Rovarok"
+    ],
+    "behavior": [
+      "Nappal és éjszaka is aktív lehet",
+      "Rendkívül gyors és mozgékony",
+      "Szűk járatokba is befér",
+      "Többnyire magányosan vadászik"
+    ],
+    "reproduction": "Kedvező táplálékellátás mellett évente több alom is előfordulhat. A nőstény rejtett üregben neveli kölykeit.",
+    "lifespan": null,
+    "description": "A világ egyik legkisebb ragadozó emlőse. Teste hosszúkás, lábai rövidek, bundája felül barna, alul világos. Karcsú teste lehetővé teszi, hogy a rágcsálók járataiba is bejusson.",
+    "interestingFacts": [
+      "A menyét rendkívül kis testméretű ragadozó.",
+      "Fő táplálékát gyakran pockok és egerek alkotják.",
+      "Kis termete ellenére hatékony vadász."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "A legfrissebb globális IUCN-besorolás ellenőrzendő.",
+    "hungarianStatus": "Magyarországi jogi védettségi és vadászati besorolása ellenőrzendő.",
+    "populationTrend": "A hazai állománytrend pontos megállapításához felmérések szükségesek.",
+    "threats": [
+      "Mezőgazdasági élőhelyek átalakulása",
+      "Búvóhelyek eltűnése",
+      "Rágcsálóirtó szerek másodlagos hatása"
+    ]
+  },
+  "photos": [
+    {
+      "url": "assets/images/animals/mammals/mustela-nivalis.jpg",
+      "attribution": "Keven Law",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mustela_nivalis_-British_Wildlife_Centre-4.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "IUCN Red List – fajkereső",
+      "url": "https://www.iucnredlist.org/search?query=mustela-nivalis&searchType=species",
+      "usedFor": [
+        "Globális természetvédelmi besorolás ellenőrzése"
+      ],
+      "license": "A felhasználási feltételek ellenőrzendők."
+    },
+    {
+      "name": "Nemzeti Jogszabálytár – természetvédelmi és vadászati jogszabályok",
+      "url": "https://njt.jog.gov.hu/",
+      "usedFor": [
+        "Magyarországi jogi védettség ellenőrzése"
+      ],
+      "license": "Jogszabályi szövegek."
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Az adatlap előzetes, szerkesztett lexikoni összefoglaló.",
+      "A fajspecifikus IUCN-besorolás és annak dátuma ellenőrzendő.",
+      "A magyarországi jogi státuszt a hatályos jogszabályok alapján külön ellenőrizni kell.",
+      "A felsorolt országok példák, nem teljes elterjedési listák.",
+      "A regionális gyakoriság és az állománytrend további ellenőrzést igényel.",
+      "Fénykép még nincs hozzárendelve; csak ellenőrzött licencű és megfelelően attribuált kép használható."
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "hirundo-rustica",
+  "names": {
+    "hu": "Füsti fecske",
+    "scientific": "Hirundo rustica",
+    "en": "Barn swallow"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyein; pontos elterjedés ellenőrzés alatt"
+    ],
+    "habitat": [
+      "Falvak, tanyák, legelők, vizek és nyílt területek"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és az évszakos jelenlét fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Repülő rovarok"
+    ],
+    "behavior": [
+      "Gyors, fordulékony repüléssel a levegőben vadászik"
+    ],
+    "reproduction": "Sárral és növényi anyagokkal épített fészkét gyakran épületek belsejébe rakja",
+    "lifespan": null,
+    "description": "Karcsú, hosszú farkú vonuló madár, rozsdavörös homlokkal és torokkal.",
+    "interestingFacts": [
+      "Hosszú farktollai repülés közben jól felismerhetők."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Madártani és Természetvédelmi Egyesület – MMM trendadatok",
+      "url": "https://mmm.mme.hu/charts/trends",
+      "usedFor": [
+        "Magyarországi állománytrendek és vonulási háttér"
+      ],
+      "license": "Forrásmegjelöléssel hivatkozott háttérforrás"
+    },
+    {
+      "name": "MME Madárgyűrűzési Központ – 2024. évi beszámoló",
+      "url": "https://mme.hu/sites/default/files/2026-01/Madargyuruzesi_Kozpont_2024._evi_beszamoloja_0.pdf",
+      "usedFor": [
+        "Magyarországi madárgyűrűzési adatok"
+      ],
+      "license": "Forrásmegjelöléssel hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap. A taxonómiai besorolás, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A megadott források háttérforrások; nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

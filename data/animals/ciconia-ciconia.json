@@ -1,0 +1,81 @@
+{
+  "id": "ciconia-ciconia",
+  "names": {
+    "hu": "Fehér gólya",
+    "scientific": "Ciconia ciconia",
+    "en": "White stork"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyein; pontos elterjedés ellenőrzés alatt"
+    ],
+    "habitat": [
+      "Nedves rétek, legelők, mocsarak és települések"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és az évszakos jelenlét fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Békák, rovarok, kisemlősök, hüllők és földigiliszták"
+    ],
+    "behavior": [
+      "Nappal aktív; gyakran gyalogol a táplálék után kutatva"
+    ],
+    "reproduction": "Nagy fészkét magas épületekre, kéményekre vagy fákra rakja",
+    "lifespan": null,
+    "description": "Hosszú lábú, nagy termetű gázlómadár. Magyarországon jellegzetes nyári vendég.",
+    "interestingFacts": [
+      "Vonuló madár; sok példánya Afrikában telel."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Madártani és Természetvédelmi Egyesület – MMM trendadatok",
+      "url": "https://mmm.mme.hu/charts/trends",
+      "usedFor": [
+        "Magyarországi állománytrendek és vonulási háttér"
+      ],
+      "license": "Forrásmegjelöléssel hivatkozott háttérforrás"
+    },
+    {
+      "name": "MME Madárgyűrűzési Központ – 2024. évi beszámoló",
+      "url": "https://mme.hu/sites/default/files/2026-01/Madargyuruzesi_Kozpont_2024._evi_beszamoloja_0.pdf",
+      "usedFor": [
+        "Magyarországi madárgyűrűzési adatok"
+      ],
+      "license": "Forrásmegjelöléssel hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap. A taxonómiai besorolás, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A megadott források háttérforrások; nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}

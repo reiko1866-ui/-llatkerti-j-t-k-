@@ -1,0 +1,81 @@
+{
+  "id": "erithacus-rubecula",
+  "names": {
+    "hu": "Vörösbegy",
+    "scientific": "Erithacus rubecula",
+    "en": "European robin"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Ellenőrzés alatt",
+    "family": "Ellenőrzés alatt"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "A hazai elterjedés pontosítása ellenőrzést igényel"
+    ],
+    "habitat": [
+      "Erdők, parkok, kertek és sűrű aljnövényzetű területek"
+    ],
+    "frequency": {
+      "label": "Ellenőrzés alatt",
+      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Rovarok, pókok, férgek és bogyók"
+    ],
+    "behavior": [
+      "Gyakran a talajon keresgél; területét énekkel védi"
+    ],
+    "reproduction": "Fészkét üregekbe, gyökerek közé vagy sűrű növényzetbe rejti",
+    "lifespan": null,
+    "description": "Narancsvörös arcáról és melléről könnyen felismerhető.",
+    "interestingFacts": [
+      "Gyakran közel merészkedik a talajt felásó emberhez."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Ellenőrzés alatt",
+    "hungarianStatus": "Ellenőrzés alatt",
+    "populationTrend": "Ellenőrzés alatt",
+    "threats": [
+      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
+    ]
+  },
+  "photos": [],
+  "sources": [
+    {
+      "name": "Magyar Madártani és Természetvédelmi Egyesület",
+      "url": "https://mme.hu/",
+      "usedFor": [
+        "Magyarországi madárfajok és madárvédelmi háttér"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    },
+    {
+      "name": "BirdLife International",
+      "url": "https://www.birdlife.org/",
+      "usedFor": [
+        "Madárfajok természetvédelmi és elterjedési háttéradatai"
+      ],
+      "license": "Hivatkozott háttérforrás"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-11-29",
+    "notes": [
+      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
+      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
+      "Fénykép még nincs hozzárendelve."
+    ]
+  }
+}
