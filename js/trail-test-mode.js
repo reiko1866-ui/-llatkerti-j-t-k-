@@ -208,10 +208,22 @@
       return;
     }
 
-    const started = window.VadlesoMinigames.start(stage.task, success => {
-      if (!success) return;
-      showDirection();
-    });
+    const types = {
+      "vulpes-vulpes": ["tracks", "match"],
+      "capreolus-capreolus": ["tracks", "habitat"],
+      "sciurus-vulgaris": ["memory", "match"],
+      "rana-dalmatina": ["habitat", "quiz"]
+    };
+    const gameType = (types[current.id] || ["quiz", "tracks"])[stageIndex];
+    const started = window.VadlesoMinigames.start(
+      stage.task,
+      success => {
+        if (!success) return;
+        showDirection();
+      },
+      panel,
+      gameType
+    );
 
     if (!started) paragraph("A feladatot nem sikerült elindítani.");
   }

@@ -470,124 +470,29 @@ window.VadlesoCare.showProfile = async function (animalId) {
   playButton.className = "care-animal-card";
   playButton.textContent = "🎾 Saját játék indítása";
 
-  playButton.addEventListener("click", async () => {
-    try {
-      const response = await fetch("data/care/animal-games.json");
-      if (!response.ok) throw new Error("A játéklista nem tölthető be.");
-
-      const data = await response.json();
-      const speciesId = animal.speciesId || animal.id;
-      const game = data.games.find(item => item.species === speciesId)
-        || data.games.find(item => item.species === "default");
-
-      const oldGame = panel.querySelector(".care-game-panel");
-      oldGame?.remove();
-
-      const gamePanel = document.createElement("div");
-      gamePanel.className = "care-game-panel";
-      gamePanel.style.cssText = "padding:15px;margin:12px 0;border-radius:15px;background:#dce8c9;color:#29432e;";
-
-      const heading = document.createElement("h3");
-      heading.textContent = `${game.icon} ${game.name}`;
-      gamePanel.appendChild(heading);
-
-      const description = document.createElement("p");
-      description.textContent = game.description;
-      gamePanel.appendChild(description);
-
-      const questions = {
-        "fox-scent-trail": {
-          question: "Melyik érzékszervére támaszkodik különösen a róka a szagnyomok követésekor?",
-          answers: ["Szaglására", "Hallására", "Tapintására"],
-          correct: 0
-        },
-        "hedgehog-search": {
-          question: "Melyik lehet a sün természetes táplálékának része?",
-          answers: ["Rovarok", "Tengeri moszat", "Nagy halak"],
-          correct: 0
-        },
-        "otter-water-play": {
-          question: "Melyik állatcsoporthoz tartozik a vidra?",
-          answers: ["Rágcsálók", "Menyétfélék", "Macskafélék"],
-          correct: 1
-        },
-        "frog-jump-trail": {
-          question: "Mi segíti az erdei békát a nagy ugrásokban?",
-          answers: [
-            "Hosszú, erős hátsó lábai",
-            "A szárnyai",
-            "A hosszú farka"
-          ],
-          correct: 0
-        },
-        "general-nature-game": {
-          question: "Mire figyeljünk természetjárás közben?",
-          answers: ["Az élővilág nyugalmára", "Az állatok üldözésére", "A fészkek megzavarására"],
-          correct: 0
-        }
-      };
-
-      const task = questions[game.id] || questions["general-nature-game"];
-      const question = document.createElement("p");
-      question.textContent = task.question;
-      gamePanel.appendChild(question);
-
-      task.answers.forEach((answer, index) => {
-        const answerButton = document.createElement("button");
-        answerButton.type = "button";
-        answerButton.className = "care-animal-card";
-        answerButton.textContent = answer;
-        answerButton.addEventListener("click", async () => {
-          gamePanel.querySelectorAll("button").forEach(button => button.disabled = true);
-
-          const feedback = document.createElement("p");
-          if (index === task.correct) {
-            const result = this.addTrust(animalId, 8);
-            if (result.success && window.VadlesoMissions) {
-              await window.VadlesoMissions.recordProgress("care");
-            }
-            if (result.success) {
-              feedback.textContent = `✨ Ügyes! Sikeresen teljesítetted a játékot. +${result.trustAdded} bizalom`;
-
-              if (result.leveledUp) {
-                const levelMessage = document.createElement("strong");
-                const levelNames = [
-                  "Ismerkedés",
-                  "Kezdődő bizalom",
-                  "Barátság",
-                  "Erős kötődés",
-                  "Különleges kapcsolat"
-                ];
-                levelMessage.style.display = "block";
-                levelMessage.textContent =
-                  `🎉 Új szint! Az állat elérte a ${result.level}. szintet: ${levelNames[result.level - 1]}!`;
-                feedback.appendChild(levelMessage);
-              }
-            } else {
-              feedback.textContent = result.message;
-            }
-          } else {
-            feedback.textContent = "🌿 Ez most nem sikerült. Figyeld meg újra a kérdést!";
-            const retry = document.createElement("button");
-            retry.type = "button";
-            retry.textContent = "Újrapróbálom";
-            retry.className = "care-animal-card";
-            retry.addEventListener("click", async () => {
-              await this.showProfile(animalId);
-            });
-            gamePanel.appendChild(retry);
-          }
-          gamePanel.appendChild(feedback);
-        });
-        gamePanel.appendChild(answerButton);
-      });
-
-      panel.appendChild(gamePanel);
-      gamePanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    } catch (error) {
-      console.error(error);
-      playButton.textContent = "A játék nem tölthető be. Próbáld újra!";
+  playButton.addEventListener("click", () => {
+    if (!window.VadlesoAnimalGames) {
+      alert("A mini-játék rendszer még nem töltődött be.");
+      return;
     }
+
+    window.VadlesoAnimalGames.start(animal, panel, async () => {
+      const result = this.addTrust(animalId, 8);
+
+      if (result.success && window.VadlesoMissions) {
+        await window.VadlesoMissions.recordProgress(
+          "care", 1, { skipXP: true }
+        );
+      }
+
+      if (result.success) {
+        window.VadlesoProgression?.awardMiniGame(
+          animal.speciesId || animal.id, 25
+        );
+      }
+
+      return result;
+    });
   });
 
   panel.appendChild(playButton);
@@ -644,8 +549,28 @@ window.VadlesoCare.showProfile = async function (animalId) {
 
       if (window.VadlesoMissions) {
         const eventType = activity.id === "observe" ? "observe" : "care";
-        await window.VadlesoMissions.recordProgress(eventType);
+        await window.VadlesoMissions.recordProgress(
+          eventType, 1, { skipXP: true }
+        );
       }
+
+      const activityXP = {
+        observe: 20,
+        care: 10,
+        play: 25,
+        talk: 5
+      };
+      const activityStats = {
+        observe: "observations",
+        care: "careActions",
+        play: "careGames",
+        talk: null
+      };
+      window.VadlesoProgression?.awardXP(
+        "Állati tevékenység: " + activity.id,
+        activityXP[activity.id] || 5,
+        activityStats[activity.id]
+      );
 
       await this.showProfile(animalId);
 
