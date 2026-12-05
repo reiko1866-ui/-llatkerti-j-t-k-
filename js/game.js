@@ -159,6 +159,45 @@ function renderCollection() {
       card.appendChild(scientific);
     }
 
+    const encyclopediaButton = document.createElement("button");
+    encyclopediaButton.textContent = "📚 Megnyitás a lexikonban";
+    encyclopediaButton.style.cssText =
+      "width:100%;padding:13px;margin:8px 0;border:0;border-radius:12px;background:#c9e2d0;color:#203b2c;font-size:16px;font-weight:bold;";
+
+    encyclopediaButton.addEventListener("click", async () => {
+      const encyclopedia = window.VadlesoEncyclopedia;
+
+      if (!encyclopedia) {
+        alert("A lexikon jelenleg nem érhető el.");
+        return;
+      }
+
+      encyclopediaButton.disabled = true;
+      encyclopediaButton.textContent = "Adatlap keresése...";
+
+      try {
+        await encyclopedia.loadIndex();
+
+        if (window.VadlesoShowView) {
+          window.VadlesoShowView("encyclopedia");
+        }
+
+        await encyclopedia.showSpeciesById(
+          animal.id,
+          animal.scientificName,
+          animal.species
+        );
+      } catch (error) {
+        console.error("Lexikon megnyitási hiba:", error);
+        alert("Az adatlap megnyitása most nem sikerült.");
+      } finally {
+        encyclopediaButton.disabled = false;
+        encyclopediaButton.textContent = "📚 Megnyitás a lexikonban";
+      }
+    });
+
+    card.appendChild(encyclopediaButton);
+
     const rarity = document.createElement("p");
     rarity.textContent = "Ritkaság: " + (animal.rarity || "Gyakori");
     card.appendChild(rarity);

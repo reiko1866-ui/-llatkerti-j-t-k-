@@ -13,7 +13,12 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "vulpes-vulpes.json"
+      "profileFile": "vulpes-vulpes.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "urban"
+      ]
     },
     {
       "id": "capreolus-capreolus",
@@ -24,7 +29,12 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "capreolus-capreolus.json"
+      "profileFile": "capreolus-capreolus.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "urban"
+      ]
     },
     {
       "id": "cervus-elaphus",
@@ -35,7 +45,12 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "cervus-elaphus.json"
+      "profileFile": "cervus-elaphus.json",
+      "habitatCategories": [
+        "forest",
+        "wetland",
+        "mountain"
+      ]
     },
     {
       "id": "sus-scrofa",
@@ -46,7 +61,13 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "sus-scrofa.json"
+      "profileFile": "sus-scrofa.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "wetland",
+        "urban"
+      ]
     },
     {
       "id": "lepus-europaeus",
@@ -57,7 +78,11 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "lepus-europaeus.json"
+      "profileFile": "lepus-europaeus.json",
+      "habitatCategories": [
+        "field",
+        "urban"
+      ]
     },
     {
       "id": "sciurus-vulgaris",
@@ -68,7 +93,11 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "sciurus-vulgaris.json"
+      "profileFile": "sciurus-vulgaris.json",
+      "habitatCategories": [
+        "forest",
+        "urban"
+      ]
     },
     {
       "id": "erinaceus-roumanicus",
@@ -79,7 +108,11 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "erinaceus-roumanicus.json"
+      "profileFile": "erinaceus-roumanicus.json",
+      "habitatCategories": [
+        "forest",
+        "urban"
+      ]
     },
     {
       "id": "talpa-europaea",
@@ -90,7 +123,13 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "talpa-europaea.json"
+      "profileFile": "talpa-europaea.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "wetland",
+        "urban"
+      ]
     },
     {
       "id": "castor-fiber",
@@ -101,7 +140,11 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "castor-fiber.json"
+      "profileFile": "castor-fiber.json",
+      "habitatCategories": [
+        "forest",
+        "water"
+      ]
     },
     {
       "id": "lutra-lutra",
@@ -112,7 +155,11 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "lutra-lutra.json"
+      "profileFile": "lutra-lutra.json",
+      "habitatCategories": [
+        "wetland",
+        "water"
+      ]
     },
     {
       "id": "meles-meles",
@@ -123,7 +170,12 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "meles-meles.json"
+      "profileFile": "meles-meles.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "urban"
+      ]
     },
     {
       "id": "martes-foina",
@@ -134,7 +186,12 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "martes-foina.json"
+      "profileFile": "martes-foina.json",
+      "habitatCategories": [
+        "forest",
+        "mountain",
+        "urban"
+      ]
     },
     {
       "id": "martes-martes",
@@ -145,7 +202,10 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "martes-martes.json"
+      "profileFile": "martes-martes.json",
+      "habitatCategories": [
+        "forest"
+      ]
     },
     {
       "id": "mustela-nivalis",
@@ -156,7 +216,13 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "mustela-nivalis.json"
+      "profileFile": "mustela-nivalis.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "mountain",
+        "urban"
+      ]
     },
     {
       "id": "mustela-putorius",
@@ -167,7 +233,13 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "mustela-putorius.json"
+      "profileFile": "mustela-putorius.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "wetland",
+        "urban"
+      ]
     },
     {
       "id": "felis-silvestris",
@@ -178,7 +250,10 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "felis-silvestris.json"
+      "profileFile": "felis-silvestris.json",
+      "habitatCategories": [
+        "forest"
+      ]
     },
     {
       "id": "canis-aureus",
@@ -189,7 +264,13 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "canis-aureus.json"
+      "profileFile": "canis-aureus.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "wetland",
+        "urban"
+      ]
     },
     {
       "id": "canis-lupus",
@@ -200,7 +281,11 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "canis-lupus.json"
+      "profileFile": "canis-lupus.json",
+      "habitatCategories": [
+        "forest",
+        "mountain"
+      ]
     },
     {
       "id": "lynx-lynx",
@@ -211,7 +296,11 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "lynx-lynx.json"
+      "profileFile": "lynx-lynx.json",
+      "habitatCategories": [
+        "forest",
+        "mountain"
+      ]
     },
     {
       "id": "pipistrellus-pipistrellus",
@@ -222,7 +311,12 @@
       "group": "Emlősök",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "pipistrellus-pipistrellus.json"
+      "profileFile": "pipistrellus-pipistrellus.json",
+      "habitatCategories": [
+        "forest",
+        "wetland",
+        "urban"
+      ]
     },
     {
       "id": "ciconia-ciconia",
@@ -233,7 +327,12 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "ciconia-ciconia.json"
+      "profileFile": "ciconia-ciconia.json",
+      "habitatCategories": [
+        "field",
+        "wetland",
+        "urban"
+      ]
     },
     {
       "id": "ardea-cinerea",
@@ -244,7 +343,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "ardea-cinerea.json"
+      "profileFile": "ardea-cinerea.json",
+      "habitatCategories": [
+        "wetland",
+        "water"
+      ]
     },
     {
       "id": "anas-platyrhynchos",
@@ -255,7 +358,12 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "anas-platyrhynchos.json"
+      "profileFile": "anas-platyrhynchos.json",
+      "habitatCategories": [
+        "wetland",
+        "water",
+        "urban"
+      ]
     },
     {
       "id": "cygnus-olor",
@@ -266,7 +374,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "cygnus-olor.json"
+      "profileFile": "cygnus-olor.json",
+      "habitatCategories": [
+        "wetland",
+        "water"
+      ]
     },
     {
       "id": "buteo-buteo",
@@ -277,7 +389,12 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "buteo-buteo.json"
+      "profileFile": "buteo-buteo.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "urban"
+      ]
     },
     {
       "id": "falco-tinnunculus",
@@ -288,7 +405,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "falco-tinnunculus.json"
+      "profileFile": "falco-tinnunculus.json",
+      "habitatCategories": [
+        "field",
+        "urban"
+      ]
     },
     {
       "id": "aquila-heliaca",
@@ -299,7 +420,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "aquila-heliaca.json"
+      "profileFile": "aquila-heliaca.json",
+      "habitatCategories": [
+        "field",
+        "urban"
+      ]
     },
     {
       "id": "haliaeetus-albicilla",
@@ -310,7 +435,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "haliaeetus-albicilla.json"
+      "profileFile": "haliaeetus-albicilla.json",
+      "habitatCategories": [
+        "forest",
+        "water"
+      ]
     },
     {
       "id": "strix-aluco",
@@ -321,7 +450,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "strix-aluco.json"
+      "profileFile": "strix-aluco.json",
+      "habitatCategories": [
+        "forest",
+        "urban"
+      ]
     },
     {
       "id": "athene-noctua",
@@ -332,7 +465,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "athene-noctua.json"
+      "profileFile": "athene-noctua.json",
+      "habitatCategories": [
+        "field",
+        "urban"
+      ]
     },
     {
       "id": "dendrocopos-major",
@@ -343,7 +480,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "dendrocopos-major.json"
+      "profileFile": "dendrocopos-major.json",
+      "habitatCategories": [
+        "forest",
+        "urban"
+      ]
     },
     {
       "id": "picus-viridis",
@@ -354,7 +495,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "picus-viridis.json"
+      "profileFile": "picus-viridis.json",
+      "habitatCategories": [
+        "forest",
+        "urban"
+      ]
     },
     {
       "id": "pica-pica",
@@ -365,7 +510,12 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "pica-pica.json"
+      "profileFile": "pica-pica.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "urban"
+      ]
     },
     {
       "id": "corvus-corax",
@@ -376,7 +526,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "corvus-corax.json"
+      "profileFile": "corvus-corax.json",
+      "habitatCategories": [
+        "forest",
+        "mountain"
+      ]
     },
     {
       "id": "corvus-cornix",
@@ -387,7 +541,13 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "corvus-cornix.json"
+      "profileFile": "corvus-cornix.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "water",
+        "urban"
+      ]
     },
     {
       "id": "garrulus-glandarius",
@@ -398,7 +558,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "garrulus-glandarius.json"
+      "profileFile": "garrulus-glandarius.json",
+      "habitatCategories": [
+        "forest",
+        "urban"
+      ]
     },
     {
       "id": "parus-major",
@@ -409,7 +573,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "parus-major.json"
+      "profileFile": "parus-major.json",
+      "habitatCategories": [
+        "forest",
+        "urban"
+      ]
     },
     {
       "id": "cyanistes-caeruleus",
@@ -420,7 +588,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "cyanistes-caeruleus.json"
+      "profileFile": "cyanistes-caeruleus.json",
+      "habitatCategories": [
+        "forest",
+        "urban"
+      ]
     },
     {
       "id": "hirundo-rustica",
@@ -431,7 +603,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "hirundo-rustica.json"
+      "profileFile": "hirundo-rustica.json",
+      "habitatCategories": [
+        "field",
+        "water"
+      ]
     },
     {
       "id": "delichon-urbicum",
@@ -442,7 +618,12 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "delichon-urbicum.json"
+      "profileFile": "delichon-urbicum.json",
+      "habitatCategories": [
+        "field",
+        "water",
+        "urban"
+      ]
     },
     {
       "id": "turdus-merula",
@@ -453,7 +634,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "turdus-merula.json"
+      "profileFile": "turdus-merula.json",
+      "habitatCategories": [
+        "forest",
+        "urban"
+      ]
     },
     {
       "id": "turdus-philomelos",
@@ -464,7 +649,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "turdus-philomelos.json"
+      "profileFile": "turdus-philomelos.json",
+      "habitatCategories": [
+        "forest",
+        "urban"
+      ]
     },
     {
       "id": "erithacus-rubecula",
@@ -475,7 +664,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "erithacus-rubecula.json"
+      "profileFile": "erithacus-rubecula.json",
+      "habitatCategories": [
+        "forest",
+        "urban"
+      ]
     },
     {
       "id": "sturnus-vulgaris",
@@ -486,7 +679,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "sturnus-vulgaris.json"
+      "profileFile": "sturnus-vulgaris.json",
+      "habitatCategories": [
+        "field",
+        "urban"
+      ]
     },
     {
       "id": "passer-domesticus",
@@ -497,7 +694,10 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "passer-domesticus.json"
+      "profileFile": "passer-domesticus.json",
+      "habitatCategories": [
+        "urban"
+      ]
     },
     {
       "id": "fringilla-coelebs",
@@ -508,7 +708,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "fringilla-coelebs.json"
+      "profileFile": "fringilla-coelebs.json",
+      "habitatCategories": [
+        "forest",
+        "urban"
+      ]
     },
     {
       "id": "carduelis-carduelis",
@@ -519,7 +723,10 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "carduelis-carduelis.json"
+      "profileFile": "carduelis-carduelis.json",
+      "habitatCategories": [
+        "urban"
+      ]
     },
     {
       "id": "upupa-epops",
@@ -530,7 +737,12 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "upupa-epops.json"
+      "profileFile": "upupa-epops.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "urban"
+      ]
     },
     {
       "id": "merops-apiaster",
@@ -541,7 +753,12 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "merops-apiaster.json"
+      "profileFile": "merops-apiaster.json",
+      "habitatCategories": [
+        "field",
+        "water",
+        "mountain"
+      ]
     },
     {
       "id": "vanellus-vanellus",
@@ -552,7 +769,11 @@
       "group": "Madarak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "vanellus-vanellus.json"
+      "profileFile": "vanellus-vanellus.json",
+      "habitatCategories": [
+        "field",
+        "wetland"
+      ]
     },
     {
       "id": "salamandra-salamandra",
@@ -563,7 +784,12 @@
       "group": "Kétéltűek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "salamandra-salamandra.json"
+      "profileFile": "salamandra-salamandra.json",
+      "habitatCategories": [
+        "forest",
+        "wetland",
+        "water"
+      ]
     },
     {
       "id": "ichthyosaura-alpestris",
@@ -574,7 +800,12 @@
       "group": "Kétéltűek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "ichthyosaura-alpestris.json"
+      "profileFile": "ichthyosaura-alpestris.json",
+      "habitatCategories": [
+        "forest",
+        "water",
+        "mountain"
+      ]
     },
     {
       "id": "lissotriton-vulgaris",
@@ -585,7 +816,12 @@
       "group": "Kétéltűek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "lissotriton-vulgaris.json"
+      "profileFile": "lissotriton-vulgaris.json",
+      "habitatCategories": [
+        "forest",
+        "water",
+        "urban"
+      ]
     },
     {
       "id": "triturus-cristatus",
@@ -596,7 +832,12 @@
       "group": "Kétéltűek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "triturus-cristatus.json"
+      "profileFile": "triturus-cristatus.json",
+      "habitatCategories": [
+        "forest",
+        "wetland",
+        "water"
+      ]
     },
     {
       "id": "triturus-dobrogicus",
@@ -607,7 +848,11 @@
       "group": "Kétéltűek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "triturus-dobrogicus.json"
+      "profileFile": "triturus-dobrogicus.json",
+      "habitatCategories": [
+        "wetland",
+        "water"
+      ]
     },
     {
       "id": "bombina-bombina",
@@ -618,7 +863,11 @@
       "group": "Kétéltűek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "bombina-bombina.json"
+      "profileFile": "bombina-bombina.json",
+      "habitatCategories": [
+        "wetland",
+        "water"
+      ]
     },
     {
       "id": "bombina-variegata",
@@ -629,7 +878,12 @@
       "group": "Kétéltűek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "bombina-variegata.json"
+      "profileFile": "bombina-variegata.json",
+      "habitatCategories": [
+        "wetland",
+        "water",
+        "mountain"
+      ]
     },
     {
       "id": "pelobates-fuscus",
@@ -640,7 +894,10 @@
       "group": "Kétéltűek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "pelobates-fuscus.json"
+      "profileFile": "pelobates-fuscus.json",
+      "habitatCategories": [
+        "field"
+      ]
     },
     {
       "id": "bufo-bufo",
@@ -651,7 +908,13 @@
       "group": "Kétéltűek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "bufo-bufo.json"
+      "profileFile": "bufo-bufo.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "wetland",
+        "urban"
+      ]
     },
     {
       "id": "bufotes-viridis",
@@ -662,7 +925,12 @@
       "group": "Kétéltűek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "bufotes-viridis.json"
+      "profileFile": "bufotes-viridis.json",
+      "habitatCategories": [
+        "wetland",
+        "water",
+        "urban"
+      ]
     },
     {
       "id": "hyla-arborea",
@@ -673,7 +941,13 @@
       "group": "Kétéltűek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "hyla-arborea.json"
+      "profileFile": "hyla-arborea.json",
+      "habitatCategories": [
+        "forest",
+        "wetland",
+        "water",
+        "urban"
+      ]
     },
     {
       "id": "rana-temporaria",
@@ -684,7 +958,14 @@
       "group": "Kétéltűek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "rana-temporaria.json"
+      "profileFile": "rana-temporaria.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "wetland",
+        "mountain",
+        "urban"
+      ]
     },
     {
       "id": "rana-arvalis",
@@ -695,7 +976,11 @@
       "group": "Kétéltűek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "rana-arvalis.json"
+      "profileFile": "rana-arvalis.json",
+      "habitatCategories": [
+        "field",
+        "wetland"
+      ]
     },
     {
       "id": "rana-dalmatina",
@@ -706,7 +991,13 @@
       "group": "Kétéltűek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "rana-dalmatina.json"
+      "profileFile": "rana-dalmatina.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "wetland",
+        "water"
+      ]
     },
     {
       "id": "pelophylax-ridibundus",
@@ -717,7 +1008,11 @@
       "group": "Kétéltűek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "pelophylax-ridibundus.json"
+      "profileFile": "pelophylax-ridibundus.json",
+      "habitatCategories": [
+        "wetland",
+        "water"
+      ]
     },
     {
       "id": "pelophylax-lessonae",
@@ -728,7 +1023,11 @@
       "group": "Kétéltűek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "pelophylax-lessonae.json"
+      "profileFile": "pelophylax-lessonae.json",
+      "habitatCategories": [
+        "wetland",
+        "water"
+      ]
     },
     {
       "id": "pelophylax-esculentus",
@@ -739,7 +1038,11 @@
       "group": "Kétéltűek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "pelophylax-esculentus.json"
+      "profileFile": "pelophylax-esculentus.json",
+      "habitatCategories": [
+        "wetland",
+        "water"
+      ]
     },
     {
       "id": "zootoca-vivipara",
@@ -750,7 +1053,12 @@
       "group": "Hüllők",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "zootoca-vivipara.json"
+      "profileFile": "zootoca-vivipara.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "wetland"
+      ]
     },
     {
       "id": "zamenis-longissimus",
@@ -761,7 +1069,11 @@
       "group": "Hüllők",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "zamenis-longissimus.json"
+      "profileFile": "zamenis-longissimus.json",
+      "habitatCategories": [
+        "forest",
+        "urban"
+      ]
     },
     {
       "id": "podarcis-muralis",
@@ -772,7 +1084,11 @@
       "group": "Hüllők",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "podarcis-muralis.json"
+      "profileFile": "podarcis-muralis.json",
+      "habitatCategories": [
+        "mountain",
+        "urban"
+      ]
     },
     {
       "id": "lacerta-agilis",
@@ -783,7 +1099,11 @@
       "group": "Hüllők",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "lacerta-agilis.json"
+      "profileFile": "lacerta-agilis.json",
+      "habitatCategories": [
+        "forest",
+        "field"
+      ]
     },
     {
       "id": "podarcis-tauricus",
@@ -794,7 +1114,11 @@
       "group": "Hüllők",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "podarcis-tauricus.json"
+      "profileFile": "podarcis-tauricus.json",
+      "habitatCategories": [
+        "field",
+        "mountain"
+      ]
     },
     {
       "id": "dolichophis-caspius",
@@ -805,7 +1129,11 @@
       "group": "Hüllők",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "dolichophis-caspius.json"
+      "profileFile": "dolichophis-caspius.json",
+      "habitatCategories": [
+        "field",
+        "mountain"
+      ]
     },
     {
       "id": "anguis-colchica",
@@ -816,7 +1144,13 @@
       "group": "Hüllők",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "anguis-colchica.json"
+      "profileFile": "anguis-colchica.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "wetland",
+        "urban"
+      ]
     },
     {
       "id": "vipera-berus",
@@ -827,7 +1161,12 @@
       "group": "Hüllők",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "vipera-berus.json"
+      "profileFile": "vipera-berus.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "wetland"
+      ]
     },
     {
       "id": "natrix-tessellata",
@@ -838,7 +1177,11 @@
       "group": "Hüllők",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "natrix-tessellata.json"
+      "profileFile": "natrix-tessellata.json",
+      "habitatCategories": [
+        "wetland",
+        "water"
+      ]
     },
     {
       "id": "anguis-fragilis",
@@ -849,7 +1192,12 @@
       "group": "Hüllők",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "anguis-fragilis.json"
+      "profileFile": "anguis-fragilis.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "urban"
+      ]
     },
     {
       "id": "emys-orbicularis",
@@ -860,7 +1208,11 @@
       "group": "Hüllők",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "emys-orbicularis.json"
+      "profileFile": "emys-orbicularis.json",
+      "habitatCategories": [
+        "wetland",
+        "water"
+      ]
     },
     {
       "id": "ablepharus-kitaibelii",
@@ -871,7 +1223,10 @@
       "group": "Hüllők",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "ablepharus-kitaibelii.json"
+      "profileFile": "ablepharus-kitaibelii.json",
+      "habitatCategories": [
+        "mountain"
+      ]
     },
     {
       "id": "vipera-ursinii-rakosiensis",
@@ -882,7 +1237,11 @@
       "group": "Hüllők",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "vipera-ursinii-rakosiensis.json"
+      "profileFile": "vipera-ursinii-rakosiensis.json",
+      "habitatCategories": [
+        "field",
+        "wetland"
+      ]
     },
     {
       "id": "coronella-austriaca",
@@ -893,7 +1252,12 @@
       "group": "Hüllők",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "coronella-austriaca.json"
+      "profileFile": "coronella-austriaca.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "mountain"
+      ]
     },
     {
       "id": "natrix-natrix",
@@ -904,7 +1268,13 @@
       "group": "Hüllők",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "natrix-natrix.json"
+      "profileFile": "natrix-natrix.json",
+      "habitatCategories": [
+        "field",
+        "wetland",
+        "water",
+        "urban"
+      ]
     },
     {
       "id": "lacerta-viridis",
@@ -915,7 +1285,13 @@
       "group": "Hüllők",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "lacerta-viridis.json"
+      "profileFile": "lacerta-viridis.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "mountain",
+        "urban"
+      ]
     },
     {
       "id": "trachemys-scripta",
@@ -926,7 +1302,11 @@
       "group": "Hüllők",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "trachemys-scripta.json"
+      "profileFile": "trachemys-scripta.json",
+      "habitatCategories": [
+        "water",
+        "urban"
+      ]
     },
     {
       "id": "testudo-hermanni",
@@ -937,7 +1317,11 @@
       "group": "Hüllők",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "testudo-hermanni.json"
+      "profileFile": "testudo-hermanni.json",
+      "habitatCategories": [
+        "forest",
+        "field"
+      ]
     },
     {
       "id": "cyprinus-carpio",
@@ -948,7 +1332,10 @@
       "group": "Halak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "cyprinus-carpio.json"
+      "profileFile": "cyprinus-carpio.json",
+      "habitatCategories": [
+        "water"
+      ]
     },
     {
       "id": "esox-lucius",
@@ -959,7 +1346,10 @@
       "group": "Halak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "esox-lucius.json"
+      "profileFile": "esox-lucius.json",
+      "habitatCategories": [
+        "water"
+      ]
     },
     {
       "id": "sander-lucioperca",
@@ -970,7 +1360,10 @@
       "group": "Halak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "sander-lucioperca.json"
+      "profileFile": "sander-lucioperca.json",
+      "habitatCategories": [
+        "water"
+      ]
     },
     {
       "id": "silurus-glanis",
@@ -981,7 +1374,10 @@
       "group": "Halak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "silurus-glanis.json"
+      "profileFile": "silurus-glanis.json",
+      "habitatCategories": [
+        "water"
+      ]
     },
     {
       "id": "tinca-tinca",
@@ -992,7 +1388,10 @@
       "group": "Halak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "tinca-tinca.json"
+      "profileFile": "tinca-tinca.json",
+      "habitatCategories": [
+        "water"
+      ]
     },
     {
       "id": "scardinius-erythrophthalmus",
@@ -1003,7 +1402,10 @@
       "group": "Halak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "scardinius-erythrophthalmus.json"
+      "profileFile": "scardinius-erythrophthalmus.json",
+      "habitatCategories": [
+        "water"
+      ]
     },
     {
       "id": "rutilus-rutilus",
@@ -1014,7 +1416,10 @@
       "group": "Halak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "rutilus-rutilus.json"
+      "profileFile": "rutilus-rutilus.json",
+      "habitatCategories": [
+        "water"
+      ]
     },
     {
       "id": "barbus-barbus",
@@ -1025,7 +1430,10 @@
       "group": "Halak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "barbus-barbus.json"
+      "profileFile": "barbus-barbus.json",
+      "habitatCategories": [
+        "water"
+      ]
     },
     {
       "id": "squalius-cephalus",
@@ -1036,7 +1444,10 @@
       "group": "Halak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "squalius-cephalus.json"
+      "profileFile": "squalius-cephalus.json",
+      "habitatCategories": [
+        "water"
+      ]
     },
     {
       "id": "salmo-trutta",
@@ -1047,7 +1458,10 @@
       "group": "Halak",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "salmo-trutta.json"
+      "profileFile": "salmo-trutta.json",
+      "habitatCategories": [
+        "water"
+      ]
     },
     {
       "id": "lucanus-cervus",
@@ -1058,7 +1472,11 @@
       "group": "Gerinctelenek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "lucanus-cervus.json"
+      "profileFile": "lucanus-cervus.json",
+      "habitatCategories": [
+        "forest",
+        "urban"
+      ]
     },
     {
       "id": "cerambyx-cerdo",
@@ -1069,7 +1487,10 @@
       "group": "Gerinctelenek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "cerambyx-cerdo.json"
+      "profileFile": "cerambyx-cerdo.json",
+      "habitatCategories": [
+        "forest"
+      ]
     },
     {
       "id": "papilio-machaon",
@@ -1080,7 +1501,11 @@
       "group": "Gerinctelenek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "papilio-machaon.json"
+      "profileFile": "papilio-machaon.json",
+      "habitatCategories": [
+        "field",
+        "urban"
+      ]
     },
     {
       "id": "aglais-io",
@@ -1091,7 +1516,12 @@
       "group": "Gerinctelenek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "aglais-io.json"
+      "profileFile": "aglais-io.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "urban"
+      ]
     },
     {
       "id": "aglais-urticae",
@@ -1102,7 +1532,12 @@
       "group": "Gerinctelenek",
       "country": "Magyarország",
       "status": "candidate",
-      "profileFile": "aglais-urticae.json"
+      "profileFile": "aglais-urticae.json",
+      "habitatCategories": [
+        "forest",
+        "field",
+        "urban"
+      ]
     }
   ]
 }

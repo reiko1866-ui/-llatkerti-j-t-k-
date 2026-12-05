@@ -77,6 +77,76 @@ window.VadlesoNotice = {
     }
   },
 
+  recordObservation(speciesId, place) {
+    const species = this.species[speciesId];
+    if (!species) {
+      return {
+        success: false,
+        message: "Ismeretlen faj, a megfigyelés nem menthető."
+      };
+    }
+
+    const storageKey = "vadlesoObservations";
+    let observations = [];
+
+    try {
+      const stored = localStorage.getItem(storageKey);
+      observations = stored ? JSON.parse(stored) : [];
+
+      if (!Array.isArray(observations)) {
+        return {
+          success: false,
+          message: "A megfigyelési napló formátuma hibás."
+        };
+      }
+    } catch (error) {
+      console.error("Megfigyelési napló olvasási hiba:", error);
+      return {
+        success: false,
+        message: "A megfigyelési napló nem olvasható."
+      };
+    }
+
+    const location = place || {};
+    const latitude = Number(location.latitude ?? location.lat);
+    const longitude = Number(
+      location.longitude ?? location.lon ?? location.lng
+    );
+
+    const observation = {
+      id: speciesId + "-" + Date.now(),
+      speciesId,
+      species: species.name,
+      scientificName: species.scientificName,
+      observedAt: new Date().toISOString(),
+      place: location.name || "GPS-es felfedezés",
+      placeId: String(
+        location.id ||
+        location.name ||
+        `${Number.isFinite(latitude) ? latitude : ""}-${Number.isFinite(longitude) ? longitude : ""}`
+      ),
+      latitude: Number.isFinite(latitude) ? latitude : null,
+      longitude: Number.isFinite(longitude) ? longitude : null
+    };
+
+    observations.push(observation);
+
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(observations));
+    } catch (error) {
+      console.error("Megfigyelési napló mentési hiba:", error);
+      return {
+        success: false,
+        message: "A megfigyelést nem sikerült elmenteni."
+      };
+    }
+
+    return {
+      success: true,
+      observation
+    };
+  },
+
   async saveDiscoveredAnimal(speciesId, place) {
     const species = this.species[speciesId];
 
@@ -89,70 +159,97 @@ window.VadlesoNotice = {
     }
 
     const animals = this.readAnimals();
+    const alreadyOwned = animals.some(animal => animal.id === speciesId);
 
-    if (animals.some(animal => animal.id === speciesId)) {
-      return {
-        success: true,
-        alreadyOwned: true,
-        message: "Ez a faj már szerepel a lexikonodban."
-      };
-    }
+    if (!alreadyOwned) {
+      let animalData = null;
 
-    let animalData = null;
+      if (
+        window.VadlesoAnimalDatabase &&
+        typeof window.VadlesoAnimalDatabase.lookup === "function"
+      ) {
+        try {
+          const result = await window.VadlesoAnimalDatabase.lookup(
+            species.scientificName
+          );
 
-    if (
-      window.VadlesoAnimalDatabase &&
-      typeof window.VadlesoAnimalDatabase.lookup === "function"
-    ) {
-      try {
-        const result = await window.VadlesoAnimalDatabase.lookup(
-          species.scientificName
-        );
-
-        if (result && result.success !== false) {
-          animalData = result;
+          if (result && result.success !== false) {
+            animalData = result;
+          }
+        } catch (error) {
+          console.warn("Külső fajadat most nem érhető el:", error);
         }
+      }
+
+      const discoveredAnimal = {
+        id: speciesId,
+        icon: species.icon,
+        species: species.name,
+        scientificName: species.scientificName,
+        gbifId: animalData?.gbifId || null,
+        inaturalistId: animalData?.inaturalistId || null,
+        photo: animalData?.photos?.[0] || null,
+        name: "",
+        favorite: false,
+        rarity: species.rarity,
+        discoveredAt: new Date().toISOString(),
+        discoveryPlace: place?.name || "GPS-es felfedezés"
+      };
+
+      animals.push(discoveredAnimal);
+
+      try {
+        localStorage.setItem(
+          "vadlesoAnimals",
+          JSON.stringify(animals)
+        );
       } catch (error) {
-        console.warn("Külső fajadat most nem érhető el:", error);
+        console.error("Állatgyűjtemény mentési hiba:", error);
+        return {
+          success: false,
+          message: "Az állatot nem sikerült elmenteni a gyűjteménybe."
+        };
+      }
+
+      if (typeof window.renderCollection === "function") {
+        window.renderCollection();
+      } else if (typeof renderCollection === "function") {
+        renderCollection();
       }
     }
 
-    const discoveredAnimal = {
-      id: speciesId,
-      icon: species.icon,
-      species: species.name,
-      scientificName: species.scientificName,
-      gbifId: animalData?.gbifId || null,
-      inaturalistId: animalData?.inaturalistId || null,
-      photo: animalData?.photos?.[0] || null,
-      name: "",
-      favorite: false,
-      rarity: species.rarity,
-      discoveredAt: new Date().toISOString(),
-      discoveryPlace: place?.name || "GPS-es felfedezés"
-    };
+    const recorded = this.recordObservation(speciesId, place);
 
-    animals.push(discoveredAnimal);
+    if (!recorded.success) {
+      return {
+        success: false,
+        alreadyOwned,
+        message: recorded.message
+      };
+    }
 
-    localStorage.setItem(
-      "vadlesoAnimals",
-      JSON.stringify(animals)
-    );
-
-    if (typeof window.renderCollection === "function") {
-      window.renderCollection();
-    } else if (typeof renderCollection === "function") {
-      renderCollection();
+    if (
+      window.VadlesoMissions &&
+      typeof window.VadlesoMissions.recordProgress === "function"
+    ) {
+      try {
+        await window.VadlesoMissions.recordProgress("observe");
+      } catch (error) {
+        console.warn("Megfigyelési XP vagy küldetés frissítési hiba:", error);
+      }
     }
 
     return {
       success: true,
-      alreadyOwned: false,
-      message: species.name + " bekerült a gyűjteményedbe!"
+      alreadyOwned,
+      observationRecorded: true,
+      message: alreadyOwned
+        ? species.name + " új megfigyelése bekerült a naplódba!"
+        : species.name + " bekerült a gyűjteményedbe, és a megfigyelésed is elmentettük!"
     };
   },
 
-  async giveReward(place, speciesId) {
+  async giveReward(place, speciesId, isNewDiscovery = true) {
     const placeId = String(
       place.id ||
       place.name ||
@@ -215,7 +312,7 @@ window.VadlesoNotice = {
         JSON.stringify(claimed)
       );
 
-      if (window.VadlesoMissions) {
+      if (isNewDiscovery && window.VadlesoMissions) {
         try {
           await window.VadlesoMissions.recordProgress("discovery");
         } catch (error) {

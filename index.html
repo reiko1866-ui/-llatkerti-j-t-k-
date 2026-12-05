@@ -117,12 +117,39 @@
       <p class="intro">Keress állatokat a világ online fajadatbázisában!</p>
       <div class="feature-panel">
         <input id="encyclopedia-search" type="search"
-          placeholder="Például: erdei béka vagy Rana dalmatina">
+          placeholder="Faj neve magyarul vagy tudományosan">
+
+        <label for="encyclopedia-group">Állatcsoport</label>
+        <select id="encyclopedia-group" style="display:block;width:100%;padding:12px;margin:8px 0;border-radius:10px;">
+          <option value="">Minden állatcsoport</option>
+          <option value="Emlősök">Emlősök</option>
+          <option value="Madarak">Madarak</option>
+          <option value="Hüllők">Hüllők</option>
+          <option value="Kétéltűek">Kétéltűek</option>
+          <option value="Halak">Halak</option>
+          <option value="Gerinctelenek">Gerinctelenek</option>
+        </select>
+
+        <label for="encyclopedia-habitat">Élőhely</label>
+        <select id="encyclopedia-habitat" style="display:block;width:100%;padding:12px;margin:8px 0;border-radius:10px;">
+          <option value="">Minden élőhely</option>
+          <option value="forest">🌳 Erdő és erdőszél</option>
+          <option value="field">🌾 Mező, rét és gyep</option>
+          <option value="wetland">🪷 Mocsár és vizes élőhely</option>
+          <option value="water">💧 Folyó, tó és vízpart</option>
+          <option value="mountain">⛰️ Hegyvidék és sziklás terület</option>
+          <option value="urban">🏡 Település, park és kert</option>
+        </select>
+
         <button id="encyclopedia-search-button" class="menu-card">
           🔎 Állat keresése
         </button>
       </div>
       <div id="encyclopedia-results" class="care-animal-list"></div>
+      <section id="observation-log" class="feature-panel" style="margin-top:20px;">
+        <h2>🔎 Saját megfigyelési naplóm</h2>
+        <p>A mentett találkozásaid itt jelennek meg.</p>
+      </section>
     </section>
 
     <section id="inventory-view" class="view hidden">
@@ -163,17 +190,17 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/animal-database.js?v=20261129-1"></script>
-  <script src="js/encyclopedia.js?v=20261129-1"></script>
+  <script src="js/encyclopedia.js?v=20261205-2"></script>
   <script src="js/discovery.js"></script>
     <script src="js/discovery-spots.js"></script>
     <script src="js/global-discovery.js?v=20261205-1"></script>
     <script src="js/local-wildlife.js?v=20261205-1"></script>
     <script src="js/selected-species-journey.js?v=20261205-1"></script>
-    <script src="js/discovery-station-builder.js?v=20261205-1"></script>
+    <script src="js/discovery-station-builder.js?v=20261205-2"></script>
     <script src="js/minigames/engine.js?v=20261129-2"></script>
     <script src="js/minigames/quiz.js?v=20261129-2"></script>
-    <script src="js/discovery-notice.js?v=20261129-2">
-  <script src="js/discovery-journey.js?v=20261205-1"></script></script>
+    <script src="js/discovery-notice.js?v=20261205-1"></script>
+  <script src="js/discovery-journey.js?v=20261205-2"></script>
     <script src="js/inventory.js?v=20261129-1"></script>
 <script src="js/animal-care.js"></script>
 <script src="js/animal-minigames.js?v=20261203-1"></script>

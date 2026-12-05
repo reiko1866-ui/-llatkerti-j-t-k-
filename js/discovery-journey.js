@@ -1,6 +1,41 @@
 window.VadlesoJourney = {
   active: null,
 
+  media: {
+    "red-fox": {
+      url: "https://commons.wikimedia.org/wiki/Special:FilePath/Red_fox_hunting.webm",
+      title: "Red fox hunting",
+      author: "Scarabinol",
+      source: "https://commons.wikimedia.org/wiki/File:Red_fox_hunting.webm",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "roe-deer": {
+      url: "https://commons.wikimedia.org/wiki/Special:FilePath/Roe_deer_in_Birmenstorf.webm",
+      title: "Roe deer in Birmenstorf",
+      author: "Scarabinol",
+      source: "https://commons.wikimedia.org/wiki/File:Roe_deer_in_Birmenstorf.webm",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "red-squirrel": {
+      url: "https://commons.wikimedia.org/wiki/Special:FilePath/Red_Squirrel_%28Sciurus_vulgaris%29.webm",
+      title: "Red Squirrel (Sciurus vulgaris)",
+      author: "Gailhampshire",
+      source: "https://commons.wikimedia.org/wiki/File:Red_Squirrel_(Sciurus_vulgaris).webm",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "rana-dalmatina": {
+      url: "https://commons.wikimedia.org/wiki/Special:FilePath/Agile_frog_%28Rana_dalmatina%29_in_Romania.webm",
+      title: "Agile frog in Romania",
+      author: "Horia Varlan",
+      source: "https://commons.wikimedia.org/wiki/File:Agile_frog_(Rana_dalmatina)_in_Romania.webm",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+
   tasks: {
     "red-fox": [
       {
@@ -194,100 +229,215 @@ window.VadlesoJourney = {
         : "Második nyom – keresd meg a következő GPS-pontot!";
     panel.appendChild(distance);
 
-    if (journey.stage === 1) {
-      const current = window.VadlesoCurrentPosition;
+    const current = window.VadlesoCurrentPosition;
+    const positionIsUsable = current &&
+      Number.isFinite(Number(current.latitude)) &&
+      Number.isFinite(Number(current.longitude)) &&
+      Number.isFinite(Number(current.accuracy)) &&
+      Number(current.accuracy) <= 35 &&
+      Number.isFinite(Number(current.timestamp)) &&
+      Date.now() - Number(current.timestamp) >= 0 &&
+      Date.now() - Number(current.timestamp) <= 60000;
 
-      if (!current) {
-        this.show("Várjuk a GPS-helyzetedet. Indítsd el a sétát!");
-        return;
-      }
-
-      const meters = window.VadlesoDiscovery.distanceMeters(
-        current.latitude,
-        current.longitude,
-        Number(stage.latitude),
-        Number(stage.longitude)
-      );
-
-      if (meters > 35) {
-        distance.textContent =
-          "🧭 A következő nyom " + Math.round(meters) +
-          " méterre van. Sétálj tovább a GPS-pont felé!";
-        return;
-      }
-
-      journey.stageUnlocked = true;
+    if (!positionIsUsable) {
+      this.show("📍 Pontos, friss GPS-helyzetre várunk. Indítsd el a sétát, és várj a pontos helymeghatározásra!");
+      return;
     }
+
+    const meters = window.VadlesoDiscovery.distanceMeters(
+      Number(current.latitude),
+      Number(current.longitude),
+      Number(stage.latitude),
+      Number(stage.longitude)
+    );
+
+    if (meters > 35) {
+      distance.textContent = journey.stage === 0
+        ? "🧭 Az első nyomállomás " + Math.round(meters) + " méterre van. Sétálj oda a feladat megnyitásához!"
+        : "🧭 A következő nyom " + Math.round(meters) + " méterre van. Sétálj tovább a GPS-pont felé!";
+      return;
+    }
+
+    journey.stageUnlocked = true;
 
     const question = document.createElement("p");
     question.textContent = task.question;
     panel.appendChild(question);
 
-    task.answers.forEach((answer, index) => {
-      const button = document.createElement("button");
-      button.textContent = answer;
-      button.style.cssText =
-        "display:block;width:100%;padding:13px;margin:8px 0;" +
-        "border:0;border-radius:10px;background:#f3d99e;" +
-        "color:#29452d;font-weight:bold;";
-
-      button.addEventListener("click", () => {
-        if (index !== task.correct) {
-          feedback.textContent =
-            "Nem egészen. Próbáld újra, nem vesztetted el a haladást.";
-          return;
-        }
-
-        journey.solved[journey.stage] = true;
-        feedback.textContent = task.explanation;
-
-        const next = document.createElement("button");
-        next.textContent =
-          journey.stage === 0
-            ? "🧭 Következő nyom keresése"
-            : "🎬 Tovább az állatbemutatóhoz";
-
-        next.style.cssText =
-          "width:100%;padding:14px;margin-top:12px;" +
-          "border:0;border-radius:10px;background:#dce8c9;" +
-          "color:#263d2d;font-weight:bold;";
-
-        next.addEventListener("click", () => {
-          if (journey.stage === 0) {
-            journey.stage = 1;
-            journey.stageUnlocked = false;
-            this.showStage();
-          } else {
-            this.showVideoStep();
-          }
-        });
-
-        panel.appendChild(next);
-        panel.querySelectorAll("button").forEach(button => {
-          if (button !== next) button.disabled = true;
-        });
-      });
-
-      panel.appendChild(button);
-    });
-
     const feedback = document.createElement("p");
     feedback.setAttribute("aria-live", "polite");
     panel.appendChild(feedback);
+
+    const finishTask = () => {
+      if (journey.solved[journey.stage]) return;
+
+      journey.solved[journey.stage] = true;
+      feedback.textContent = task.explanation;
+
+      const next = document.createElement("button");
+      next.textContent =
+        journey.stage === 0
+          ? "🧭 Következő nyom keresése"
+          : "🎬 Tovább az állatbemutatóhoz";
+
+      next.style.cssText =
+        "width:100%;padding:14px;margin-top:12px;" +
+        "border:0;border-radius:10px;background:#dce8c9;" +
+        "color:#263d2d;font-weight:bold;";
+
+      next.addEventListener("click", () => {
+        if (journey.stage === 0) {
+          journey.stage = 1;
+          journey.stageUnlocked = false;
+          this.showStage();
+        } else {
+          this.showVideoStep();
+        }
+      });
+
+      panel.appendChild(next);
+      panel.querySelectorAll("button").forEach(button => {
+        if (button !== next) button.disabled = true;
+      });
+    };
+
+    if (journey.stage === 0) {
+      const mode = document.createElement("p");
+      mode.textContent = "🔎 NYOMNYOMOZÓ – válaszd ki a helyes megfejtést!";
+      panel.appendChild(mode);
+
+      task.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.textContent = answer;
+        button.style.cssText =
+          "display:block;width:100%;padding:13px;margin:8px 0;" +
+          "border:0;border-radius:10px;background:#f3d99e;" +
+          "color:#29452d;font-weight:bold;";
+
+        button.addEventListener("click", () => {
+          if (index !== task.correct) {
+            feedback.textContent =
+              "Nem egészen. Próbáld újra, nem vesztetted el a haladást.";
+            return;
+          }
+          finishTask();
+        });
+
+        panel.appendChild(button);
+      });
+
+    } else {
+      const mode = document.createElement("p");
+      mode.textContent =
+        "🧠 MEMÓRIAPRÓBA – jegyezd meg a válaszokat! 4 másodperc múlva eltűnnek.";
+      panel.appendChild(mode);
+
+      const gameArea = document.createElement("div");
+      gameArea.style.cssText =
+        "display:grid;grid-template-columns:1fr 1fr;gap:10px;";
+      panel.appendChild(gameArea);
+
+      const shuffled = task.answers.map((answer, index) => ({
+        answer,
+        index
+      }));
+
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+
+      let memorizing = true;
+
+      shuffled.forEach(item => {
+        const card = document.createElement("button");
+        card.textContent = item.answer;
+        card.style.cssText =
+          "min-height:75px;padding:12px;border:2px solid #8b9b75;" +
+          "border-radius:12px;background:#e4edda;color:#29452d;" +
+          "font-weight:bold;";
+
+        card.addEventListener("click", () => {
+          if (memorizing || journey.solved[journey.stage]) return;
+
+          if (item.index === task.correct) {
+            finishTask();
+          } else {
+            feedback.textContent =
+              "Nem ez volt a helyes válasz. Új memóriakör indul!";
+
+            memorizing = true;
+            mode.textContent =
+              "🧠 Jegyezd meg újra a válaszokat! 4 másodperced van.";
+
+            gameArea.querySelectorAll("button").forEach((card, index) => {
+              card.textContent = shuffled[index].answer;
+            });
+
+            setTimeout(() => {
+              if (
+                this.active !== journey ||
+                !panel.isConnected ||
+                journey.solved[journey.stage]
+              ) return;
+
+              memorizing = false;
+
+              gameArea.querySelectorAll("button").forEach(card => {
+                card.textContent = "❓";
+              });
+
+              mode.textContent =
+                "🧠 Válaszd ki emlékezetből a helyes választ!";
+            }, 4000);
+          }
+        });
+
+        gameArea.appendChild(card);
+      });
+
+      setTimeout(() => {
+        if (this.active !== journey || !panel.isConnected) return;
+
+        memorizing = false;
+
+        gameArea.querySelectorAll("button").forEach(card => {
+          card.textContent = "❓";
+        });
+
+        mode.textContent =
+          "🧠 Válaszd ki emlékezetből a helyes választ!";
+      }, 4000);
+    }
+
   },
 
   updatePosition(position) {
     const journey = this.active;
 
-    if (!journey || journey.stage !== 1 || journey.stageUnlocked) {
+    if (!journey || journey.stageUnlocked || !position) {
       return;
     }
 
-    const target = journey.stages[1];
+    const timestamp = Number(position.timestamp);
+    const age = Date.now() - timestamp;
 
+    if (
+      !Number.isFinite(Number(position.latitude)) ||
+      !Number.isFinite(Number(position.longitude)) ||
+      !Number.isFinite(Number(position.accuracy)) ||
+      Number(position.accuracy) > 35 ||
+      !Number.isFinite(timestamp) ||
+      age < 0 ||
+      age > 60000
+    ) {
+      return;
+    }
+
+    const target = journey.stages[journey.stage];
     const distance = window.VadlesoDiscovery.distanceMeters(
-      position.latitude,
-      position.longitude,
+      Number(position.latitude),
+      Number(position.longitude),
       Number(target.latitude),
       Number(target.longitude)
     );
@@ -309,35 +459,98 @@ window.VadlesoJourney = {
     title.textContent = "🎬 Állatbemutató";
     panel.appendChild(title);
 
-    const videoUrl = journey.place.videoUrl;
+    const media = this.media[journey.speciesId];
+    const customUrl = journey.place.videoUrl;
+    const videoUrl = customUrl || (media && media.url);
 
-    if (videoUrl) {
-      const video = document.createElement("video");
-      video.controls = true;
-      video.playsInline = true;
-      video.preload = "metadata";
-      video.src = videoUrl;
-      video.style.cssText = "width:100%;border-radius:12px;";
-      panel.appendChild(video);
-    } else {
-      const note = document.createElement("p");
-      note.textContent =
-        "A faj bemutatóvideójának felvétele még nincs hozzárendelve ehhez a felfedezőhelyhez.";
-      panel.appendChild(note);
+    if (!videoUrl) {
+      this.show("Ehhez a fajhoz még nincs hozzárendelve bemutatóvideó.");
+      return;
     }
+
+    const video = document.createElement("video");
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.src = videoUrl;
+    video.style.cssText = "width:100%;border-radius:12px;background:#000;";
+    panel.appendChild(video);
+
+    if (media && !customUrl) {
+      const credit = document.createElement("p");
+      credit.style.cssText = "font-size:12px;opacity:.85;margin-top:10px;";
+      credit.textContent =
+        "Felvétel: " + media.title +
+        " · Készítő: " + media.author +
+        " · " + media.license + " · Wikimedia Commons";
+      panel.appendChild(credit);
+
+      const source = document.createElement("a");
+      source.href = media.source;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      source.textContent = "Eredeti felvétel és forrás";
+      source.style.cssText = "color:#f3d99e;display:inline-block;margin:5px;";
+      panel.appendChild(source);
+
+      const license = document.createElement("a");
+      license.href = media.licenseUrl;
+      license.target = "_blank";
+      license.rel = "noopener noreferrer";
+      license.textContent = "Licenc feltételei";
+      license.style.cssText = "color:#f3d99e;display:inline-block;margin:5px;";
+      panel.appendChild(license);
+    }
+
+    const feedback = document.createElement("p");
+    feedback.setAttribute("aria-live", "polite");
+    feedback.textContent = "Nézd végig a videót a kvíz megnyitásához.";
+    panel.appendChild(feedback);
 
     const continueButton = document.createElement("button");
     continueButton.textContent = "Tovább a megfigyelési kvízhez";
+    continueButton.disabled = true;
     continueButton.style.cssText =
       "width:100%;padding:14px;margin-top:12px;" +
-      "border:0;border-radius:10px;background:#f3d99e;" +
-      "color:#29452d;font-weight:bold;";
-
+      "border:0;border-radius:10px;background:#dce8c9;" +
+      "color:#263d2d;font-weight:bold;";
     continueButton.addEventListener("click", () => {
-      this.showFinalQuiz();
+      if (!continueButton.disabled) this.showFinalQuiz();
+    });
+    panel.appendChild(continueButton);
+
+    video.addEventListener("ended", () => {
+      feedback.textContent = "✅ Végignézted a bemutatót! Jöhet a kvíz.";
+      continueButton.disabled = false;
     });
 
-    panel.appendChild(continueButton);
+    video.addEventListener("error", () => {
+      if (panel.querySelector("[data-video-fallback]")) return;
+
+      feedback.textContent =
+        "A videó nem indult el a beépített lejátszóban. Nyisd meg az eredeti felvételt, majd jelezd, ha megnézted.";
+
+      const openLink = document.createElement("a");
+      openLink.href = media && !customUrl ? media.source : videoUrl;
+      openLink.target = "_blank";
+      openLink.rel = "noopener noreferrer";
+      openLink.textContent = "Videó megnyitása külön";
+      openLink.dataset.videoFallback = "true";
+      openLink.style.cssText = "display:block;color:#f3d99e;margin:12px;";
+      panel.insertBefore(openLink, continueButton);
+
+      const acknowledge = document.createElement("button");
+      acknowledge.textContent = "Megnéztem a videót";
+      acknowledge.style.cssText =
+        "width:100%;padding:12px;border:0;border-radius:10px;" +
+        "background:#dce8c9;color:#263d2d;font-weight:bold;";
+      acknowledge.addEventListener("click", () => {
+        feedback.textContent = "Köszönjük! Folytathatod a kvízzel.";
+        continueButton.disabled = false;
+        acknowledge.disabled = true;
+      });
+      panel.insertBefore(acknowledge, continueButton);
+    });
   },
 
   showFinalQuiz() {
@@ -349,31 +562,36 @@ window.VadlesoJourney = {
 
     const questions = {
       "red-fox": {
-        question: "Milyen életmódú állat a vörös róka?",
-        answers: ["Mindenevő", "Kizárólag növényevő", "Kizárólag halevő"],
-        correct: 0
+        question: "Mit keresett a róka a felvételen?",
+        answers: ["Rágcsálókat", "Vízinövényeket", "Rovarokat a fatörzsön"],
+        correct: "Rágcsálókat"
       },
       "roe-deer": {
-        question: "Mivel táplálkozik az őz?",
-        answers: ["Növényekkel", "Kizárólag rovarokkal", "Hússal"],
-        correct: 0
+        question: "Mit csináltak az őzek a felvételen?",
+        answers: ["Legeltek", "Fészket építettek", "A vízben úsztak"],
+        correct: "Legeltek"
       },
       "red-squirrel": {
-        question: "Melyik jellemző a mókusra?",
-        answers: ["Ügyesen mászik a fákon", "Csak föld alatt él", "Vízben tölti az életét"],
-        correct: 0
+        question: "Milyen állat látható a Newborough-erdőben készült felvételen?",
+        answers: ["Vörös mókus", "Róka", "Őz"],
+        correct: "Vörös mókus"
       },
       "rana-dalmatina": {
-        question: "Melyik csoportba tartozik az erdei béka?",
-        answers: ["Kétéltűek", "Emlősök", "Madarak"],
-        correct: 0
+        question: "Milyen virágok mellett pihent az erdei béka a felvételen?",
+        answers: ["Ibolyák", "Napraforgók", "Pipacsok"],
+        correct: "Ibolyák"
       }
     };
 
     const quiz = questions[journey.speciesId];
 
+    if (!quiz) {
+      this.show("Ehhez a fajhoz még nincs elkészítve a videóhoz kapcsolódó kvíz.");
+      return;
+    }
+
     const title = document.createElement("h3");
-    title.textContent = "🔎 Megfigyelési kvíz";
+    title.textContent = "🔎 Videómegfigyelési kvíz";
     panel.appendChild(title);
 
     const question = document.createElement("p");
@@ -381,9 +599,17 @@ window.VadlesoJourney = {
     panel.appendChild(question);
 
     const feedback = document.createElement("p");
+    feedback.setAttribute("aria-live", "polite");
     panel.appendChild(feedback);
 
-    quiz.answers.forEach((answer, index) => {
+    const answers = quiz.answers.slice();
+
+    for (let i = answers.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [answers[i], answers[j]] = [answers[j], answers[i]];
+    }
+
+    answers.forEach(answer => {
       const button = document.createElement("button");
       button.textContent = answer;
       button.style.cssText =
@@ -392,34 +618,45 @@ window.VadlesoJourney = {
         "color:#29452d;font-weight:bold;";
 
       button.addEventListener("click", async () => {
-        if (index !== quiz.correct) {
-          feedback.textContent = "Nem jó válasz. Próbáld újra!";
+        if (answer !== quiz.correct) {
+          feedback.textContent = "Nem jó válasz. Figyeld meg újra a videót, és próbáld meg ismét!";
           return;
         }
 
-        button.disabled = true;
+        panel.querySelectorAll("button").forEach(item => {
+          item.disabled = true;
+        });
         feedback.textContent = "✨ Helyes válasz! Mentés...";
 
-        const saved = await window.VadlesoNotice.saveDiscoveredAnimal(
-          journey.speciesId,
-          journey.place
-        );
+        try {
+          const saved = await window.VadlesoNotice.saveDiscoveredAnimal(
+            journey.speciesId,
+            journey.place
+          );
 
-        if (!saved.success) {
-          feedback.textContent = saved.message;
-          button.disabled = false;
-          return;
+          if (!saved.success) {
+            feedback.textContent = saved.message;
+            panel.querySelectorAll("button").forEach(item => {
+              item.disabled = false;
+            });
+            return;
+          }
+
+          const reward = await window.VadlesoNotice.giveReward(
+            journey.place,
+            journey.speciesId,
+            !saved.alreadyOwned
+          );
+
+          feedback.textContent = "🎉 " + saved.message + " " + reward;
+          this.active = null;
+        } catch (error) {
+          console.error("Felfedezés mentési hiba:", error);
+          feedback.textContent = "A mentés nem sikerült. Próbáld újra!";
+          panel.querySelectorAll("button").forEach(item => {
+            item.disabled = false;
+          });
         }
-
-        const reward = await window.VadlesoNotice.giveReward(
-          journey.place,
-          journey.speciesId
-        );
-
-        feedback.textContent =
-          "🎉 " + saved.message + " " + reward;
-
-        this.active = null;
       });
 
       panel.appendChild(button);

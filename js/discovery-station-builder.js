@@ -163,11 +163,11 @@
 
         const distanceToPlace = distanceMeters(placeCenter, position);
 
-        if (distanceToPlace > 1000) {
+        if (distanceToPlace > 300) {
           throw new Error(
             "Túl messze vagy a kiválasztott térképes helyszíntől (" +
             Math.round(distanceToPlace) +
-            " m). Menj közelebb, és ott rögzítsd az első állomást."
+            " m). Az első állomást legfeljebb 300 méterre rögzítheted."
           );
         }
 

@@ -162,10 +162,137 @@ window.VadlesoEncyclopedia = {
         card.appendChild(sourceSection);
       }
 
+      if (this.returnToCollection) {
+        const backButton = document.createElement("button");
+        backButton.textContent = "← Vissza a gyűjteményhez";
+        backButton.style.cssText =
+          "display:block;width:100%;padding:14px;margin:18px 0;border:0;border-radius:12px;background:#dce8c9;color:#263d2d;font-size:16px;font-weight:bold;";
+        backButton.addEventListener("click", () => {
+          this.returnToCollection = false;
+          if (window.VadlesoShowView) {
+            window.VadlesoShowView("collection");
+          }
+        });
+        card.appendChild(backButton);
+        this.returnToCollection = false;
+      }
+
       result.replaceChildren(card);
     } catch (error) {
       console.error("Helyi lexikonhiba:", error);
       result.textContent = "Az adatlap betöltése nem sikerült. Próbáld újra később!";
+    }
+  },
+
+  async showSpeciesById(speciesId, scientificName, commonName) {
+    const result = document.getElementById("encyclopedia-results");
+
+    try {
+      const species = await this.loadIndex();
+      const matches = species || [];
+
+      const normalize = value => this.normalize(value || "");
+
+      const found =
+        matches.find(item => item.id === speciesId) ||
+        matches.find(item =>
+          scientificName &&
+          normalize(item.name?.scientific) === normalize(scientificName)
+        ) ||
+        matches.find(item =>
+          commonName &&
+          normalize(item.name?.hu) === normalize(commonName)
+        );
+
+      if (!found) {
+        this.returnToCollection = false;
+        if (result) {
+          result.textContent =
+            "Ehhez az állathoz még nem található lexikonadatlap. A gyűjteményedben továbbra is megmarad.";
+        }
+        return;
+      }
+
+      this.returnToCollection = true;
+      await this.showProfile(found);
+    } catch (error) {
+      console.error("Fajadatlap megnyitási hiba:", error);
+      if (result) result.textContent = "Az adatlap most nem tölthető be.";
+    }
+  },
+
+  renderObservationLog() {
+    const container = document.getElementById("observation-log");
+    if (!container) return;
+
+    container.replaceChildren();
+
+    const heading = document.createElement("h2");
+    heading.textContent = "🔎 Saját megfigyelési naplóm";
+    container.appendChild(heading);
+
+    let observations = [];
+    try {
+      observations = JSON.parse(
+        localStorage.getItem("vadlesoObservations") || "[]"
+      );
+      if (!Array.isArray(observations)) observations = [];
+    } catch (error) {
+      console.error("Megfigyelési napló olvasási hiba:", error);
+    }
+
+    const count = document.createElement("p");
+    count.textContent = "Mentett megfigyelések: " + observations.length;
+    container.appendChild(count);
+
+    if (!observations.length) {
+      const empty = document.createElement("p");
+      empty.textContent =
+        "Még nincs mentett megfigyelésed. Az új találkozásaid automatikusan bekerülnek ide.";
+      container.appendChild(empty);
+      return;
+    }
+
+    observations.slice().sort((x, y) =>
+      String(y.observedAt || "").localeCompare(String(x.observedAt || ""))
+    ).slice(0, 30).forEach(item => {
+      const card = document.createElement("article");
+      card.className = "feature-panel";
+      card.style.margin = "10px 0";
+
+      const name = document.createElement("h3");
+      name.textContent = "🐾 " + (item.species || "Ismeretlen faj");
+      card.appendChild(name);
+
+      const date = document.createElement("p");
+      const parsed = new Date(item.observedAt);
+      date.textContent = "📅 " + (
+        Number.isNaN(parsed.getTime())
+          ? "Ismeretlen dátum"
+          : parsed.toLocaleString("hu-HU")
+      );
+      card.appendChild(date);
+
+      const place = document.createElement("p");
+      place.textContent = "📍 " + (item.place || "Ismeretlen hely");
+      card.appendChild(place);
+
+      if (Number.isFinite(item.latitude) &&
+          Number.isFinite(item.longitude)) {
+        const coordinates = document.createElement("p");
+        coordinates.textContent =
+          "Koordináták: " + item.latitude.toFixed(5) +
+          ", " + item.longitude.toFixed(5);
+        card.appendChild(coordinates);
+      }
+
+      container.appendChild(card);
+    });
+
+    if (observations.length > 30) {
+      const note = document.createElement("p");
+      note.textContent = "A napló a legutóbbi 30 megfigyelést mutatja.";
+      container.appendChild(note);
     }
   },
 
@@ -176,15 +303,75 @@ window.VadlesoEncyclopedia = {
 
     if (!result) return;
 
-    if (!query) {
-      result.textContent = "Írj be egy magyar vagy tudományos fajnevet!";
-      return;
-    }
+    const groupFilter = document.getElementById("encyclopedia-group")?.value || "";
+    const habitatFilter = document.getElementById("encyclopedia-habitat")?.value || "";
 
-    result.textContent = "Keresés a helyi fajadatbázisban...";
+    result.textContent = "A lexikon betöltése...";
 
     try {
       const species = await this.loadIndex();
+
+      if (!query && !groupFilter && !habitatFilter) {
+        result.replaceChildren();
+
+        this.addText(result, "h3", "Böngészés állatcsoport szerint");
+        const groupBox = document.createElement("div");
+        groupBox.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;";
+
+        const groups = [...new Set(species.map(item => item.group).filter(Boolean))].sort();
+
+        groups.forEach(group => {
+          const count = species.filter(item => item.group === group).length;
+          const button = document.createElement("button");
+          button.className = "menu-card";
+          button.textContent = group + " (" + count + ")";
+          button.addEventListener("click", () => {
+            document.getElementById("encyclopedia-search").value = "";
+            document.getElementById("encyclopedia-group").value = group;
+            document.getElementById("encyclopedia-habitat").value = "";
+            this.search();
+          });
+          groupBox.appendChild(button);
+        });
+
+        result.appendChild(groupBox);
+
+        this.addText(result, "h3", "Böngészés élőhely szerint");
+        const habitatBox = document.createElement("div");
+        habitatBox.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;";
+
+        const habitats = [
+          ["forest", "🌳 Erdő és erdőszél"],
+          ["field", "🌾 Mező, rét és gyep"],
+          ["wetland", "🪷 Mocsár és vizes élőhely"],
+          ["water", "💧 Folyó, tó és vízpart"],
+          ["mountain", "⛰️ Hegyvidék és sziklás terület"],
+          ["urban", "🏡 Település, park és kert"]
+        ];
+
+        habitats.forEach(([key, label]) => {
+          const count = species.filter(item =>
+            (item.habitatCategories || []).includes(key)
+          ).length;
+
+          const button = document.createElement("button");
+          button.className = "menu-card";
+          button.textContent = label + " (" + count + ")";
+          button.addEventListener("click", () => {
+            document.getElementById("encyclopedia-search").value = "";
+            document.getElementById("encyclopedia-group").value = "";
+            document.getElementById("encyclopedia-habitat").value = key;
+            this.search();
+          });
+          habitatBox.appendChild(button);
+        });
+
+        result.appendChild(habitatBox);
+        this.addText(result, "p", "Válassz egy kategóriát, vagy keress rá egy faj magyar vagy tudományos nevére.");
+        return;
+      }
+
+      result.textContent = "Keresés a helyi fajadatbázisban...";
 
       const matches = species.filter(item => {
         const names = [
@@ -192,7 +379,16 @@ window.VadlesoEncyclopedia = {
           item.name?.scientific,
           item.name?.en
         ];
-        return names.some(name => this.normalize(name).includes(query));
+
+        const nameMatches = !query ||
+          names.some(name => this.normalize(name).includes(query));
+
+        const groupMatches = !groupFilter || item.group === groupFilter;
+
+        const habitatMatches = !habitatFilter ||
+          (item.habitatCategories || []).includes(habitatFilter);
+
+        return nameMatches && groupMatches && habitatMatches;
       });
 
       result.replaceChildren();
@@ -227,6 +423,7 @@ window.VadlesoEncyclopedia = {
   },
 
   init() {
+    this.renderObservationLog();
     const button = document.getElementById("encyclopedia-search-button");
     const input = document.getElementById("encyclopedia-search");
 
@@ -238,6 +435,14 @@ window.VadlesoEncyclopedia = {
     input.addEventListener("keydown", event => {
       if (event.key === "Enter") this.search();
     });
+
+    const group = document.getElementById("encyclopedia-group");
+    const habitat = document.getElementById("encyclopedia-habitat");
+
+    group?.addEventListener("change", () => this.search());
+    habitat?.addEventListener("change", () => this.search());
+
+    this.search();
   }
 };
 
