@@ -1,8 +1,29 @@
 window.VadlesoNotice = {
-  show(message) {
-    const panel = this.getPanel();
-    panel.replaceChildren();
-    panel.textContent = message;
+  species: {
+    "red-fox": {
+      name: "Vörös róka",
+      scientificName: "Vulpes vulpes",
+      icon: "🦊",
+      rarity: "Gyakori"
+    },
+    "roe-deer": {
+      name: "Őz",
+      scientificName: "Capreolus capreolus",
+      icon: "🦌",
+      rarity: "Gyakori"
+    },
+    "red-squirrel": {
+      name: "Vörös mókus",
+      scientificName: "Sciurus vulgaris",
+      icon: "🐿️",
+      rarity: "Gyakori"
+    },
+    "rana-dalmatina": {
+      name: "Erdei béka",
+      scientificName: "Rana dalmatina",
+      icon: "🐸",
+      rarity: "Nem gyakori"
+    }
   },
 
   getPanel() {
@@ -12,6 +33,7 @@ window.VadlesoNotice = {
       panel = document.createElement("section");
       panel.id = "discovery-notice";
       panel.setAttribute("role", "status");
+
       panel.style.cssText = `
         margin: 14px 0;
         padding: 18px;
@@ -25,156 +47,319 @@ window.VadlesoNotice = {
       `;
 
       const map = document.getElementById("map");
-      if (map) map.insertAdjacentElement("afterend", panel);
+      if (map) {
+        map.insertAdjacentElement("afterend", panel);
+      } else {
+        const explore = document.getElementById("explore-view");
+        if (explore) explore.prepend(panel);
+      }
     }
 
     return panel;
+  },
+
+  show(message) {
+    const panel = this.getPanel();
+    panel.replaceChildren();
+    panel.textContent = message;
+  },
+
+  readAnimals() {
+    try {
+      const animals = JSON.parse(
+        localStorage.getItem("vadlesoAnimals") || "[]"
+      );
+
+      return Array.isArray(animals) ? animals : [];
+    } catch (error) {
+      console.error("Állatgyűjtemény olvasási hiba:", error);
+      return [];
+    }
+  },
+
+  async saveDiscoveredAnimal(speciesId, place) {
+    const species = this.species[speciesId];
+
+    if (!species) {
+      console.error("Ismeretlen fajazonosító:", speciesId);
+      return {
+        success: false,
+        message: "Ehhez az állathoz még nincs beállítva fajadat."
+      };
+    }
+
+    const animals = this.readAnimals();
+
+    if (animals.some(animal => animal.id === speciesId)) {
+      return {
+        success: true,
+        alreadyOwned: true,
+        message: "Ez a faj már szerepel a lexikonodban."
+      };
+    }
+
+    let animalData = null;
+
+    if (
+      window.VadlesoAnimalDatabase &&
+      typeof window.VadlesoAnimalDatabase.lookup === "function"
+    ) {
+      try {
+        const result = await window.VadlesoAnimalDatabase.lookup(
+          species.scientificName
+        );
+
+        if (result && result.success !== false) {
+          animalData = result;
+        }
+      } catch (error) {
+        console.warn("Külső fajadat most nem érhető el:", error);
+      }
+    }
+
+    const discoveredAnimal = {
+      id: speciesId,
+      icon: species.icon,
+      species: species.name,
+      scientificName: species.scientificName,
+      gbifId: animalData?.gbifId || null,
+      inaturalistId: animalData?.inaturalistId || null,
+      photo: animalData?.photos?.[0] || null,
+      name: "",
+      favorite: false,
+      rarity: species.rarity,
+      discoveredAt: new Date().toISOString(),
+      discoveryPlace: place?.name || "GPS-es felfedezés"
+    };
+
+    animals.push(discoveredAnimal);
+
+    localStorage.setItem(
+      "vadlesoAnimals",
+      JSON.stringify(animals)
+    );
+
+    if (typeof window.renderCollection === "function") {
+      window.renderCollection();
+    } else if (typeof renderCollection === "function") {
+      renderCollection();
+    }
+
+    return {
+      success: true,
+      alreadyOwned: false,
+      message: species.name + " bekerült a gyűjteményedbe!"
+    };
+  },
+
+  async giveReward(place, speciesId) {
+    const placeId = String(
+      place.id ||
+      place.name ||
+      `${place.latitude || ""}-${place.longitude || ""}`
+    );
+
+    const claimKey = "vadlesoClaimedDiscoveryRewards";
+
+    let claimed = [];
+
+    try {
+      claimed = JSON.parse(localStorage.getItem(claimKey) || "[]");
+
+      if (!Array.isArray(claimed)) claimed = [];
+    } catch (error) {
+      claimed = [];
+    }
+
+    if (claimed.includes(placeId)) {
+      return "Ezen a helyen a jutalmat már megszerezted.";
+    }
+
+    if (
+      !window.VadlesoInventory ||
+      typeof window.VadlesoInventory.load !== "function"
+    ) {
+      return "A felfedezés sikerült. Jutalom most nem érhető el.";
+    }
+
+    try {
+      const loaded = await window.VadlesoInventory.load();
+
+      if (!loaded) {
+        return "A felfedezés sikerült. A jutalom most nem tölthető be.";
+      }
+
+      const foods = window.VadlesoInventory.catalog.filter(item =>
+        item.type === "food" &&
+        (!item.species || item.species.includes(speciesId))
+      );
+
+      if (!foods.length) {
+        return "A felfedezés sikerült. Ehhez a fajhoz nincs elérhető ételjutalom.";
+      }
+
+      const reward = foods[
+        Math.floor(Math.random() * foods.length)
+      ];
+
+      const result = window.VadlesoInventory.add(reward.id, 1);
+
+      if (!result || !result.success) {
+        return "A felfedezés sikerült, de a jutalmat nem sikerült hozzáadni.";
+      }
+
+      claimed.push(placeId);
+
+      localStorage.setItem(
+        claimKey,
+        JSON.stringify(claimed)
+      );
+
+      if (window.VadlesoMissions) {
+        try {
+          await window.VadlesoMissions.recordProgress("discovery");
+        } catch (error) {
+          console.warn("Küldetésfrissítési hiba:", error);
+        }
+      }
+
+      return `Jutalmad: ${reward.icon || "🎁"} ${reward.name}`;
+    } catch (error) {
+      console.error("Jutalom kiosztási hiba:", error);
+      return "A felfedezés sikerült, de a jutalom most nem érhető el.";
+    }
   },
 
   showNearby(place) {
     const panel = this.getPanel();
     panel.replaceChildren();
 
+    const speciesId = place.speciesId || null;
+    const species = this.species[speciesId];
+
     const title = document.createElement("p");
+
     title.textContent =
       "🌿 Felfedezőhely a közelben: " +
       (place.name || "Természetközeli hely") +
-      " – " + Math.round(place.distance) + " méter";
+      (Number.isFinite(place.distance)
+        ? " – " + Math.round(place.distance) + " méter"
+        : "");
+
     panel.appendChild(title);
+
+    if (!species) {
+      const warning = document.createElement("p");
+      warning.textContent =
+        "Ezen a helyen még nincs megfelelően beállítva az állatfaj. A felfedezést később próbáld újra.";
+      panel.appendChild(warning);
+      console.warn("Nincs fajadat ehhez a felfedezőhelyhez:", place);
+      return;
+    }
+
+    const description = document.createElement("p");
+    description.textContent =
+      species.icon + " Valami mozog a közelben. Talán egy " +
+      species.name.toLowerCase() + "?";
+    panel.appendChild(description);
 
     const button = document.createElement("button");
     button.textContent = "🧭 Felfedezés indítása";
+
     button.style.cssText = `
-      display:block;
-      width:100%;
-      margin-top:14px;
-      padding:15px;
-      border:2px solid #e8d9a8;
-      border-radius:13px;
-      background:#f3d99e;
-      color:#29452d;
-      font-size:17px;
-      font-weight:bold;
+      display: block;
+      width: 100%;
+      margin-top: 14px;
+      padding: 15px;
+      border: 2px solid #e8d9a8;
+      border-radius: 13px;
+      background: #f3d99e;
+      color: #29452d;
+      font-size: 17px;
+      font-weight: bold;
     `;
+
+    button.addEventListener("click", () => {
+      if (!window.VadlesoJourney) {
+        button.disabled = false;
+        button.textContent = "A nyomkövető még nem érhető el.";
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "🧭 Nyomok előkészítése...";
+      window.VadlesoJourney.start(place);
+    });
+
+    panel.appendChild(button);
+    return;
 
     button.addEventListener("click", async () => {
       button.disabled = true;
       button.textContent = "A kihívás betöltése...";
 
       if (!window.VadlesoQuiz) {
+        button.disabled = false;
         button.textContent = "A kvízrendszer nem érhető el.";
         return;
       }
 
-      await window.VadlesoQuiz.start(
-        place.speciesId || null,
-        async (success) => {
-          if (success) {
-            button.textContent = "✨ Sikeres kihívás!";
-
-            const speciesId = place.speciesId || null;
-
-            // Sikeres felfedezés: az állat mentése a gyűjteménybe
-            if (speciesId) {
-              let animals = [];
-              try {
-                animals = JSON.parse(
-                  localStorage.getItem("vadlesoAnimals") || "[]"
-                );
-              } catch (error) {
-                animals = [];
-              }
-
-              if (!animals.some(animal => animal.id === speciesId)) {
-                let animalData = null;
-
-                if (
-                  speciesId === "rana-dalmatina" &&
-                  window.VadlesoAnimalDatabase
-                ) {
-                  animalData = await window.VadlesoAnimalDatabase.lookup(
-                    "Rana dalmatina"
-                  );
-                }
-
-                const discoveredAnimal = {
-                  id: speciesId,
-                  icon: speciesId === "rana-dalmatina" ? "🐸" : "🐾",
-                  species: animalData?.success === false
-                    ? "Erdei béka"
-                    : animalData?.commonName || "Erdei béka",
-                  scientificName:
-                    animalData?.scientificName || "Rana dalmatina",
-                  gbifId: animalData?.gbifId || null,
-                  inaturalistId: animalData?.inaturalistId || null,
-                  photo: animalData?.photos?.[0] || null,
-                  name: "",
-                  favorite: false,
-                  rarity: "Nem gyakori",
-                  discoveredAt: new Date().toISOString()
-                };
-
-                animals.push(discoveredAnimal);
-                localStorage.setItem(
-                  "vadlesoAnimals",
-                  JSON.stringify(animals)
-                );
-
-                if (typeof renderCollection === "function") {
-                  renderCollection();
-                }
-              }
-            }
-            const placeId = String(
-              place.id || place.name ||
-              `${place.latitude || ""}-${place.longitude || ""}`
-            );
-            const claimKey = "vadlesoClaimedDiscoveryRewards";
-            const claimed = JSON.parse(
-              localStorage.getItem(claimKey) || "[]"
-            );
-
-            if (claimed.includes(placeId)) {
-              button.textContent = "✨ Sikeres kihívás! Ezt a jutalmat már megszerezted.";
+      try {
+        await window.VadlesoQuiz.start(
+          speciesId,
+          async success => {
+            if (!success) {
+              button.disabled = false;
+              button.textContent = "Újrapróbálom";
               return;
             }
 
-            if (
-              window.VadlesoInventory &&
-              await window.VadlesoInventory.load()
-            ) {
-              const foods = window.VadlesoInventory.catalog.filter(item =>
-                item.type === "food" &&
-                (!speciesId || item.species?.includes(speciesId))
-              );
+            button.textContent = "✨ Sikeres megfigyelés!";
 
-              if (foods.length) {
-                const reward = foods[Math.floor(Math.random() * foods.length)];
-                const result = window.VadlesoInventory.add(reward.id, 1);
+            const saved = await this.saveDiscoveredAnimal(
+              speciesId,
+              place
+            );
 
-                if (result.success) {
-                  claimed.push(placeId);
-                  localStorage.setItem(claimKey, JSON.stringify(claimed));
-
-                  if (window.VadlesoMissions) {
-                    await window.VadlesoMissions.recordProgress("discovery");
-                  }
-
-                  button.textContent =
-                    `✨ Sikeres kihívás! Jutalmad: ${reward.icon} ${reward.name}`;
-                }
-              }
+            if (!saved.success) {
+              button.disabled = false;
+              button.textContent = "Mentési hiba – újrapróbálom";
+              this.show(saved.message);
+              return;
             }
-          } else {
-            button.disabled = false;
-            button.textContent = "Újrapróbálom";
+
+            const rewardMessage = await this.giveReward(
+              place,
+              speciesId
+            );
+
+            const result = document.createElement("p");
+            result.textContent = saved.alreadyOwned
+              ? "🌿 " + saved.message
+              : "🎉 " + saved.message;
+
+            panel.appendChild(result);
+
+            const reward = document.createElement("p");
+            reward.textContent = rewardMessage;
+            panel.appendChild(reward);
+
+            button.textContent = saved.alreadyOwned
+              ? "Már felfedezett faj"
+              : "Sikeres felfedezés!";
+
+            button.disabled = true;
           }
-        }
-      );
+        );
+      } catch (error) {
+        console.error("Felfedezési hiba:", error);
+        button.disabled = false;
+        button.textContent = "Hiba történt – újrapróbálom";
+      }
     });
 
     panel.appendChild(button);
   }
 };
 
-console.log("Vadleső felfedezési indítógomb betöltve.");
+console.log("Vadleső fajhelyes felfedezési modul betöltve.");

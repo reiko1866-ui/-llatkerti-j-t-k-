@@ -1,0 +1,22 @@
+{
+  "id": "egyedi-helyszin-azonosito",
+  "name": "A nevezetesség neve",
+  "type": "castle",
+  "description": "Rövid ismertető a helyszínről.",
+  "speciesId": "red-fox",
+  "latitude": null,
+  "longitude": null,
+  "videoUrl": "",
+  "stages": [
+    {
+      "name": "Első nyomállomás",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "name": "Második nyomállomás",
+      "latitude": null,
+      "longitude": null
+    }
+  ]
+}

@@ -2,6 +2,36 @@
   "discoveryRadiusMeters": 250,
   "locationTypes": [
     {
+      "id": "castle",
+      "name": "Vár és várrom",
+      "icon": "🏰"
+    },
+    {
+      "id": "lookout",
+      "name": "Kilátó és kilátópont",
+      "icon": "🗼"
+    },
+    {
+      "id": "nature_trail",
+      "name": "Tanösvény",
+      "icon": "🥾"
+    },
+    {
+      "id": "park",
+      "name": "Park és arborétum",
+      "icon": "🌳"
+    },
+    {
+      "id": "historic_site",
+      "name": "Történelmi nevezetesség",
+      "icon": "🏛️"
+    },
+    {
+      "id": "bridge",
+      "name": "Híd és folyópart",
+      "icon": "🌉"
+    },
+    {
       "id": "forest_hide",
       "name": "Erdei megfigyelőles",
       "icon": "🛖"

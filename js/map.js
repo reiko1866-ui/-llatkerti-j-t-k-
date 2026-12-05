@@ -86,6 +86,14 @@ window.VadlesoWalk = {
 
     window.VadlesoCurrentPosition = current;
 
+    if (
+      window.VadlesoJourney &&
+      typeof window.VadlesoJourney.updatePosition === "function"
+    ) {
+      window.VadlesoJourney.updatePosition(current);
+    }
+
+
     const saveButton = document.getElementById("save-test-spot-button");
     if (saveButton) saveButton.disabled = false;
 
