@@ -28,7 +28,7 @@ function showView(viewName) {
       window.VadlesoAudio.home();
     }
   }
-  views.forEach(view => view.classList.add("hidden"));
+  document.querySelectorAll(".view").forEach(view => view.classList.add("hidden"));
 
   const selectedView = document.getElementById(viewName + "-view");
 
@@ -49,6 +49,8 @@ function showView(viewName) {
     renderCollection();
   }
 }
+
+window.VadlesoShowView = showView;
 
 function startGame() {
   if (window.VadlesoAudio) window.VadlesoAudio.start();

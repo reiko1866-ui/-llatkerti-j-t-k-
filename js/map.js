@@ -1,6 +1,241 @@
 let vadlesoMap = null;
 let playerMarker = null;
 let accuracyCircle = null;
+let walkPolyline = null;
+
+window.VadlesoWalk = {
+  watchId: null,
+  active: false,
+  totalDistance: 0,
+  lastPosition: null,
+  route: [],
+  lastNotifiedPlaceId: null,
+
+  start() {
+    if (this.active) {
+      this.updateMessage("A GPS-es séta már folyamatban van.");
+      return;
+    }
+
+    if (!navigator.geolocation) {
+      this.updateMessage("Ez a böngésző nem támogatja a GPS-helymeghatározást.");
+      return;
+    }
+
+    if (!window.isSecureContext) {
+      this.updateMessage("A GPS-hez biztonságos HTTPS-kapcsolat szükséges.");
+      return;
+    }
+
+    if (!vadlesoMap) {
+      window.initVadlesoMap();
+    }
+
+    this.active = true;
+    this.lastPosition = null;
+    this.route = [];
+    this.totalDistance = 0;
+    this.lastNotifiedPlaceId = null;
+
+    if (walkPolyline) {
+      vadlesoMap.removeLayer(walkPolyline);
+      walkPolyline = null;
+    }
+
+    this.updateButton();
+    this.updateMessage("🧭 GPS-kapcsolat létrehozása. Indulhat a séta!");
+
+    this.watchId = navigator.geolocation.watchPosition(
+      position => this.onPosition(position),
+      error => this.onError(error),
+      {
+        enableHighAccuracy: true,
+        maximumAge: 0,
+        timeout: 30000
+      }
+    );
+  },
+
+  stop() {
+    if (this.watchId !== null) {
+      navigator.geolocation.clearWatch(this.watchId);
+    }
+
+    this.watchId = null;
+    this.active = false;
+    this.updateButton();
+
+    this.updateMessage(
+      "Séta befejezve. Megtett távolság: " +
+      this.formatDistance(this.totalDistance) +
+      ". Az útvonal a térképen látható."
+    );
+  },
+
+  onPosition(position) {
+    const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+    const accuracy = position.coords.accuracy;
+
+    const current = {
+      latitude: lat,
+      longitude: lon,
+      accuracy: accuracy,
+      timestamp: position.timestamp
+    };
+
+    window.VadlesoCurrentPosition = current;
+
+    const saveButton = document.getElementById("save-test-spot-button");
+    if (saveButton) saveButton.disabled = false;
+
+    if (this.lastPosition && accuracy <= 100 &&
+        this.lastPosition.accuracy <= 100) {
+
+      const distance = window.VadlesoDiscovery.distanceMeters(
+        this.lastPosition.latitude,
+        this.lastPosition.longitude,
+        lat,
+        lon
+      );
+
+      // A GPS apró ingadozásait nem számítjuk valódi mozgásnak.
+      // A nagy ugrásokat sem számítjuk bele.
+      if (distance >= 3 && distance <= 150) {
+        this.totalDistance += distance;
+        this.route.push([lat, lon]);
+
+        if (this.route.length > 2000) {
+          this.route.shift();
+        }
+
+        this.drawRoute();
+      }
+    } else if (!this.lastPosition) {
+      this.route.push([lat, lon]);
+    }
+
+    this.lastPosition = current;
+
+    this.updateMarker(lat, lon, accuracy);
+
+    this.updateMessage(
+      "🧭 Séta folyamatban · " +
+      this.formatDistance(this.totalDistance) +
+      " · GPS-pontosság: kb. " +
+      Math.round(accuracy) +
+      " méter"
+    );
+
+    this.checkDiscoveries(lat, lon);
+  },
+
+  updateMarker(lat, lon, accuracy) {
+    if (!vadlesoMap) return;
+
+    if (!playerMarker) {
+      playerMarker = L.marker([lat, lon], {
+        icon: L.divIcon({
+          className: "vadleso-player-icon",
+          html: '<div class="player-location-pin">🧭</div>',
+          iconSize: [46, 46],
+          iconAnchor: [23, 23]
+        })
+      }).addTo(vadlesoMap).bindPopup("🌿 Itt vagy most, felfedező!");
+    } else {
+      playerMarker.setLatLng([lat, lon]);
+    }
+
+    if (accuracyCircle) {
+      vadlesoMap.removeLayer(accuracyCircle);
+    }
+
+    accuracyCircle = L.circle([lat, lon], {
+      radius: accuracy,
+      color: "#2b8a3e",
+      fillOpacity: 0.08
+    }).addTo(vadlesoMap);
+
+    vadlesoMap.panTo([lat, lon], {
+      animate: true,
+      duration: 0.5
+    });
+  },
+
+  drawRoute() {
+    if (!vadlesoMap || this.route.length < 2) return;
+
+    if (!walkPolyline) {
+      walkPolyline = L.polyline(this.route, {
+        color: "#e5bd53",
+        weight: 5,
+        opacity: 0.9,
+        lineCap: "round"
+      }).addTo(vadlesoMap);
+    } else {
+      walkPolyline.setLatLngs(this.route);
+    }
+  },
+
+  async checkDiscoveries(lat, lon) {
+    if (!window.VadlesoSpots || !window.VadlesoNotice) return;
+
+    try {
+      const nearby = await window.VadlesoSpots.checkNearby(lat, lon);
+
+      if (nearby.length > 0) {
+        const place = nearby[0];
+        const placeId = String(
+          place.id || place.name ||
+          place.latitude + "-" + place.longitude
+        );
+
+        if (this.lastNotifiedPlaceId !== placeId) {
+          this.lastNotifiedPlaceId = placeId;
+          window.VadlesoNotice.showNearby(place);
+        }
+      } else {
+        this.lastNotifiedPlaceId = null;
+      }
+    } catch (error) {
+      console.error("Felfedezőhely-ellenőrzési hiba:", error);
+    }
+  },
+
+  onError(error) {
+    const messages = {
+      1: "A helymeghatározási engedélyt nem adtad meg.",
+      2: "A telefon helyzete jelenleg nem határozható meg.",
+      3: "A GPS-helymeghatározás túllépte az időkorlátot."
+    };
+
+    this.updateMessage(
+      "GPS-hiba: " + (messages[error.code] || error.message)
+    );
+  },
+
+  formatDistance(meters) {
+    if (meters < 1000) {
+      return Math.round(meters) + " méter";
+    }
+
+    return (meters / 1000).toFixed(2) + " km";
+  },
+
+  updateMessage(message) {
+    const element = document.getElementById("location-message");
+    if (element) element.textContent = message;
+  },
+
+  updateButton() {
+    const button = document.getElementById("walk-toggle-button");
+    if (!button) return;
+
+    button.textContent = this.active
+      ? "⏹ Séta befejezése"
+      : "🧭 Séta indítása";
+  }
+};
 
 window.initVadlesoMap = function () {
   const mapElement = document.getElementById("map");
@@ -25,110 +260,42 @@ window.initVadlesoMap = function () {
   setTimeout(() => vadlesoMap.invalidateSize(), 300);
 };
 
-window.locateVadlesoPlayer = async function () {
-  const message = document.getElementById("location-message");
-
-  if (!message) return;
-
-  message.textContent = "A telefon helyzetének meghatározása...";
-
-  if (!window.isSecureContext) {
-    message.textContent = "A helymeghatározáshoz biztonságos kapcsolat szükséges. Használd a localhost címet!";
-    return;
-  }
-
-  if (!navigator.geolocation) {
-    message.textContent = "Ez a böngésző nem támogatja a helymeghatározást.";
-    return;
-  }
-
-  if (!vadlesoMap) {
-    window.initVadlesoMap();
-  }
-
-  message.textContent = "Helyengedély kérése, illetve GPS-helyzet lekérése...";
-
-  navigator.geolocation.getCurrentPosition(
-    function (position) {
-      const lat = position.coords.latitude;
-      const lon = position.coords.longitude;
-      window.VadlesoCurrentPosition = {
-        latitude: lat,
-        longitude: lon,
-        accuracy: position.coords.accuracy
-      };
-
-      const saveSpotButton = document.getElementById("save-test-spot-button");
-      if (saveSpotButton) saveSpotButton.disabled = false;
-      const accuracy = Math.round(position.coords.accuracy);
-
-      if (playerMarker) vadlesoMap.removeLayer(playerMarker);
-      if (accuracyCircle) vadlesoMap.removeLayer(accuracyCircle);
-
-      playerMarker = L.marker([lat, lon], {
-        icon: L.divIcon({
-          className: "vadleso-player-icon",
-          html: '<div class="player-location-pin">🧭</div>',
-          iconSize: [46, 46],
-          iconAnchor: [23, 23]
-        })
-      })
-        .addTo(vadlesoMap)
-        .bindPopup("🌿 Itt vagy most, felfedező!");
-
-      accuracyCircle = L.circle([lat, lon], {
-        radius: accuracy,
-        color: "#2b8a3e"
-      }).addTo(vadlesoMap);
-
-      vadlesoMap.setView([lat, lon], 16);
-      playerMarker.openPopup();
-
-      message.textContent =
-        "Sikeres helymeghatározás! Pontosság: körülbelül " +
-        accuracy + " méter.";
-
-      if (window.VadlesoSpots && window.VadlesoNotice) {
-        window.VadlesoSpots.checkNearby(lat, lon).then(nearby => {
-          if (nearby.length > 0) {
-            window.VadlesoNotice.showNearby(nearby[0]);
-          } else {
-            window.VadlesoNotice.show(
-              "🧭 A környék ellenőrizve. Itt még nincs nyilvántartott felfedezőhely."
-            );
-          }
-        });
-      }
-    },
-
-    function (error) {
-      const messages = {
-        1: "A helymeghatározási engedélyt nem adtad meg.",
-        2: "A telefon helyzete jelenleg nem határozható meg.",
-        3: "A helymeghatározás túllépte az időkorlátot."
-      };
-
-      message.textContent =
-        "GPS-hiba: " + (messages[error.code] || error.message);
-    },
-
-    {
-      enableHighAccuracy: true,
-      timeout: 60000,
-      maximumAge: 0
-    }
-  );
+window.locateVadlesoPlayer = function () {
+  window.VadlesoWalk.start();
 };
 
+// A séta gomb kezelése.
 const locateButton = document.getElementById("locate-button");
 
 if (locateButton) {
-  locateButton.addEventListener("click", function () {
-    window.locateVadlesoPlayer();
+  locateButton.textContent = "🧭 Séta indítása";
+  locateButton.addEventListener("click", () => {
+    window.VadlesoWalk.start();
   });
 }
 
+// Külön leállítás/folytatás gomb.
+const stopButton = document.createElement("button");
+stopButton.id = "walk-toggle-button";
+stopButton.className = "action-button";
+stopButton.textContent = "⏹ Séta befejezése";
+stopButton.style.display = "block";
+stopButton.style.width = "100%";
+stopButton.style.marginTop = "8px";
 
+if (locateButton) {
+  locateButton.insertAdjacentElement("afterend", stopButton);
+}
+
+stopButton.addEventListener("click", () => {
+  if (window.VadlesoWalk.active) {
+    window.VadlesoWalk.stop();
+  } else {
+    window.VadlesoWalk.start();
+  }
+});
+
+// Meglévő patakparti teszthely mentésének megtartása.
 const saveTestSpotButton = document.getElementById("save-test-spot-button");
 
 if (saveTestSpotButton) {
@@ -136,7 +303,7 @@ if (saveTestSpotButton) {
     const position = window.VadlesoCurrentPosition;
 
     if (!position) {
-      alert("Először nyomd meg a Mutasd a helyzetemet gombot!");
+      alert("Először indítsd el a GPS-es sétát!");
       return;
     }
 
@@ -147,6 +314,7 @@ if (saveTestSpotButton) {
     if (!confirmed) return;
 
     let spots = [];
+
     try {
       spots = JSON.parse(
         localStorage.getItem("vadlesoCustomDiscoverySpots") || "[]"
@@ -155,7 +323,9 @@ if (saveTestSpotButton) {
       spots = [];
     }
 
-    spots = spots.filter(spot => spot.id !== "also-tapio-frog-test");
+    spots = spots.filter(
+      spot => spot.id !== "also-tapio-frog-test"
+    );
 
     spots.push({
       id: "also-tapio-frog-test",
@@ -174,3 +344,5 @@ if (saveTestSpotButton) {
     alert("🐸 A patakparti teszthelyet elmentettük!");
   });
 }
+
+console.log("Vadleső folyamatos GPS-es séta modul betöltve.");
