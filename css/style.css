@@ -703,3 +703,1462 @@ body {
   color: #263F32 !important;
   text-shadow: none !important;
 }
+
+
+
+/* ==========================================
+   VADLESŐ PREMIUM INNER MENU
+   Kizárólag a belső játékmenü megjelenése.
+   A start-screen és a start-* szabályok érintetlenek.
+   ========================================== */
+
+#game-screen {
+  --forest-deep: #173c2b;
+  --forest-mid: #28563b;
+  --forest-light: #47764b;
+  --wood-dark: #543821;
+  --wood-mid: #80552f;
+  --gold: #e6c27a;
+  --cream: #fff3d8;
+  position: relative;
+  min-height: 100vh;
+  padding: 18px 15px 112px;
+  overflow-x: hidden;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(210, 183, 105, .22), transparent 42%),
+    radial-gradient(ellipse at 5% 45%, rgba(101, 139, 75, .24), transparent 35%),
+    radial-gradient(ellipse at 100% 72%, rgba(16, 49, 34, .55), transparent 42%),
+    linear-gradient(160deg, #244c34 0%, #173c2b 48%, #102d22 100%);
+}
+
+#game-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+  background-image:
+    radial-gradient(ellipse at 12% 18%, #d7c58c 0 2px, transparent 3px),
+    radial-gradient(ellipse at 83% 31%, #d7c58c 0 2px, transparent 3px),
+    radial-gradient(ellipse at 24% 72%, #d7c58c 0 1px, transparent 3px),
+    radial-gradient(ellipse at 91% 83%, #d7c58c 0 2px, transparent 3px);
+  background-size: 83px 97px, 117px 131px, 71px 89px, 139px 113px;
+}
+
+#game-screen .game-header,
+#game-screen .view,
+#game-screen .premium-bottom-nav {
+  position: relative;
+  z-index: 1;
+}
+
+#game-screen .game-header {
+  text-align: center;
+  margin: 0 auto 20px;
+}
+
+#game-screen .premium-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  padding: 8px 0 12px;
+}
+
+#game-screen .premium-brand .brand {
+  color: #f7e5b7;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  text-shadow: 0 3px 12px rgba(0,0,0,.4);
+}
+
+#game-screen .premium-brand .subtitle {
+  margin-top: 5px;
+  color: #d7c99e;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+#game-screen .premium-brand-leaf {
+  color: var(--gold);
+  font-size: 23px;
+}
+
+#game-screen .premium-home > h1 {
+  display: none;
+}
+
+#game-screen .premium-welcome {
+  min-height: 185px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 24px 21px;
+  margin: 4px 0 28px;
+  border: 1px solid rgba(239, 209, 139, .62);
+  border-radius: 24px 24px 24px 8px;
+  background:
+    radial-gradient(circle at 85% 25%, rgba(248, 218, 145, .3), transparent 30%),
+    linear-gradient(120deg, #76502f, #a47543 58%, #526d3e);
+  box-shadow: 0 12px 25px rgba(0,0,0,.25), inset 0 0 0 4px rgba(255,239,196,.08);
+}
+
+#game-screen .premium-welcome::after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  right: -48px;
+  bottom: -105px;
+  border: 1px solid rgba(255,239,196,.3);
+  border-radius: 50%;
+  box-shadow: 0 0 0 15px rgba(255,239,196,.05), 0 0 0 32px rgba(255,239,196,.04);
+}
+
+#game-screen .premium-welcome-text {
+  position: relative;
+  z-index: 2;
+  max-width: 68%;
+}
+
+#game-screen .premium-eyebrow {
+  display: block;
+  color: #f0d99f;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
+}
+
+#game-screen .premium-welcome h1 {
+  color: #fff4d8;
+  font-family: Georgia, serif;
+  font-size: clamp(29px, 8vw, 39px);
+  line-height: 1.02;
+  margin: 0 0 10px;
+  text-shadow: 0 3px 8px rgba(0,0,0,.3);
+}
+
+#game-screen .premium-welcome p {
+  color: #f7e9c9;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+#game-screen .premium-fox {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(66px, 19vw, 91px);
+  filter: drop-shadow(0 9px 7px rgba(0,0,0,.28));
+  transform: translateY(5px);
+}
+
+#game-screen .premium-spark {
+  position: absolute;
+  color: #ffe4a0;
+  text-shadow: 0 0 12px rgba(255,226,155,.7);
+}
+
+#game-screen .premium-spark-one {
+  top: 17px;
+  right: 27px;
+}
+
+#game-screen .premium-spark-two {
+  bottom: 23px;
+  right: 42%;
+}
+
+#game-screen .premium-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 3px 15px;
+}
+
+#game-screen .premium-section-heading h2 {
+  margin: 0;
+  color: #fff0cf;
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+
+#game-screen .premium-heading-mark {
+  color: var(--gold);
+  font-size: 32px;
+}
+
+#game-screen .premium-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#game-screen .premium-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 154px;
+  padding: 14px 13px 13px;
+  overflow: hidden;
+  border: 1px solid rgba(238, 207, 144, .65);
+  border-radius: 17px 17px 17px 6px;
+  color: #fff1d2;
+  text-align: left;
+  cursor: pointer;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.11), transparent 52%),
+    linear-gradient(145deg, #755034, #503a29);
+  box-shadow: 0 6px 13px rgba(0,0,0,.22), inset 0 0 0 3px rgba(255,240,205,.045);
+  transition: transform .18s ease, filter .18s ease;
+}
+
+#game-screen .premium-card:active {
+  transform: scale(.97);
+  filter: brightness(1.13);
+}
+
+#game-screen .premium-card::before {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  top: -43px;
+  right: -35px;
+  border: 1px solid rgba(255,231,177,.2);
+  border-radius: 50%;
+  box-shadow: 0 0 0 10px rgba(255,231,177,.045);
+}
+
+#game-screen .premium-card-explore {
+  background: linear-gradient(145deg, #66814d, #344f35);
+}
+
+#game-screen .premium-card-collection {
+  background: linear-gradient(145deg, #947044, #61452f);
+}
+
+#game-screen .premium-card-care {
+  background: linear-gradient(145deg, #537b58, #31523c);
+}
+
+#game-screen .premium-card-encyclopedia {
+  background: linear-gradient(145deg, #597b80, #31545a);
+}
+
+#game-screen .premium-card-missions {
+  background: linear-gradient(145deg, #927044, #60442d);
+}
+
+#game-screen .premium-card-inventory {
+  background: linear-gradient(145deg, #6c7048, #454b32);
+}
+
+#game-screen .premium-card-settings {
+  background: linear-gradient(145deg, #77634c, #514333);
+}
+
+#game-screen .premium-card-art {
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-size: 39px;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 4px 3px rgba(0,0,0,.25));
+}
+
+#game-screen .premium-card-content {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding-right: 7px;
+}
+
+#game-screen .premium-card-content strong {
+  display: block;
+  color: #fff3d7;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+#game-screen .premium-card-content small {
+  display: block;
+  color: #e8d9b8;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+#game-screen .premium-card-arrow {
+  position: absolute;
+  right: 11px;
+  bottom: 12px;
+  color: #f1d397;
+  font-size: 17px;
+}
+
+#game-screen .premium-forest-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 23px 1px 5px;
+  padding: 15px 13px;
+  border: 1px solid rgba(222,196,135,.35);
+  border-radius: 13px;
+  background: rgba(12,37,27,.42);
+}
+
+#game-screen .premium-forest-note > span {
+  font-size: 24px;
+}
+
+#game-screen .premium-forest-note p {
+  flex: 1;
+  margin: 0;
+  color: #e6d9b9;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+#game-screen .premium-forest-note strong {
+  color: #f5dfac;
+}
+
+#game-screen .premium-bottom-nav {
+  position: fixed;
+  z-index: 20;
+  left: 10px;
+  right: 10px;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  padding: 9px 5px 7px;
+  border: 1px solid rgba(238,207,144,.65);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #765033, #3e3024);
+  box-shadow: 0 8px 25px rgba(0,0,0,.42), inset 0 0 0 3px rgba(255,239,196,.06);
+}
+
+#game-screen .premium-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 51px;
+  padding: 3px 1px;
+  border: 0;
+  border-radius: 10px;
+  color: #f6e5c1;
+  background: transparent;
+  cursor: pointer;
+}
+
+#game-screen .premium-nav-item > span {
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+#game-screen .premium-nav-item small {
+  color: #ead9b7;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+#game-screen .premium-nav-item:active {
+  background: rgba(255,231,177,.17);
+}
+
+#game-screen .view:not(#home-view) {
+  padding-bottom: 25px;
+}
+
+#game-screen .view:not(#home-view) h1 {
+  color: #f8e9c5;
+  font-family: Georgia, serif;
+}
+
+#game-screen .view:not(#home-view) .intro {
+  color: #e4d8bd;
+}
+
+#game-screen .back-button {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 20px;
+}
+
+@media (min-width: 600px) {
+  #game-screen {
+    max-width: 760px;
+    margin: 0 auto;
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+
+  #game-screen .premium-menu-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #game-screen .premium-bottom-nav {
+    left: 50%;
+    right: auto;
+    width: min(700px, calc(100% - 40px));
+    transform: translateX(-50%);
+  }
+}
+
+
+
+/* VADLESŐ – KÉPES, ERDEI FŐMENÜ */
+#game-screen {
+  background:
+    linear-gradient(180deg, rgba(20,39,26,.42), rgba(13,31,22,.86)),
+    url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1400&q=85") center/cover fixed,
+    #183b29;
+  color: #fff1d2;
+  padding: 12px 14px 105px;
+  min-height: 100vh;
+}
+
+#game-screen .game-header {
+  margin: 0 auto 15px;
+  max-width: 700px;
+}
+
+#game-screen .final-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+#game-screen .final-profile-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 55px;
+  padding: 7px 13px;
+  border: 1px solid #d5b16b;
+  border-radius: 14px;
+  color: #fff0cf;
+  background: linear-gradient(145deg,#795334,#392b20);
+  text-align: left;
+}
+
+#game-screen .final-avatar {
+  font-size: 27px;
+}
+
+#game-screen .final-profile-text strong,
+#game-screen .final-profile-text small {
+  display: block;
+}
+
+#game-screen .final-profile-text strong {
+  font-family: Georgia,serif;
+  font-size: 14px;
+}
+
+#game-screen .final-profile-text small {
+  color: #e2c99a;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+#game-screen .final-settings {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #d5b16b;
+  border-radius: 13px;
+  color: #ffe3a2;
+  background: linear-gradient(145deg,#795334,#392b20);
+  font-size: 24px;
+}
+
+#game-screen .final-logo {
+  position: relative;
+  overflow: hidden;
+  padding: 17px 12px 19px;
+  text-align: center;
+  border: 3px ridge #d5ad63;
+  border-radius: 17px 17px 30px 30px;
+  background:
+    linear-gradient(90deg,rgba(49,30,17,.75),rgba(115,76,38,.68),rgba(49,30,17,.75)),
+    url("https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1200&q=85") center 48%/cover;
+  box-shadow: 0 7px 20px #0008,inset 0 0 18px #f3d28b44;
+}
+
+#game-screen .final-logo-animals {
+  font-size: 31px;
+  margin-bottom: 2px;
+  filter: drop-shadow(0 3px 3px #000);
+}
+
+#game-screen .final-logo-title {
+  color: #ffe4a0;
+  font: 900 29px Georgia,serif;
+  letter-spacing: 6px;
+  text-shadow: 0 3px 5px #160e08,0 0 12px #f4d38b77;
+}
+
+#game-screen .final-logo-subtitle {
+  color: #fff0cf;
+  font: italic 12px Georgia,serif;
+  margin-top: 5px;
+  text-shadow: 0 2px 4px #000;
+}
+
+#game-screen .final-section-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 13px;
+  color: #e8c77e;
+}
+
+#game-screen .final-section-title h1 {
+  margin: 0;
+  color: #fff0d0;
+  font: bold 22px Georgia,serif;
+  text-shadow: 0 2px 5px #000;
+}
+
+#game-screen .final-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  max-width: 700px;
+  margin: auto;
+}
+
+#game-screen .final-image-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: 165px;
+  overflow: hidden;
+  padding: 13px;
+  border: 2px solid #d9b36b;
+  border-radius: 15px 15px 23px 15px;
+  color: #fff2d6;
+  text-align: left;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 6px 15px #0008,inset 0 -75px 55px #160f09bb;
+}
+
+#game-screen .final-image-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,transparent 25%,rgba(15,22,13,.9) 100%);
+}
+
+#game-screen .final-explore {
+  background-image: url("https://images.unsplash.com/photo-1484406566174-9da000fda645?auto=format&fit=crop&w=700&q=85");
+}
+
+#game-screen .final-map {
+  background-image: url("https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=700&q=85");
+}
+
+#game-screen .final-encyclopedia {
+  background-image: url("https://images.unsplash.com/photo-1543549790-8b5f4a028cfb?auto=format&fit=crop&w=700&q=85");
+}
+
+#game-screen .final-collection {
+  background-image: url("https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&w=700&q=85");
+}
+
+#game-screen .final-card-icon,
+#game-screen .final-image-card strong,
+#game-screen .final-image-card small {
+  position: relative;
+  z-index: 1;
+}
+
+#game-screen .final-card-icon {
+  font-size: 25px;
+  margin-bottom: auto;
+  filter: drop-shadow(0 2px 4px #000);
+}
+
+#game-screen .final-image-card strong {
+  font: bold 18px Georgia,serif;
+  text-shadow: 0 2px 4px #000;
+}
+
+#game-screen .final-image-card small {
+  color: #f3e5c7;
+  font-size: 10px;
+  margin-top: 4px;
+  text-shadow: 0 1px 3px #000;
+}
+
+#game-screen .final-player-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  max-width: 700px;
+  min-height: 86px;
+  margin: 14px auto 10px;
+  padding: 13px;
+  border: 2px solid #d9b36b;
+  border-radius: 14px;
+  color: #fff0d0;
+  text-align: left;
+  background: linear-gradient(110deg,#725033,#3b2b1d);
+  box-shadow: 0 6px 15px #0008,inset 0 0 0 3px #f5d69a16;
+}
+
+#game-screen .final-player-emblem {
+  font-size: 35px;
+}
+
+#game-screen .final-player-info {
+  flex: 1;
+}
+
+#game-screen .final-player-info strong,
+#game-screen .final-player-info small {
+  display: block;
+}
+
+#game-screen .final-player-info strong {
+  font: bold 17px Georgia,serif;
+}
+
+#game-screen .final-player-info small {
+  color: #e6d3ad;
+  font-size: 10px;
+  line-height: 1.4;
+  margin-top: 5px;
+}
+
+#game-screen .final-player-arrow {
+  color: #f0cf86;
+  font-size: 29px;
+}
+
+#game-screen .final-bottom-nav {
+  position: fixed;
+  z-index: 30;
+  left: 9px;
+  right: 9px;
+  bottom: max(9px,env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 3px;
+  padding: 8px 4px;
+  border: 2px solid #d4ad68;
+  border-radius: 16px;
+  background:
+    linear-gradient(145deg,rgba(116,76,42,.97),rgba(43,31,21,.98));
+  box-shadow: 0 5px 20px #000a,inset 0 0 0 2px #f3d79a20;
+}
+
+#game-screen .final-nav-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 3px 0;
+  border: 0;
+  border-radius: 9px;
+  color: #ffe8b7;
+  background: transparent;
+}
+
+#game-screen .final-nav-button > span {
+  font-size: 21px;
+}
+
+#game-screen .final-nav-button small {
+  color: #f0dfbd;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+#game-screen .final-nav-button:active,
+#game-screen .final-image-card:active,
+#game-screen .final-player-card:active {
+  filter: brightness(1.2);
+  transform: scale(.98);
+}
+
+@media (min-width: 600px) {
+  #game-screen {
+    max-width: 760px;
+    margin: auto;
+  }
+  #game-screen .final-bottom-nav {
+    left: 50%;
+    right: auto;
+    width: min(700px,calc(100% - 30px));
+    transform: translateX(-50%);
+  }
+}
+
+
+
+/* VADLESO-ETALON-MENU */
+#game-screen {
+  --forest-dark: #172b20;
+  --forest-mid: #304b32;
+  --wood-dark: #382719;
+  --gold: #e4bd70;
+  --cream: #fff0cf;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding-bottom: 94px;
+  background:
+    radial-gradient(ellipse at 50% 5%, rgba(108,139,76,.28), transparent 48%),
+    linear-gradient(160deg, #182b20 0%, #30452d 48%, #17271e 100%);
+  color: var(--cream);
+}
+
+#game-screen .etalon-header {
+  padding: 14px 14px 18px;
+  background:
+    linear-gradient(180deg, rgba(13,27,19,.97), rgba(31,49,31,.90));
+  border-bottom: 2px solid rgba(228,189,112,.65);
+  box-shadow: 0 5px 20px #0008;
+}
+
+#game-screen .etalon-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#game-screen .etalon-profile-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px;
+  color: var(--cream);
+  text-align: left;
+  background: linear-gradient(145deg,#59432b,#2c261b);
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+}
+
+#game-screen .etalon-avatar {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  font-size: 25px;
+  background: #d7b875;
+  border: 2px solid #f5dfa4;
+  border-radius: 50%;
+}
+
+#game-screen .etalon-profile-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+#game-screen .etalon-profile-text strong {
+  font-size: 14px;
+}
+
+#game-screen .etalon-profile-text small {
+  font-size: 10px;
+  color: #ead7ad;
+}
+
+#game-screen .etalon-counters {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#game-screen .etalon-counter {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 43px;
+  padding: 6px 5px;
+  color: #ffe4a3;
+  font-size: 11px;
+  background: #382b1e;
+  border: 1px solid #b99050;
+  border-radius: 10px;
+}
+
+#game-screen .etalon-counter span {
+  font-size: 15px;
+}
+
+#game-screen .etalon-settings {
+  width: 36px;
+  height: 36px;
+  color: #ffe5ad;
+  font-size: 22px;
+  background: #493622;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+}
+
+#game-screen .etalon-logo {
+  margin: 18px auto 0;
+  padding: 12px 10px;
+  max-width: 420px;
+  text-align: center;
+  background:
+    linear-gradient(135deg,rgba(101,69,37,.96),rgba(47,37,25,.97));
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 3px rgba(255,224,158,.12), 0 5px 14px #0007;
+}
+
+#game-screen .etalon-logo-animals {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+#game-screen .etalon-logo-animals img {
+  width: 58px;
+  height: 48px;
+  object-fit: cover;
+  border: 2px solid #e8c77d;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px #0008;
+}
+
+#game-screen .etalon-logo-title {
+  color: #ffe4a0;
+  font-family: Georgia,serif;
+  font-size: clamp(29px,8vw,42px);
+  font-weight: 900;
+  letter-spacing: 5px;
+  text-shadow: 0 3px 4px #160e08;
+}
+
+#game-screen .etalon-logo-subtitle {
+  color: #fff0cf;
+  font-family: Georgia,serif;
+  font-size: 13px;
+  font-style: italic;
+}
+
+#game-screen .etalon-logo-ornament {
+  margin-top: 7px;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+#game-screen .etalon-home {
+  padding: 18px 13px 22px;
+}
+
+#game-screen .etalon-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 3px 0 16px;
+  color: #f5d38e;
+}
+
+#game-screen .etalon-section-title h1 {
+  margin: 0;
+  color: #fff0cf;
+  font-family: Georgia,serif;
+  font-size: 20px;
+  text-align: center;
+  text-shadow: 0 2px 5px #000;
+}
+
+#game-screen .etalon-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+#game-screen .etalon-image-card {
+  position: relative;
+  display: flex;
+  min-height: 158px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 5px;
+  overflow: hidden;
+  padding: 13px;
+  color: white;
+  text-align: left;
+  background-color: #35432b;
+  background-size: cover;
+  background-position: center;
+  border: 2px solid #d5ad68;
+  border-radius: 15px;
+  box-shadow: inset 0 -85px 45px -20px #100e0bdc, 0 4px 10px #0006;
+}
+
+#game-screen .etalon-image-card::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(180deg,transparent 25%,rgba(12,16,10,.88));
+}
+
+#game-screen .etalon-image-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+#game-screen .etalon-explore {
+  background-image: url("../assets/images/animals/mammals/cervus-elaphus.jpg");
+}
+
+#game-screen .etalon-map {
+  background-image: url("../assets/images/animals/mammals/sciurus-vulgaris.jpg");
+}
+
+#game-screen .etalon-encyclopedia {
+  background-image: url("../assets/images/animals/mammals/vulpes-vulpes.png");
+}
+
+#game-screen .etalon-collection {
+  background-image: url("../assets/images/animals/mammals/canis-lupus.jpg");
+}
+
+#game-screen .etalon-card-icon {
+  font-size: 25px;
+  filter: drop-shadow(0 2px 3px #000);
+}
+
+#game-screen .etalon-image-card strong {
+  font-family: Georgia,serif;
+  font-size: 17px;
+  color: #ffe6ae;
+  text-shadow: 0 2px 4px #000;
+}
+
+#game-screen .etalon-image-card small {
+  font-size: 11px;
+  color: #fff5df;
+  text-shadow: 0 1px 3px #000;
+}
+
+
+
+#game-screen .etalon-bottom-nav {
+  position: fixed;
+  z-index: 100;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 2px;
+  padding: 8px 5px calc(8px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg,#62472b,#2e2117);
+  border-top: 2px solid #e1bb73;
+  box-shadow: 0 -4px 15px #0008;
+}
+
+#game-screen .etalon-nav-button {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 4px 1px;
+  color: #ffebc1;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+}
+
+#game-screen .etalon-nav-button span {
+  font-size: 20px;
+}
+
+#game-screen .etalon-nav-button small {
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+#game-screen .etalon-nav-button:active,
+#game-screen .etalon-image-card:active {
+  transform: scale(.97);
+}
+
+@media (min-width: 600px) {
+  #game-screen .etalon-home {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  #game-screen .etalon-image-card {
+    min-height: 210px;
+  }
+
+  #game-screen .etalon-bottom-nav {
+    left: 50%;
+    width: min(100%,700px);
+    transform: translateX(-50%);
+    border-radius: 16px 16px 0 0;
+  }
+}
+
+
+/* VADLESO – EREDETI ETALONKÉPES MENÜ */
+#game-screen .etalon-home {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 !important;
+  overflow: visible;
+}
+
+#game-screen .etalon-stage {
+  position: relative;
+  width: min(100vw, 760px);
+  margin-left: calc(50% - min(50vw, 380px));
+  overflow: hidden;
+  background: #101407;
+  line-height: 0;
+  isolation: isolate;
+}
+
+#game-screen .etalon-stage-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+#game-screen .etalon-hotspot {
+  position: absolute;
+  z-index: 5;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  color: transparent !important;
+  font-size: 0;
+  line-height: 0;
+  background: rgba(255,255,255,.001) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game-screen .etalon-hotspot:active {
+  background: rgba(255,255,255,.10) !important;
+  transform: none !important;
+}
+
+/* Négy fő menükártya */
+#game-screen .etalon-hotspot-explore {
+  left: 3%;
+  top: 29.929%;
+  width: 46%;
+  height: 16.127%;
+}
+
+#game-screen .etalon-hotspot-map {
+  left: 51%;
+  top: 29.929%;
+  width: 46%;
+  height: 16.127%;
+}
+
+#game-screen .etalon-hotspot-encyclopedia {
+  left: 3%;
+  top: 46.057%;
+  width: 46%;
+  height: 26.138%;
+}
+
+#game-screen .etalon-hotspot-collection {
+  left: 51%;
+  top: 46.057%;
+  width: 46%;
+  height: 26.138%;
+}
+
+/* Játékosprofil sáv */
+#game-screen .etalon-hotspot-player-card {
+  left: 3%;
+  top: 72.750%;
+  width: 94%;
+  height: 13.347%;
+}
+
+/* Az etalonképen látható alsó navigáció kattintható területei */
+#game-screen .etalon-bottom-nav {
+  position: absolute;
+  z-index: 6;
+  inset: 85.948% 0 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+#game-screen .etalon-hotspot-nav-home,
+#game-screen .etalon-hotspot-nav-explore,
+#game-screen .etalon-hotspot-nav-map,
+#game-screen .etalon-hotspot-nav-encyclopedia,
+#game-screen .etalon-hotspot-nav-profile {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+}
+
+
+
+/* JAVITAS: a korabbi teljes kepernyos diszito reteg kikapcsolasa a menuben */
+#game-screen:has(#home-view:not(.hidden))::before {
+  display: none !important;
+  content: none !important;
+}
+
+
+/* VADLESO – HATKÁRTYÁS ETALON MENÜ */
+#game-screen .etalon-home {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 !important;
+  overflow: visible;
+}
+
+#game-screen .etalon-stage {
+  position: relative;
+  width: min(100vw, 760px);
+  margin-left: calc(50% - min(50vw, 380px));
+  overflow: visible;
+  background: #101407;
+  line-height: 1.4;
+  isolation: isolate;
+}
+
+#game-screen .etalon-image-wrap {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+}
+
+#game-screen .etalon-stage-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+#game-screen .etalon-hotspot {
+  position: absolute;
+  z-index: 5;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  color: transparent !important;
+  font-size: 0;
+  line-height: 0;
+  background: rgba(255,255,255,.001) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game-screen .etalon-hotspot:active {
+  background: rgba(255,255,255,.10) !important;
+  transform: none !important;
+}
+
+#game-screen .etalon-hotspot-explore,
+#game-screen .etalon-hotspot-map {
+  top: 35.471%;
+  width: 46%;
+  height: 19.113%;
+}
+
+#game-screen .etalon-hotspot-explore {
+  left: 3%;
+}
+
+#game-screen .etalon-hotspot-map {
+  left: 51%;
+}
+
+#game-screen .etalon-hotspot-encyclopedia,
+#game-screen .etalon-hotspot-collection {
+  top: 54.586%;
+  width: 46%;
+  height: 30.98%;
+}
+
+#game-screen .etalon-hotspot-encyclopedia {
+  left: 3%;
+}
+
+#game-screen .etalon-hotspot-collection {
+  left: 51%;
+}
+
+#game-screen .etalon-hotspot-player-card {
+  left: 3%;
+  top: 86.22%;
+  width: 94%;
+  height: 13.78%;
+}
+
+/* A két új kártya – sötét erdei, aranyszegélyes megjelenés */
+#game-screen .etalon-extra-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+  padding: 16px 13px 18px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(116,91,42,.22), transparent 70%),
+    linear-gradient(180deg, #151d10, #101407 72%);
+  line-height: 1.4;
+}
+
+#game-screen .etalon-new-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-width: 0;
+  min-height: 126px;
+  padding: 17px 17px;
+  overflow: hidden;
+  text-align: left;
+  color: #f3e7c2;
+  background:
+    linear-gradient(110deg, rgba(20,29,15,.98) 0%, rgba(37,34,19,.96) 58%, rgba(49,36,19,.94) 100%);
+  border: 1px solid #a77a36;
+  border-radius: 15px;
+  box-shadow:
+    inset 0 0 0 2px rgba(221,183,103,.13),
+    inset 0 0 18px rgba(0,0,0,.5),
+    0 5px 13px rgba(0,0,0,.38);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game-screen .etalon-new-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5px;
+  border: 1px solid rgba(220,180,99,.25);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+#game-screen .etalon-new-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 48%;
+  opacity: .48;
+  background-position: center;
+  background-size: cover;
+  mask-image: linear-gradient(to right, transparent 0%, black 48%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 48%);
+  pointer-events: none;
+}
+
+#game-screen .etalon-my-experiences::after {
+  background-image: url("../assets/images/animals/mammals/sciurus-vulgaris.jpg");
+}
+
+#game-screen .etalon-distant-friends::after {
+  background-image: url("../assets/images/animals/mammals/vulpes-vulpes.png");
+}
+
+#game-screen .etalon-new-card-icon {
+  flex: 0 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: #f1d28c;
+  font-size: 24px;
+  background: radial-gradient(circle at 35% 30%, #66502b, #292313 72%);
+  border: 2px solid #c69a50;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(255,225,164,.13), 0 2px 8px #0008;
+}
+
+#game-screen .etalon-new-card-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  text-shadow: 0 2px 4px #000;
+}
+
+#game-screen .etalon-new-card-copy strong {
+  color: #f3dfae;
+  font-family: Georgia, serif;
+  font-size: clamp(15px, 4.1vw, 20px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+#game-screen .etalon-new-card-copy small {
+  max-width: 95%;
+  color: #e0d4b3;
+  font-size: clamp(11px, 3vw, 13px);
+  line-height: 1.35;
+}
+
+#game-screen .etalon-new-card-arrow {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: #f3d28d;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  line-height: 1;
+  background: rgba(31,27,15,.8);
+  border: 1px solid #bd9148;
+  border-radius: 50%;
+}
+
+#game-screen .etalon-new-card:active {
+  transform: scale(.99);
+  filter: brightness(1.12);
+}
+
+/* Az eredeti alsó navigáció külön képként, a menü legalján */
+#game-screen .etalon-nav-image-wrap {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  background: #101407;
+}
+
+#game-screen .etalon-bottom-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+#game-screen .etalon-bottom-nav {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+#game-screen .etalon-bottom-nav .etalon-hotspot {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+}
+
+
+
+/* JAVÍTÁS: az új menükártyák mindig egymás alatt jelenjenek meg */
+#game-screen .etalon-extra-cards {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  width: 100%;
+}
+
+#game-screen .etalon-extra-cards > .etalon-new-card {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
