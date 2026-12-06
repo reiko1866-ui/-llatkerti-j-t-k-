@@ -2196,3 +2196,37 @@ body {
   height: 22px;
   font-size: 21px;
 }
+
+/* VADLESŐ – VÍZSZINTES SZLOGENTÁBLA A JÁTÉKOSPROFIL HELYÉN */
+#game-screen .etalon-hotspot-player-card {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background:
+    linear-gradient(180deg, #80582e 0%, #59391e 48%, #392313 100%) !important;
+  border: 2px solid #d5aa59 !important;
+  border-radius: 4px !important;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 224, 153, .35),
+    inset 0 -2px 3px rgba(0, 0, 0, .35),
+    0 2px 7px rgba(0, 0, 0, .55) !important;
+  z-index: 8 !important;
+}
+
+#game-screen .etalon-hotspot-player-card::after {
+  content: "Őrizd a vadont, őrizd a csodát.";
+  display: block;
+  width: 100%;
+  padding: 8px 5px;
+  box-sizing: border-box;
+  color: #ffe4a0;
+  font-family: Georgia, serif;
+  font-size: clamp(12px, 3.8vw, 22px);
+  font-weight: bold;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 1px 2px 3px #241407;
+  pointer-events: none;
+}
