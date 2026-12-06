@@ -2238,3 +2238,17 @@ body {
   width: 94% !important;
   height: 13.347% !important;
 }
+
+/* VADLESŐ – SZLOGENTÁBLA AZ ETALON KÉP ALSÓ PROFILSÁVJÁN */
+#game-screen .etalon-image-wrap {
+  position: relative !important;
+}
+
+#game-screen .etalon-image-wrap .etalon-hotspot-player-card {
+  position: absolute !important;
+  left: 3% !important;
+  top: 86.22% !important;
+  width: 94% !important;
+  height: 13.78% !important;
+  z-index: 20 !important;
+}
