@@ -2230,3 +2230,11 @@ body {
   text-shadow: 1px 2px 3px #241407;
   pointer-events: none;
 }
+
+/* JAVÍTÁS: a szlogen tábla a korábbi játékosprofil-sáv helyére kerüljön */
+#game-screen .etalon-hotspot-player-card {
+  left: 3% !important;
+  top: 72.750% !important;
+  width: 94% !important;
+  height: 13.347% !important;
+}
