@@ -1872,20 +1872,24 @@ body {
 #game-screen .etalon-home {
   display: block;
   width: 100%;
-  max-width: none;
+  max-width: 100%;
+  min-width: 0;
   margin: 0;
   padding: 0 !important;
-  overflow: visible;
+  overflow-x: clip;
+  box-sizing: border-box;
 }
 
 #game-screen .etalon-stage {
   position: relative;
-  width: min(100vw, 760px);
-  margin-left: calc(50% - min(50vw, 380px));
-  overflow: visible;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
   background: #101407;
   line-height: 1.4;
   isolation: isolate;
+  box-sizing: border-box;
 }
 
 #game-screen .etalon-image-wrap {
