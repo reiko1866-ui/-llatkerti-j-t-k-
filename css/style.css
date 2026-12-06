@@ -2152,17 +2152,47 @@ body {
 
 
 
-/* JAVÍTÁS: az új menükártyák mindig egymás alatt jelenjenek meg */
+/* JAVÍTÁS: a két új menükártya egymás mellett jelenjen meg */
 #game-screen .etalon-extra-cards {
-  display: flex !important;
-  flex-direction: column !important;
-  flex-wrap: nowrap !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  flex-direction: unset !important;
+  flex-wrap: unset !important;
+  gap: 10px;
   width: 100%;
+  box-sizing: border-box;
 }
 
 #game-screen .etalon-extra-cards > .etalon-new-card {
   display: flex !important;
-  flex: 0 0 auto !important;
+  flex: unset !important;
   width: 100% !important;
   max-width: 100% !important;
+  min-width: 0;
+  min-height: 150px;
+  box-sizing: border-box;
+  padding: 12px 9px;
+  gap: 7px;
+}
+
+#game-screen .etalon-new-card-icon {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  font-size: 19px;
+}
+
+#game-screen .etalon-new-card-copy strong {
+  font-size: 14px;
+}
+
+#game-screen .etalon-new-card-copy small {
+  font-size: 11px;
+}
+
+#game-screen .etalon-new-card-arrow {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  font-size: 21px;
 }
