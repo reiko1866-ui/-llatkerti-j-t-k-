@@ -314,9 +314,5 @@
     console.log("Vadleső: négy GPS nélküli próbakaland betöltve.");
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  // A GPS nélküli próbakalandok automatikus megjelenítése kikapcsolva.
 })();

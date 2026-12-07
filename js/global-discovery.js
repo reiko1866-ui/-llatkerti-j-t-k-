@@ -350,9 +350,5 @@ out center tags;
     }
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initialize);
-  } else {
-    initialize();
-  }
+  // A közeli felfedezőhelyek gombja nem kerül automatikusan a térképre.
 })();

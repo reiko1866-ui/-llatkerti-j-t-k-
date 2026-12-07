@@ -295,9 +295,5 @@
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", createUI);
-  } else {
-    createUI();
-  }
+  // A saját felfedezőút felülete nem kerül automatikusan a térképre.
 })();

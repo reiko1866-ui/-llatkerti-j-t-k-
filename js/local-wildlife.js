@@ -279,9 +279,5 @@
     }
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initialize);
-  } else {
-    initialize();
-  }
+  // Az állatfajkereső gombja nem kerül automatikusan a térképre.
 })();

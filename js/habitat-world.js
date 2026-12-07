@@ -646,11 +646,8 @@
     renderJournal();
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  // Az automatikus térképes felület-beszúrás kikapcsolva.
+  // A funkció később külön képernyőről lesz elérhető.
 
   window.VadlesoHabitats = { habitats, openHabitat, renderJournal };
 })();
