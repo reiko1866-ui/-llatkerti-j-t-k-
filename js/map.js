@@ -245,6 +245,209 @@ window.VadlesoWalk = {
   }
 };
 
+
+// OpenAerialMap: GPS-helyzethez illo valodi legifelvetelek keresese.
+window.VadlesoAerial = {
+  layer: null,
+  statusElement: null,
+  searching: false,
+  lastSearch: null,
+  lastSearchAt: 0,
+
+  init(map) {
+    if (!this.statusElement) {
+      const control = L.control({ position: "bottomleft" });
+
+      control.onAdd = () => {
+        const div = L.DomUtil.create("div", "vadleso-aerial-status");
+        div.textContent = "🛰️ Légifelvétel GPS-re vár";
+        div.style.background = "rgba(255,255,255,0.9)";
+        div.style.padding = "7px 10px";
+        div.style.borderRadius = "8px";
+        div.style.fontSize = "12px";
+        div.style.color = "#263b25";
+        div.style.boxShadow = "0 1px 5px rgba(0,0,0,0.25)";
+        this.statusElement = div;
+        L.DomEvent.disableClickPropagation(div);
+        return div;
+      };
+
+      control.addTo(map);
+    }
+
+    map.on("moveend", () => {
+      const position = window.VadlesoCurrentPosition;
+
+      if (position) {
+        this.update(position.latitude, position.longitude);
+      }
+    });
+  },
+
+  setStatus(message) {
+    if (this.statusElement) {
+      this.statusElement.textContent = message;
+    }
+  },
+
+  distanceMeters(lat1, lon1, lat2, lon2) {
+    const rad = value => value * Math.PI / 180;
+    const dLat = rad(lat2 - lat1);
+    const dLon = rad(lon2 - lon1);
+    const a =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos(rad(lat1)) * Math.cos(rad(lat2)) *
+      Math.sin(dLon / 2) ** 2;
+
+    return 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  },
+
+  async update(lat, lon) {
+    const now = Date.now();
+
+    if (this.lastSearch) {
+      const distance = this.distanceMeters(
+        this.lastSearch.lat,
+        this.lastSearch.lon,
+        lat,
+        lon
+      );
+
+      if (distance < 350 && now - this.lastSearchAt < 120000) {
+        return;
+      }
+    }
+
+    if (this.searching) return;
+
+    this.searching = true;
+    this.lastSearch = { lat, lon };
+    this.lastSearchAt = now;
+    this.setStatus("🛰️ Légifelvételek keresése...");
+
+    try {
+      const radius = 0.15;
+      const bbox = [
+        lon - radius,
+        lat - radius,
+        lon + radius,
+        lat + radius
+      ].join(",");
+
+      const url =
+        "https://api.imagery.hotosm.org/stac/search" +
+        "?collections=openaerialmap" +
+        "&bbox=" + encodeURIComponent(bbox) +
+        "&limit=50";
+
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error("Katalógus HTTP-hiba: " + response.status);
+      }
+
+      const data = await response.json();
+      const features = Array.isArray(data.features) ? data.features : [];
+
+      const candidates = features
+        .filter(item => {
+          const b = item.bbox;
+
+          return Array.isArray(b) &&
+            b.length >= 4 &&
+            item.id &&
+            item.assets &&
+            item.assets.visual;
+        })
+        .map(item => {
+          const b = item.bbox;
+
+          const nearestLon = Math.min(Math.max(lon, b[0]), b[2]);
+          const nearestLat = Math.min(Math.max(lat, b[1]), b[3]);
+
+          const distance = this.distanceMeters(
+            lat,
+            lon,
+            nearestLat,
+            nearestLon
+          );
+
+          const date = Date.parse(
+            item.properties?.datetime ||
+            item.properties?.start_datetime ||
+            ""
+          ) || 0;
+
+          return { item, distance, date };
+        });
+
+      candidates.sort((a, b) => {
+        if (a.distance !== b.distance) {
+          return a.distance - b.distance;
+        }
+
+        return b.date - a.date;
+      });
+
+      if (candidates.length === 0) {
+        if (this.layer) {
+          vadlesoMap.removeLayer(this.layer);
+          this.layer = null;
+        }
+
+        this.setStatus("🌍 A keresési területen nincs katalógusban elérhető légifelvétel");
+        return;
+      }
+
+      const nearest = candidates[0];
+      const item = nearest.item;
+      const distance = nearest.distance;
+      const b = item.bbox;
+
+      const tileUrl =
+        "https://tiles.imagery.hotosm.org/raster/collections/openaerialmap/items/" +
+        encodeURIComponent(item.id) +
+        "/tiles/WebMercatorQuad/{z}/{x}/{y}?assets=visual";
+
+      const newLayer = L.tileLayer(tileUrl, {
+        attribution: "Imagery &copy; OpenAerialMap contributors",
+        minZoom: 14,
+        maxZoom: 22,
+        opacity: 0.96,
+        bounds: [
+          [b[1], b[0]],
+          [b[3], b[2]]
+        ],
+        keepBuffer: 2
+      });
+
+      if (this.layer) {
+        vadlesoMap.removeLayer(this.layer);
+      }
+
+      this.layer = newLayer.addTo(vadlesoMap);
+
+      const imageName = item.properties?.title || item.id;
+
+      if (distance < 1) {
+        this.setStatus("🛰️ Légifelvétel a GPS-helyen: " + imageName);
+      } else {
+        this.setStatus(
+          "🛰️ Közeli légifelvétel (" +
+          (distance / 1000).toFixed(1) +
+          " km): " + imageName
+        );
+      }
+
+    } catch (error) {
+      console.error("OpenAerialMap betöltési hiba:", error);
+      this.setStatus("⚠️ A légifelvétel keresése most nem sikerült");
+    } finally {
+      this.searching = false;
+    }
+  }
+};
+
 window.initVadlesoMap = function () {
   const mapElement = document.getElementById("map");
   const message = document.getElementById("location-message");
@@ -259,9 +462,12 @@ window.initVadlesoMap = function () {
   if (!vadlesoMap) {
     vadlesoMap = L.map("map").setView([47.1625, 19.5033], 7);
 
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "&copy; OpenStreetMap",
-      maxZoom: 19
+    L.tileLayer("./map-tiles/{z}/{x}/{y}.png", {
+      attribution: "Domborzat: Copernicus DEM | Felszínadatok: &copy; OpenStreetMap közreműködők",
+      minZoom: 6,
+      maxZoom: 10,
+      maxNativeZoom: 10,
+      tileSize: 256
     }).addTo(vadlesoMap);
   }
 
