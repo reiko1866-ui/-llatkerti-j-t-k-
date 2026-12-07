@@ -240,8 +240,8 @@ window.VadlesoWalk = {
     if (!button) return;
 
     button.textContent = this.active
-      ? "⏹ Séta befejezése"
-      : "🧭 Séta indítása";
+      ? "🏁 Kaland befejezése"
+      : "🧭 Kalandra fel!";
   }
 };
 
@@ -482,7 +482,7 @@ window.locateVadlesoPlayer = function () {
 const locateButton = document.getElementById("locate-button");
 
 if (locateButton) {
-  locateButton.textContent = "🧭 Séta indítása";
+  locateButton.textContent = "🧭 Kalandra fel!";
   locateButton.addEventListener("click", () => {
     window.VadlesoWalk.start();
   });
@@ -492,7 +492,7 @@ if (locateButton) {
 const stopButton = document.createElement("button");
 stopButton.id = "walk-toggle-button";
 stopButton.className = "action-button";
-stopButton.textContent = "⏹ Séta befejezése";
+stopButton.textContent = "🏁 Kaland befejezése";
 stopButton.style.display = "block";
 stopButton.style.width = "100%";
 stopButton.style.marginTop = "8px";
