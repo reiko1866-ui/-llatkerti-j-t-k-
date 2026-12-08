@@ -61,6 +61,27 @@
       <button class="menu-card etalon-hotspot etalon-hotspot-my-experiences"
         data-view="my-experiences" aria-label="Saját élményem, felfedezésem"
         title="Saját élményem, felfedezésem"></button>
+
+      <!-- A kép alján lévő sáv gombjai (2026-12-08, menü-tisztítás):
+           Beállítások -> settings nézet (létezik), Súgó -> súgó panel
+           (nincs külön súgó nézet, ezért panelt nyit). A középső
+           120-as zsák szándékosan nem gomb: csak dísz a képen. -->
+      <button class="menu-card etalon-hotspot etalon-hotspot-settings"
+        data-view="settings" aria-label="Beállítások" title="Beállítások"></button>
+      <button type="button" id="help-open-button"
+        class="etalon-hotspot etalon-hotspot-help"
+        aria-label="Súgó" title="Súgó"></button>
+    </div>
+
+    <!-- Súgó panel (2026-12-08): nincs külön súgó nézet a játékban,
+         ezért a főmenüben nyíló, bezárható panel. -->
+    <div id="help-panel" class="help-panel hidden" role="dialog" aria-label="Súgó">
+      <h2>❓ Súgó</h2>
+      <p><strong>Hogyan játssz?</strong> Koppints a főmenü egyik kártyájára: Felfedezés, Térkép, Állatlexikon, Gyűjtemény, Játékosprofil vagy Saját élményem.</p>
+      <p><strong>Felfedezés:</strong> válassz egy közeli helyet, és indulj el a természetbe. A kaland során nyomokat keresel, és állatokat fedezel fel.</p>
+      <p><strong>XP:</strong> minden felfedezésért, megfigyelésért és jól megoldott játékért tapasztalati pontot kapsz. 100 XP = 1 szint.</p>
+      <p><strong>Biztonság:</strong> csak jelölt ösvényeken közlekedj, és gyerekként mindig felnőttel menj kirándulni!</p>
+      <button type="button" id="help-close-button" class="action-button">✕ Bezárás</button>
     </div>
 
     <div class="etalon-extra-cards">
@@ -188,6 +209,55 @@
 
     <p class="explore-safety-note">Biztonságosan fedezd fel a környezetedet. Útközben figyelj a körülötted lévő világra!</p>
   </div>
+
+  <!-- FELFEDEZÉS MENÜ (2026-12-08): "Merre indulj ma?", 4 kártya,
+       Felfedező napló. A kaland/GPS lánc, a térképfiók és a
+       kamerapanel érintetlenül megmaradt alatta. -->
+  <section class="explore-today" aria-label="Merre indulj ma?">
+    <h2>🧭 Merre indulj ma?</h2>
+    <p class="intro">Közeli felfedezőhelyek Budapesten — koppints egyre, és nézd meg a térképen!</p>
+    <ul class="explore-spot-list">
+      <li><button type="button" class="explore-spot" data-spot="normafa-budapest"><span class="explore-spot-icon">🌳</span><span><strong>Normafa, Budapest</strong><small>🐿️ Vörös mókus · rét, erdőszél</small></span><span aria-hidden="true">›</span></button></li>
+      <li><button type="button" class="explore-spot" data-spot="varosliget-budapest"><span class="explore-spot-icon">🌳</span><span><strong>Városliget, Budapest</strong><small>🐿️ Vörös mókus · park, tavak, fasorok</small></span><span aria-hidden="true">›</span></button></li>
+      <li><button type="button" class="explore-spot" data-spot="margit-sziget-budapest"><span class="explore-spot-icon">🌳</span><span><strong>Margit-sziget, Budapest</strong><small>🐿️ Vörös mókus · szigetpark, öreg fák</small></span><span aria-hidden="true">›</span></button></li>
+      <li><button type="button" class="explore-spot" data-spot="harmashatar-hegy-budapest"><span class="explore-spot-icon">🗼</span><span><strong>Hármashatár-hegy, Budapest</strong><small>🦊 Vörös róka · kilátó, erdei ösvények</small></span><span aria-hidden="true">›</span></button></li>
+      <li><button type="button" class="explore-spot" data-spot="nepliget-budapest"><span class="explore-spot-icon">🌳</span><span><strong>Népliget, Budapest</strong><small>🦊 Vörös róka · park, öreg fák, rétek</small></span><span aria-hidden="true">›</span></button></li>
+    </ul>
+    <p class="explore-spot-note">Mind az 5 hely a data/discovery-spots.json listájából való. A kalandot a helyszínen, a GPS-állomásoknál indíthatod.</p>
+  </section>
+
+  <section class="explore-cards" aria-label="Felfedezés menü">
+    <button type="button" id="explore-card-nearby" class="explore-card">
+      <span class="explore-card-icon">🐾</span>
+      <strong>Közeli állatok</strong>
+      <small>Milyen állatokat figyeltek meg a környékeden?</small>
+    </button>
+    <button type="button" id="explore-card-tracks" class="explore-card">
+      <span class="explore-card-icon">🔎</span>
+      <strong>Nyomfelismerés</strong>
+      <small>Ismerd fel az állatot a nyomaiból!</small>
+    </button>
+    <button type="button" id="explore-card-sounds" class="explore-card">
+      <span class="explore-card-icon">🔊</span>
+      <strong>Hangfelismerés</strong>
+      <small>Melyik állat hangja ez?</small>
+    </button>
+    <button type="button" id="explore-card-mission" class="explore-card">
+      <span class="explore-card-icon">🏕️</span>
+      <strong>Mai küldetés</strong>
+      <small>Teljesíts egy kihívást, gyűjts jutalmat!</small>
+    </button>
+  </section>
+
+  <!-- Ide nyílik a nyomfelismerő játék és a "Hamarosan" panelek. -->
+  <section id="explore-minigame-panel" class="explore-minigame-panel" aria-live="polite"></section>
+
+  <section class="explore-diary" aria-label="Felfedező napló">
+    <h2>📖 Felfedező napló</h2>
+    <div id="explore-diary-content">
+      <p>A naplód betöltése...</p>
+    </div>
+  </section>
 
   <div id="map-drawer-backdrop" class="map-drawer-backdrop"></div>
 
@@ -373,6 +443,9 @@
   <script type="module" src="js/fox3d.js?v=20261208-fix1"></script>
   <!-- JAVÍTÁS (H2–H5): a Felfedezés-bekötő modul (lásd js/discovery-wiring.js). -->
   <script src="js/discovery-wiring.js?v=20261208-fix1"></script>
+  <!-- MENÜ + FELFEDEZÉS MENÜ (2026-12-08): súgó panel, Felfedezés
+       menükártyák és Felfedező napló bekötése. -->
+  <script src="js/explore-menu.js?v=20261208-menu1"></script>
 
 <script id="vadleso-etalon-profile">
 (function () {
