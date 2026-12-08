@@ -166,33 +166,67 @@ window.VadlesoJourney = {
     panel.appendChild(message);
   },
 
-  start(place) {
+  getStartError(place) {
+    if (!place || typeof place !== "object") {
+      return "Nem sikerült betölteni a felfedezőhely adatait. Próbáld újra.";
+    }
+
     const speciesId = place.speciesId;
     const tasks = this.tasks[speciesId];
 
-    if (!tasks) {
-      this.show("Ehhez az állathoz még nincs elkészítve a nyomfeladat.");
-      return;
+    if (!tasks || tasks.length < 2) {
+      return "Ehhez az állathoz még nincs elkészítve mindkét nyomfeladat.";
     }
 
     const stages = Array.isArray(place.stages)
       ? place.stages
       : [];
 
-    if (
-      stages.length < 2 ||
-      !stages[0] ||
-      !stages[1] ||
-      !Number.isFinite(Number(stages[0].latitude)) ||
-      !Number.isFinite(Number(stages[0].longitude)) ||
-      !Number.isFinite(Number(stages[1].latitude)) ||
-      !Number.isFinite(Number(stages[1].longitude))
-    ) {
-      this.show(
-        "⚠️ Ehhez a felfedezőhelyhez még nincs beállítva a két valódi GPS-nyomállomás. A játék nem fog kitalált helyre irányítani."
-      );
-      return;
+    if (stages.length < 2) {
+      return "Ehhez a felfedezőhelyhez még nincs rögzítve mindkét GPS-nyomállomás.";
     }
+
+    for (let i = 0; i < 2; i++) {
+      const stage = stages[i];
+
+      if (!stage) {
+        return "Hiányzik a(z) " + (i + 1) + ". GPS-nyomállomás.";
+      }
+
+      const latitude = Number(stage.latitude);
+      const longitude = Number(stage.longitude);
+
+      if (
+        stage.latitude === null ||
+        stage.latitude === "" ||
+        stage.longitude === null ||
+        stage.longitude === "" ||
+        !Number.isFinite(latitude) ||
+        !Number.isFinite(longitude) ||
+        latitude < -90 ||
+        latitude > 90 ||
+        longitude < -180 ||
+        longitude > 180
+      ) {
+        return "A(z) " + (i + 1) + ". GPS-nyomállomás koordinátái hibásak. Ezt a felfedezést most nem indíthatjuk el.";
+      }
+    }
+
+    return null;
+  },
+
+  start(place) {
+    const error = this.getStartError(place);
+
+    if (error) {
+      this.active = null;
+      this.show("⚠️ " + error);
+      return false;
+    }
+
+    const speciesId = place.speciesId;
+    const tasks = this.tasks[speciesId];
+    const stages = place.stages;
 
     this.active = {
       place,
@@ -206,6 +240,7 @@ window.VadlesoJourney = {
     };
 
     this.showStage();
+    return true;
   },
 
   showStage() {

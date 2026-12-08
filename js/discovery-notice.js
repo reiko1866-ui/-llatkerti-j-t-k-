@@ -358,6 +358,26 @@ window.VadlesoNotice = {
       return;
     }
 
+    if (
+      !window.VadlesoJourney ||
+      typeof window.VadlesoJourney.getStartError !== "function"
+    ) {
+      const warning = document.createElement("p");
+      warning.textContent =
+        "A kalandrendszer még nem érhető el. Frissítsd az oldalt, és próbáld újra.";
+      panel.appendChild(warning);
+      return;
+    }
+
+    const startError = window.VadlesoJourney.getStartError(place);
+
+    if (startError) {
+      const warning = document.createElement("p");
+      warning.textContent = "⚠️ " + startError;
+      panel.appendChild(warning);
+      return;
+    }
+
     const description = document.createElement("p");
     description.textContent =
       species.icon + " Valami mozog a közelben. Talán egy " +
