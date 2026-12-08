@@ -175,7 +175,9 @@
   <div class="feature-panel">
     <h2>📷 Saját élményem, felfedezésem</h2>
     <p>Itt kap majd helyet a saját állatfotóidból és megfigyeléseidből álló felfedezési naplód.</p>
-    <p>A fotófeltöltés és a napló funkciójának kialakítása még hátravan.</p>
+    <div id="my-stories-list" class="my-stories-list">
+      <p>Még nincs saját történeted. Fejezz be egy kalandot, fényképezd le az állatot — és itt lesz a történeted!</p>
+    </div>
   </div>
 </section>
 
@@ -188,76 +190,105 @@
 </section>
 
 <section id="explore-view" class="view hidden">
-  <div class="explore-home">
-    <h1>🧭 Felfedezés</h1>
-    <p class="intro">Indulj útnak, fedezd fel a természetet, és figyeld meg a körülötted élő állatokat!</p>
+  <div class="adventure">
+    <h1>🧭 Felfedezés — Kaland</h1>
+    <p class="intro">Egy családi kirándulós kaland: nevezetességtől indulunk, és csak biztonságos helyen fedezünk fel állatot — parkban, folyóparton, zöld övezetben, forgalomtól elzárt sétálóhelyen.</p>
+    <p class="adventure-safety">🛡️ <strong>Biztonság az első!</strong> Gyerekként mindig felnőttel menj! Csak jelölt ösvényeken közlekedj, és soha ne menj elzárt vagy veszélyes helyre — városon kívül sem.</p>
 
-    <div class="explore-adventure-card">
-      <div class="explore-adventure-icon">🌿</div>
-      <h2>A természet vár rád!</h2>
-      <p>A kaland során nyomokat kereshetsz, megfigyelheted a környezetedet, és új állatokat fedezhetsz fel.</p>
-      <button type="button" id="map-toggle-button" class="action-button">
-        🗺️ Térkép megnyitása
-      </button>
-      <!-- JAVÍTÁS (H8): a kamerás rókatalálkozás indítógombja.
-           A camera.js startFoxEncounter() függvényét eddig sehonnan
-           nem hívta semmi. -->
-      <button type="button" id="fox-encounter-button" class="action-button">
-        🦊 Róka megfigyelése kamerával
-      </button>
-    </div>
+    <!-- 1. LÉPÉS: NEVEZETESSÉG -->
+    <section class="adventure-places" aria-label="Nevezetesség választása">
+      <h2>1. Nevezetesség — honnan indul a történet?</h2>
+      <p class="intro">Válassz egy helyet! Mindegyik egy biztonságos, forgalomtól elzárt kirándulóhely.</p>
+      <div id="adventure-place-list" class="adventure-place-list">
+        <p>Helyszínek betöltése…</p>
+      </div>
+    </section>
 
-    <p class="explore-safety-note">Biztonságosan fedezd fel a környezetedet. Útközben figyelj a körülötted lévő világra!</p>
+    <!-- A TÖRTÉNET INDÍTÁSA -->
+    <section id="adventure-story" class="adventure-story hidden" aria-label="A történet indítása">
+      <h2 id="adventure-story-title">A történet</h2>
+      <img id="adventure-story-photo" class="adventure-photo" src="" alt="">
+      <p id="adventure-story-text" class="adventure-story-text"></p>
+      <p id="adventure-story-type" class="adventure-story-type"></p>
+      <p id="adventure-story-safety" class="adventure-safety"></p>
+      <button type="button" id="adventure-climb-button" class="action-button">🧗 Felmászok a lesre / kilátóra</button>
+      <button type="button" id="adventure-change-place" class="action-button adventure-secondary">↩ Másik helyet választok</button>
+    </section>
+
+    <!-- 2–3. LÉPÉS: LES + NAGY IRÁNYTŰ -->
+    <section id="adventure-compass-panel" class="adventure-compass hidden" aria-label="A nagy iránytű">
+      <h2>2–3. A nagy iránytű</h2>
+      <p id="adventure-compass-text">Felmásztál — és mozgást láttál! Az iránytű a biztonságos irányba mutat: arra van a következő állomás, forgalomtól elzárt, sétáló helyen.</p>
+      <div class="adventure-compass-wrap">
+        <svg id="adventure-compass" viewBox="0 0 200 200" role="img" aria-label="Iránytű">
+          <circle cx="100" cy="100" r="96" fill="#f7efdb" stroke="#d5aa59" stroke-width="4"></circle>
+          <circle cx="100" cy="100" r="78" fill="none" stroke="#8b6f47" stroke-width="1"></circle>
+          <g id="adventure-compass-rose" font-family="Georgia, serif" font-weight="bold" text-anchor="middle">
+            <text x="100" y="26" font-size="22" fill="#8b2f2f">É</text>
+            <text x="176" y="106" font-size="18" fill="#4a3b28">K</text>
+            <text x="100" y="188" font-size="18" fill="#4a3b28">D</text>
+            <text x="24" y="106" font-size="18" fill="#4a3b28">NY</text>
+            <text x="155" y="45" font-size="13" fill="#6b7c3f">ÉK</text>
+            <text x="155" y="168" font-size="13" fill="#6b7c3f">DK</text>
+            <text x="45" y="168" font-size="13" fill="#6b7c3f">DNY</text>
+            <text x="45" y="45" font-size="13" fill="#6b7c3f">ÉNY</text>
+          </g>
+          <g id="adventure-compass-needle">
+            <polygon points="100,28 108,100 92,100" fill="#b3392e"></polygon>
+            <polygon points="100,172 108,100 92,100" fill="#8b6f47"></polygon>
+            <circle cx="100" cy="100" r="9" fill="#d5aa59" stroke="#4a3b28" stroke-width="2"></circle>
+          </g>
+        </svg>
+        <div id="adventure-heart" class="adventure-heart hidden" aria-hidden="true">❤️</div>
+      </div>
+      <p id="adventure-compass-readout" class="adventure-compass-readout"></p>
+      <p id="adventure-compass-note" class="adventure-compass-note"></p>
+      <button type="button" id="adventure-heading-button" class="action-button">🧭 Irányérzékelő bekapcsolása</button>
+      <button type="button" id="map-toggle-button" class="action-button">🗺️ Térkép megnyitása</button>
+      <button type="button" id="adventure-walk-button" class="action-button">🚶 Elindulok a biztonságos irányba</button>
+    </section>
+
+    <!-- A KALAND LÉPÉSEI -->
+    <section id="adventure-steps" class="adventure-steps hidden" aria-label="A kaland lépései">
+      <h2>A kaland lépései</h2>
+      <ol id="adventure-step-list" class="adventure-step-list">
+        <li data-step="1"><strong>Nevezetesség</strong><small>innen indul a történet</small></li>
+        <li data-step="2"><strong>Les / kilátó / tanösvény</strong><small>felmászol, mozgást látsz</small></li>
+        <li data-step="3"><strong>Nagy iránytű</strong><small>a biztonságos irányba mutat</small></li>
+        <li data-step="4"><strong>Mini-játék indulás előtt</strong><small>nyomfelismerés</small></li>
+        <li data-step="5"><strong>Mini-játék útközben</strong><small>memória, biztonságos helyen</small></li>
+        <li data-step="6"><strong>Kirakó</strong><small>az állat képe</small></li>
+        <li data-step="7"><strong>Az állat megjelenik</strong><small>lefényképezed, saját történet</small></li>
+      </ol>
+    </section>
+
+    <!-- 4–5. LÉPÉS: MINI-JÁTÉKOK -->
+    <section id="adventure-game" class="adventure-game hidden" aria-label="Mini-játék"></section>
+
+    <!-- 6. LÉPÉS: KIRAKÓ (a meglévő discovery-notice panel ide költözik) -->
+    <section id="adventure-puzzle-host" class="adventure-puzzle-host hidden" aria-label="Kirakó"></section>
+
+    <!-- 7. LÉPÉS: VR/AR ÁLLAT + FÉNYKÉP -->
+    <section id="adventure-ar" class="adventure-ar hidden" aria-label="Az állat megjelenik">
+      <h2>📷 Az állat megjelent!</h2>
+      <p id="adventure-ar-text"></p>
+      <div class="adventure-ar-stage">
+        <video id="adventure-camera-video" playsinline muted></video>
+        <img id="adventure-ar-overlay" src="" alt="">
+      </div>
+      <p id="adventure-ar-note" class="adventure-ar-note"></p>
+      <button type="button" id="adventure-photo-button" class="action-button">📷 Lefényképezem!</button>
+      <button type="button" id="adventure-fox3d-button" class="action-button hidden">🦊 Róka 3D-ben is</button>
+      <img id="adventure-photo-preview" class="adventure-photo-preview hidden" alt="Elkészült fénykép">
+      <label class="adventure-story-label" for="adventure-story-input">Saját történetem (1 mondat):</label>
+      <input id="adventure-story-input" type="text" maxlength="140" class="adventure-story-input">
+      <button type="button" id="adventure-save-story-button" class="action-button hidden">💾 Történet mentése</button>
+      <button type="button" id="adventure-view-stories-button" class="action-button hidden">📖 Megnézem a saját történeteimet</button>
+      <button type="button" id="adventure-new-button" class="action-button adventure-secondary">↩ Új kaland</button>
+    </section>
+
+    <p id="adventure-heartbeat-note" class="adventure-heartbeat-note" aria-live="polite"></p>
   </div>
-
-  <!-- FELFEDEZÉS MENÜ (2026-12-08): "Merre indulj ma?", 4 kártya,
-       Felfedező napló. A kaland/GPS lánc, a térképfiók és a
-       kamerapanel érintetlenül megmaradt alatta. -->
-  <section class="explore-today" aria-label="Merre indulj ma?">
-    <h2>🧭 Merre indulj ma?</h2>
-    <p class="intro">Közeli felfedezőhelyek Budapesten — koppints egyre, és nézd meg a térképen!</p>
-    <ul class="explore-spot-list">
-      <li><button type="button" class="explore-spot" data-spot="normafa-budapest"><span class="explore-spot-icon">🌳</span><span><strong>Normafa, Budapest</strong><small>🐿️ Vörös mókus · rét, erdőszél</small></span><span aria-hidden="true">›</span></button></li>
-      <li><button type="button" class="explore-spot" data-spot="varosliget-budapest"><span class="explore-spot-icon">🌳</span><span><strong>Városliget, Budapest</strong><small>🐿️ Vörös mókus · park, tavak, fasorok</small></span><span aria-hidden="true">›</span></button></li>
-      <li><button type="button" class="explore-spot" data-spot="margit-sziget-budapest"><span class="explore-spot-icon">🌳</span><span><strong>Margit-sziget, Budapest</strong><small>🐿️ Vörös mókus · szigetpark, öreg fák</small></span><span aria-hidden="true">›</span></button></li>
-      <li><button type="button" class="explore-spot" data-spot="harmashatar-hegy-budapest"><span class="explore-spot-icon">🗼</span><span><strong>Hármashatár-hegy, Budapest</strong><small>🦊 Vörös róka · kilátó, erdei ösvények</small></span><span aria-hidden="true">›</span></button></li>
-      <li><button type="button" class="explore-spot" data-spot="nepliget-budapest"><span class="explore-spot-icon">🌳</span><span><strong>Népliget, Budapest</strong><small>🦊 Vörös róka · park, öreg fák, rétek</small></span><span aria-hidden="true">›</span></button></li>
-    </ul>
-    <p class="explore-spot-note">Mind az 5 hely a data/discovery-spots.json listájából való. A kalandot a helyszínen, a GPS-állomásoknál indíthatod.</p>
-  </section>
-
-  <section class="explore-cards" aria-label="Felfedezés menü">
-    <button type="button" id="explore-card-nearby" class="explore-card">
-      <span class="explore-card-icon">🐾</span>
-      <strong>Közeli állatok</strong>
-      <small>Milyen állatokat figyeltek meg a környékeden?</small>
-    </button>
-    <button type="button" id="explore-card-tracks" class="explore-card">
-      <span class="explore-card-icon">🔎</span>
-      <strong>Nyomfelismerés</strong>
-      <small>Ismerd fel az állatot a nyomaiból!</small>
-    </button>
-    <button type="button" id="explore-card-sounds" class="explore-card">
-      <span class="explore-card-icon">🔊</span>
-      <strong>Hangfelismerés</strong>
-      <small>Melyik állat hangja ez?</small>
-    </button>
-    <button type="button" id="explore-card-mission" class="explore-card">
-      <span class="explore-card-icon">🏕️</span>
-      <strong>Mai küldetés</strong>
-      <small>Teljesíts egy kihívást, gyűjts jutalmat!</small>
-    </button>
-  </section>
-
-  <!-- Ide nyílik a nyomfelismerő játék és a "Hamarosan" panelek. -->
-  <section id="explore-minigame-panel" class="explore-minigame-panel" aria-live="polite"></section>
-
-  <section class="explore-diary" aria-label="Felfedező napló">
-    <h2>📖 Felfedező napló</h2>
-    <div id="explore-diary-content">
-      <p>A naplód betöltése...</p>
-    </div>
-  </section>
 
   <div id="map-drawer-backdrop" class="map-drawer-backdrop"></div>
 
@@ -446,6 +477,9 @@
   <!-- MENÜ + FELFEDEZÉS MENÜ (2026-12-08): súgó panel, Felfedezés
        menükártyák és Felfedező napló bekötése. -->
   <script src="js/explore-menu.js?v=20261208-menu1"></script>
+  <!-- FELFEDEZÉS-KALAND (2026-12-08): nevezetesség → les → iránytű →
+       mini-játékok → kirakó → VR/AR állat + fénykép + saját történet. -->
+  <script src="js/adventure-story.js?v=20261208-kaland1"></script>
 
 <script id="vadleso-etalon-profile">
 (function () {

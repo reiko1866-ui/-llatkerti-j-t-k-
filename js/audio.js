@@ -64,6 +64,12 @@
     home() {
       currentTrack = menuMusic;
       playCurrent();
+    },
+    // KALAND (2026-12-08): a közelben már csak szívdobogás hallatszik —
+    // a zene elhallgatásához. A meglévő stopAll() függvényt hívja, mást
+    // nem változtat.
+    stop() {
+      stopAll();
     }
   };
 })();
