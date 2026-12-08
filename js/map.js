@@ -552,6 +552,34 @@ console.log("Vadleső folyamatos GPS-es séta modul betöltve.");
   closeButton.addEventListener("click", closeMapDrawer);
   backdrop.addEventListener("click", closeMapDrawer);
 
+  // Jobbra húzással is bezárható a térképpanel telefonon.
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  drawer.addEventListener("touchstart", function (event) {
+    if (!drawer.classList.contains("map-drawer-open")) return;
+    if (event.touches.length !== 1) return;
+
+    touchStartX = event.touches[0].clientX;
+    touchStartY = event.touches[0].clientY;
+  }, { passive: true });
+
+  drawer.addEventListener("touchend", function (event) {
+    if (!drawer.classList.contains("map-drawer-open")) return;
+    if (event.changedTouches.length !== 1) return;
+
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - touchStartX;
+    const deltaY = touch.clientY - touchStartY;
+
+    if (deltaX > 80 && deltaX > Math.abs(deltaY) * 1.3) {
+      closeMapDrawer();
+    }
+
+    touchStartX = 0;
+    touchStartY = 0;
+  }, { passive: true });
+
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") closeMapDrawer();
   });
