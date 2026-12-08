@@ -500,54 +500,22 @@ stopButton.addEventListener("click", () => {
   }
 });
 
-// Meglévő patakparti teszthely mentésének megtartása.
-const saveTestSpotButton = document.getElementById("save-test-spot-button");
 
-if (saveTestSpotButton) {
-  saveTestSpotButton.addEventListener("click", function () {
-    const position = window.VadlesoCurrentPosition;
-
-    if (!position) {
-      alert("Először indítsd el a GPS-es sétát!");
-      return;
-    }
-
-    const confirmed = confirm(
-      "Elmented ezt a GPS-pontot Alsó-Tápió – erdei béka megfigyelőhelyként? A koordináták csak ezen a telefonon tárolódnak."
-    );
-
-    if (!confirmed) return;
-
-    let spots = [];
-
-    try {
-      spots = JSON.parse(
-        localStorage.getItem("vadlesoCustomDiscoverySpots") || "[]"
-      );
-    } catch (error) {
-      spots = [];
-    }
-
-    spots = spots.filter(
-      spot => spot.id !== "also-tapio-frog-test"
-    );
-
-    spots.push({
-      id: "also-tapio-frog-test",
-      name: "Alsó-Tápió – erdei béka megfigyelőhely",
-      type: "stream",
-      speciesId: "rana-dalmatina",
-      latitude: position.latitude,
-      longitude: position.longitude
-    });
-
+// Régi patakparti teszthely eltávolítása.
+try {
+  const saved = JSON.parse(
+    localStorage.getItem("vadlesoCustomDiscoverySpots") || "[]"
+  );
+  if (Array.isArray(saved)) {
     localStorage.setItem(
       "vadlesoCustomDiscoverySpots",
-      JSON.stringify(spots)
+      JSON.stringify(saved.filter(
+        spot => spot.id !== "also-tapio-frog-test"
+      ))
     );
-
-    alert("🐸 A patakparti teszthelyet elmentettük!");
-  });
+  }
+} catch (error) {
+  console.warn("Teszthely-takarítás:", error);
 }
 
 console.log("Vadleső folyamatos GPS-es séta modul betöltve.");
