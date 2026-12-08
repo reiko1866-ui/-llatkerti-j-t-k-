@@ -2,6 +2,7 @@ let vadlesoMap = null;
 let playerMarker = null;
 let accuracyCircle = null;
 let walkPolyline = null;
+let discoveryMarkers = null;
 
 window.VadlesoWalk = {
   watchId: null,
@@ -448,6 +449,91 @@ window.VadlesoAerial = {
   }
 };
 
+
+// Csak a sikeresen elmentett megfigyelések helyszíneit jelöljük.
+window.VadlesoRefreshDiscoveryMarkers = function () {
+  if (!vadlesoMap || typeof L === "undefined") return;
+
+  if (!discoveryMarkers) {
+    discoveryMarkers = L.layerGroup().addTo(vadlesoMap);
+  }
+
+  discoveryMarkers.clearLayers();
+
+  let observations = [];
+
+  try {
+    observations = JSON.parse(
+      localStorage.getItem("vadlesoObservations") || "[]"
+    );
+  } catch (error) {
+    console.error("A felfedezési helyszínek nem olvashatók:", error);
+    return;
+  }
+
+  if (!Array.isArray(observations)) return;
+
+  const places = new Map();
+
+  observations.forEach(observation => {
+    if (!observation || typeof observation !== "object") return;
+
+    const lat = Number(observation.latitude);
+    const lon = Number(observation.longitude);
+
+    if (
+      !Number.isFinite(lat) || !Number.isFinite(lon) ||
+      lat < -90 || lat > 90 || lon < -180 || lon > 180
+    ) return;
+
+    const placeId = String(
+      observation.placeId || observation.place || `${lat}-${lon}`
+    );
+
+    if (!places.has(placeId)) {
+      places.set(placeId, {
+        name: observation.place || "Felfedezett helyszín",
+        latitude: lat,
+        longitude: lon,
+        species: new Set()
+      });
+    }
+
+    const place = places.get(placeId);
+    place.species.add(
+      observation.species || observation.speciesId || "Ismeretlen állat"
+    );
+  });
+
+  places.forEach(place => {
+    const marker = L.marker([
+      place.latitude,
+      place.longitude
+    ], {
+      icon: L.divIcon({
+        className: "vadleso-discovery-marker",
+        html: '<div style="font-size:27px;text-align:center;">🐾</div>',
+        iconSize: [36, 36],
+        iconAnchor: [18, 18]
+      })
+    });
+
+    const popup = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = "🌿 " + place.name;
+    popup.appendChild(title);
+
+    const animalList = document.createElement("p");
+    animalList.textContent =
+      "Felfedezett állatok: " +
+      Array.from(place.species).join(", ");
+    popup.appendChild(animalList);
+
+    marker.bindPopup(popup);
+    discoveryMarkers.addLayer(marker);
+  });
+};
+
 window.initVadlesoMap = function () {
   const mapElement = document.getElementById("map");
   const message = document.getElementById("location-message");
@@ -470,6 +556,8 @@ window.initVadlesoMap = function () {
       tileSize: 256
     }).addTo(vadlesoMap);
   }
+
+  window.VadlesoRefreshDiscoveryMarkers();
 
   setTimeout(() => vadlesoMap.invalidateSize(), 300);
 };

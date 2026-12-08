@@ -228,6 +228,10 @@ window.VadlesoNotice = {
       };
     }
 
+    if (typeof window.VadlesoRefreshDiscoveryMarkers === "function") {
+      window.VadlesoRefreshDiscoveryMarkers();
+    }
+
     if (
       window.VadlesoMissions &&
       typeof window.VadlesoMissions.recordProgress === "function"
