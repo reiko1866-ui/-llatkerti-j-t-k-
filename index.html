@@ -32,11 +32,11 @@
 <section id="home-view" class="view hidden etalon-home">
   <div class="etalon-stage">
 
-    <div class="etalon-image-wrap">
+    <div class="etalon-image-wrap etalon-menu-uj">
       <img
         class="etalon-stage-image"
-        src="assets/images/etalon-menu-content.png"
-        alt="Vadleső – eredeti erdei főmenü"
+        src="assets/images/menu-szines-2x3.webp"
+        alt="Vadleső – színes erdei főmenü"
         draggable="false"
       >
 
@@ -55,6 +55,12 @@
       <button class="menu-card etalon-hotspot etalon-hotspot-player-card"
         data-view="player-profile" aria-label="Játékosprofil megnyitása"
         title="Játékosprofil"></button>
+
+      <!-- Csak a háttércsere miatt: az új képen a Saját élményem is
+           kártya (jobb alsó), különben arra a kártyára nem lehetne kattintani. -->
+      <button class="menu-card etalon-hotspot etalon-hotspot-my-experiences"
+        data-view="my-experiences" aria-label="Saját élményem, felfedezésem"
+        title="Saját élményem, felfedezésem"></button>
     </div>
 
     <div class="etalon-extra-cards">
@@ -75,6 +81,44 @@
         <span class="etalon-new-card-copy">
           <strong>Távoli barátok</strong>
           <small>Gondoskodj messziről érkező állatokról, amíg hazatérhetnek!</small>
+        </span>
+        <span class="etalon-new-card-arrow" aria-hidden="true">›</span>
+      </button>
+
+      <!-- JAVÍTÁS (audit: 4 nézet megnyithatatlan volt) — a főképernyő
+           festett képe érintetlen, csak az alatta lévő kártyasor bővült. -->
+      <button class="menu-card etalon-new-card" data-view="animal-care" aria-label="Saját állatbarátaid">
+        <span class="etalon-new-card-icon" aria-hidden="true">🐾</span>
+        <span class="etalon-new-card-copy">
+          <strong>Saját állatbarátaid</strong>
+          <small>Gondoskodj a felfedezett kedvenceidről!</small>
+        </span>
+        <span class="etalon-new-card-arrow" aria-hidden="true">›</span>
+      </button>
+
+      <button class="menu-card etalon-new-card" data-view="inventory" aria-label="Saját készlet">
+        <span class="etalon-new-card-icon" aria-hidden="true">🎒</span>
+        <span class="etalon-new-card-copy">
+          <strong>Saját készlet</strong>
+          <small>Élelmek, eszközök és jutalmak.</small>
+        </span>
+        <span class="etalon-new-card-arrow" aria-hidden="true">›</span>
+      </button>
+
+      <button class="menu-card etalon-new-card" data-view="missions" aria-label="Küldetések">
+        <span class="etalon-new-card-icon" aria-hidden="true">🏕️</span>
+        <span class="etalon-new-card-copy">
+          <strong>Küldetések</strong>
+          <small>Teljesíts kihívásokat, gyűjts jutalmakat!</small>
+        </span>
+        <span class="etalon-new-card-arrow" aria-hidden="true">›</span>
+      </button>
+
+      <button class="menu-card etalon-new-card" data-view="settings" aria-label="Beállítások">
+        <span class="etalon-new-card-icon" aria-hidden="true">⚙️</span>
+        <span class="etalon-new-card-copy">
+          <strong>Beállítások</strong>
+          <small>Hangok és játékbeállítások.</small>
         </span>
         <span class="etalon-new-card-arrow" aria-hidden="true">›</span>
       </button>
@@ -134,6 +178,12 @@
       <button type="button" id="map-toggle-button" class="action-button">
         🗺️ Térkép megnyitása
       </button>
+      <!-- JAVÍTÁS (H8): a kamerás rókatalálkozás indítógombja.
+           A camera.js startFoxEncounter() függvényét eddig sehonnan
+           nem hívta semmi. -->
+      <button type="button" id="fox-encounter-button" class="action-button">
+        🦊 Róka megfigyelése kamerával
+      </button>
     </div>
 
     <p class="explore-safety-note">Biztonságosan fedezd fel a környezetedet. Útközben figyelj a körülötted lévő világra!</p>
@@ -159,6 +209,24 @@
       <p id="location-message" class="location-message">A térkép használatra kész. A GPS-es séta indításához nyomd meg a Kalandra fel! gombot.</p>
     </div>
   </aside>
+
+  <!-- JAVÍTÁS (H8): a hiányzó kamerapanel. A camera.js és a fox3d.js
+       ezeket az id-kat keresi; eddig egyik elem sem létezett az oldalon,
+       ezért a rókafelfedezés lehetetlen volt. A panel rejtett, amíg a
+       "Róka megfigyelése kamerával" gomb el nem indítja. -->
+  <section id="camera-panel" class="camera-panel hidden" aria-label="Kamerás rókatalálkozás">
+    <h2>🦊 Kamerás rókatalálkozás</h2>
+    <p id="camera-message">Nyomd meg a találkozás gombját a kamera indításához.</p>
+    <div class="camera-stage" id="fox-3d-stage">
+      <video id="camera-video" playsinline muted></video>
+      <img id="fox-overlay" src="assets/animals/fox/fox.svg" alt="Róka">
+    </div>
+    <canvas id="photo-canvas"></canvas>
+    <img id="photo-preview" class="photo-preview hidden" alt="Elkészült fénykép">
+    <button type="button" id="take-photo-button" class="action-button hidden">📷 Fénykép készítése</button>
+    <button type="button" id="discover-fox-button" class="action-button hidden">🦊 Róka felfedezése</button>
+    <button type="button" id="close-camera-button" class="action-button">✕ Bezárás</button>
+  </section>
 </section>
 
 <section id="map-view" class="view hidden">
@@ -277,27 +345,34 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/animal-database.js?v=20261129-1"></script>
   <script src="js/encyclopedia.js?v=20261205-2"></script>
-  <script src="js/discovery.js"></script>
-    <script src="js/discovery-spots.js"></script>
-    <script src="js/global-discovery.js?v=20261208-1"></script>
-    <script src="js/local-wildlife.js?v=20261208-1"></script>
-    <script src="js/selected-species-journey.js?v=20261205-1"></script>
-    <script src="js/discovery-station-builder.js?v=20261208-1"></script>
-    <script src="js/minigames/engine.js?v=20261129-2"></script>
-    <script src="js/minigames/quiz.js?v=20261129-2"></script>
-    <script src="js/discovery-notice.js?v=20261208-3"></script>
-  <script src="js/discovery-journey.js?v=20261208-1"></script>
-    <script src="js/inventory.js?v=20261129-1"></script>
+  <script src="js/discovery.js?v=20261208-fix1"></script>
+  <script src="js/discovery-spots.js?v=20261208-fix1"></script>
+  <script src="js/global-discovery.js?v=20261208-fix1"></script>
+  <script src="js/local-wildlife.js?v=20261208-fix1"></script>
+  <script src="js/selected-species-journey.js?v=20261205-1"></script>
+  <script src="js/discovery-station-builder.js?v=20261208-fix1"></script>
+  <script src="js/minigames/engine.js?v=20261129-2"></script>
+  <script src="js/minigames/quiz.js?v=20261129-2"></script>
+  <script src="js/discovery-notice.js?v=20261208-fix1"></script>
+  <script src="js/discovery-journey.js?v=20261208-fix1"></script>
+  <script src="js/inventory.js?v=20261129-1"></script>
 <script src="js/animal-care.js"></script>
 <script src="js/animal-minigames.js?v=20261203-1"></script>
-    <script src="js/missions/missions.js"></script>
-    <script src="js/game.js"></script>
-  <script src="js/map.js?v=20261208-7"></script>
+  <script src="js/missions/missions.js"></script>
+  <script src="js/game.js?v=20261208-fix1"></script>
+  <script src="js/map.js?v=20261208-fix1"></script>
   <script src="js/audio.js?v=20261128-3"></script>
   <script src="js/progression.js?v=20261203-1"></script>
   <script src="js/player-profile.js?v=20261205-1"></script>
   <script src="js/habitat-world.js?v=20261208-1"></script>
-    <script src="js/trail-test-mode.js?v=20261208-1"></script>
+  <script src="js/trail-test-mode.js?v=20261208-fix1"></script>
+  <!-- JAVÍTÁS (H8): a kamera és a 3D róka betöltése. A fox3d.js ES-modul,
+       ezért type="module" kell — klasszikus scriptként SyntaxError-t
+       dobna. A camera.js a fenti kamerapanelt használja. -->
+  <script src="js/camera.js?v=20261208-fix1"></script>
+  <script type="module" src="js/fox3d.js?v=20261208-fix1"></script>
+  <!-- JAVÍTÁS (H2–H5): a Felfedezés-bekötő modul (lásd js/discovery-wiring.js). -->
+  <script src="js/discovery-wiring.js?v=20261208-fix1"></script>
 
 <script id="vadleso-etalon-profile">
 (function () {

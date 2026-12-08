@@ -1938,9 +1938,9 @@ body {
 
 #game-screen .etalon-hotspot-explore,
 #game-screen .etalon-hotspot-map {
-  top: 35.471%;
+  top: 19%;
   width: 46%;
-  height: 19.113%;
+  height: 23%;
 }
 
 #game-screen .etalon-hotspot-explore {
@@ -1953,9 +1953,9 @@ body {
 
 #game-screen .etalon-hotspot-encyclopedia,
 #game-screen .etalon-hotspot-collection {
-  top: 54.586%;
+  top: 43%;
   width: 46%;
-  height: 30.98%;
+  height: 22%;
 }
 
 #game-screen .etalon-hotspot-encyclopedia {
@@ -1966,11 +1966,20 @@ body {
   left: 51%;
 }
 
+/* Az új képen a Játékosprofil már nem széles sáv, hanem bal alsó kártya.
+   A jobb alsó kártya a Saját élményem. */
 #game-screen .etalon-hotspot-player-card {
   left: 3%;
-  top: 86.22%;
-  width: 94%;
-  height: 13.78%;
+  top: 66%;
+  width: 46%;
+  height: 22%;
+}
+
+#game-screen .etalon-hotspot-my-experiences {
+  left: 51%;
+  top: 66%;
+  width: 46%;
+  height: 22%;
 }
 
 /* A két új kártya – sötét erdei, aranyszegélyes megjelenés */
@@ -2324,6 +2333,33 @@ body {
   text-shadow:
     1px 2px 2px #241407,
     0 0 5px #f4d28a80 !important;
+}
+
+
+
+/* HÁTTÉRCSERE (2026-12-08): az új menüképen már rajta van a cím és a
+   szlogen, ezért a régi, kép fölé tett szlogentábla ki van kapcsolva,
+   és a Játékosprofil gomb újra kattintható lett. Más nem változott. */
+#game-screen .etalon-image-wrap.etalon-menu-uj::after {
+  display: none !important;
+  content: none !important;
+}
+
+#game-screen .etalon-image-wrap.etalon-menu-uj .etalon-hotspot-player-card {
+  display: block !important;
+  left: 3% !important;
+  top: 66% !important;
+  width: 46% !important;
+  height: 22% !important;
+  background: rgba(255,255,255,.001) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#game-screen .etalon-image-wrap.etalon-menu-uj .etalon-hotspot-player-card::after {
+  display: none !important;
+  content: none !important;
 }
 
 
