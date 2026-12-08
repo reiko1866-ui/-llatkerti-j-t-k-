@@ -2453,3 +2453,25 @@ body {
     transition: none;
   }
 }
+
+
+/* VADLESŐ MAP DRAWER – BIZTOS REJTÉS */
+#map-drawer:not(.map-drawer-open) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateX(105%) !important;
+}
+
+#map-drawer:not(.map-drawer-open) #map {
+  display: none !important;
+}
+
+#map-drawer.map-drawer-open {
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateX(0) !important;
+}
+
+#map-drawer.map-drawer-open #map {
+  display: block !important;
+}
