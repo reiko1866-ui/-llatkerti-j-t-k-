@@ -2475,3 +2475,47 @@ body {
 #map-drawer.map-drawer-open #map {
   display: block !important;
 }
+
+
+/* VADLESŐ – MANCSONYOMOS TÉRKÉP-VISSZAHÚZÓ FÜL */
+#map-drawer .map-drawer-handle {
+  position: absolute;
+  z-index: 10005;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 58px;
+  height: 142px;
+  padding: 12px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff4d8;
+  background: linear-gradient(180deg, #245b35, #123b27);
+  border: 2px solid #b5c96b;
+  border-left: 0;
+  border-radius: 0 22px 22px 0;
+  box-shadow: 3px 0 12px #0005, 0 0 10px #b5c96b66;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#map-drawer .map-drawer-handle-paw {
+  font-size: 29px;
+  line-height: 1;
+}
+
+#map-drawer .map-drawer-handle-arrows {
+  font-size: 43px;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -9px;
+  padding-right: 8px;
+}
+
+#map-drawer .map-drawer-handle:active {
+  background: #326d40;
+  transform: translateY(-50%) scale(0.96);
+}

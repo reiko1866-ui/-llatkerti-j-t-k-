@@ -12,7 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#173d2b">
   <title>Vadleső</title>
-  <link rel="stylesheet" href="css/style.css?v=20261208-2">
+  <link rel="stylesheet" href="css/style.css?v=20261208-3">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
@@ -142,6 +142,12 @@
   <div id="map-drawer-backdrop" class="map-drawer-backdrop"></div>
 
   <aside id="map-drawer" class="map-drawer" aria-hidden="true">
+    <button type="button" id="map-drawer-handle"
+      class="map-drawer-handle" aria-label="Térkép bezárása"
+      title="Térkép bezárása">
+      <span class="map-drawer-handle-paw">🐾</span>
+      <span class="map-drawer-handle-arrows">‹‹</span>
+    </button>
     <div class="map-drawer-header">
       <h2>🗺️ Felfedezőtérkép</h2>
       <button type="button" id="map-close-button" class="map-close-button" aria-label="Térkép bezárása">✕</button>
@@ -276,7 +282,7 @@
 <script src="js/animal-minigames.js?v=20261203-1"></script>
     <script src="js/missions/missions.js"></script>
     <script src="js/game.js"></script>
-  <script src="js/map.js?v=20261208-4"></script>
+  <script src="js/map.js?v=20261208-5"></script>
   <script src="js/audio.js?v=20261128-3"></script>
   <script src="js/progression.js?v=20261203-1"></script>
   <script src="js/player-profile.js?v=20261205-1"></script>

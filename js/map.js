@@ -527,6 +527,7 @@ console.log("Vadleső folyamatos GPS-es séta modul betöltve.");
   const backdrop = document.getElementById("map-drawer-backdrop");
   const openButton = document.getElementById("map-toggle-button");
   const closeButton = document.getElementById("map-close-button");
+  const handleButton = document.getElementById("map-drawer-handle");
 
   if (!drawer || !backdrop || !openButton || !closeButton) return;
 
@@ -550,6 +551,7 @@ console.log("Vadleső folyamatos GPS-es séta modul betöltve.");
 
   openButton.addEventListener("click", openMapDrawer);
   closeButton.addEventListener("click", closeMapDrawer);
+  if (handleButton) handleButton.addEventListener("click", closeMapDrawer);
   backdrop.addEventListener("click", closeMapDrawer);
 
   // Jobbra húzással is bezárható a térképpanel telefonon.
