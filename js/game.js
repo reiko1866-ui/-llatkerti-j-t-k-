@@ -38,12 +38,8 @@ function showView(viewName) {
 
   backButton.classList.toggle("hidden", viewName === "home");
 
-  if (viewName === "explore" && window.initVadlesoMap) {
-    window.initVadlesoMap();
-    if (window.locateVadlesoPlayer) {
-      window.locateVadlesoPlayer();
-    }
-  }
+  // A térkép és a GPS csak a térkép megnyitásakor,
+  // illetve a Kalandra fel! gomb megnyomásakor indul.
 
   if (viewName === "collection") {
     renderCollection();

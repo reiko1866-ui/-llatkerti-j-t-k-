@@ -519,3 +519,40 @@ try {
 }
 
 console.log("Vadleső folyamatos GPS-es séta modul betöltve.");
+
+
+// VADLESO MAP DRAWER – becsúszó térképpanel
+(function () {
+  const drawer = document.getElementById("map-drawer");
+  const backdrop = document.getElementById("map-drawer-backdrop");
+  const openButton = document.getElementById("map-toggle-button");
+  const closeButton = document.getElementById("map-close-button");
+
+  if (!drawer || !backdrop || !openButton || !closeButton) return;
+
+  function openMapDrawer() {
+    drawer.classList.add("map-drawer-open");
+    backdrop.classList.add("map-drawer-backdrop-visible");
+    drawer.setAttribute("aria-hidden", "false");
+    openButton.setAttribute("aria-expanded", "true");
+
+    if (window.initVadlesoMap) {
+      window.initVadlesoMap();
+    }
+  }
+
+  function closeMapDrawer() {
+    drawer.classList.remove("map-drawer-open");
+    backdrop.classList.remove("map-drawer-backdrop-visible");
+    drawer.setAttribute("aria-hidden", "true");
+    openButton.setAttribute("aria-expanded", "false");
+  }
+
+  openButton.addEventListener("click", openMapDrawer);
+  closeButton.addEventListener("click", closeMapDrawer);
+  backdrop.addEventListener("click", closeMapDrawer);
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeMapDrawer();
+  });
+})();

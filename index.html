@@ -123,14 +123,35 @@
 </section>
 
 <section id="explore-view" class="view hidden">
-      <h1>🧭 Felfedezőtérkép</h1>
-      <p class="intro">Nézz körül a természetben, és fedezd fel a környékedet!</p>
-      <div id="map"></div>
+  <div class="explore-home">
+    <h1>🧭 Felfedezés</h1>
+    <p class="intro">Indulj útnak, fedezd fel a természetet, és figyeld meg a körülötted élő állatokat!</p>
 
+    <div class="explore-adventure-card">
+      <div class="explore-adventure-icon">🌿</div>
+      <h2>A természet vár rád!</h2>
+      <p>A kaland során nyomokat kereshetsz, megfigyelheted a környezetedet, és új állatokat fedezhetsz fel.</p>
+      <button type="button" id="map-toggle-button" class="action-button">
+        🗺️ Térkép megnyitása
+      </button>
+    </div>
 
-      <p id="location-message" class="location-message">A térkép használatra kész. A helyzeted megjelenítéséhez engedélyezd a helyhozzáférést.</p>
+    <p class="explore-safety-note">Biztonságosan fedezd fel a környezetedet. Útközben figyelj a körülötted lévő világra!</p>
+  </div>
 
-    </section>
+  <div id="map-drawer-backdrop" class="map-drawer-backdrop"></div>
+
+  <aside id="map-drawer" class="map-drawer" aria-hidden="true">
+    <div class="map-drawer-header">
+      <h2>🗺️ Felfedezőtérkép</h2>
+      <button type="button" id="map-close-button" class="map-close-button" aria-label="Térkép bezárása">✕</button>
+    </div>
+
+    <p class="map-drawer-intro">Itt követheted a helyzetedet és a megtett útvonalat.</p>
+    <div id="map"></div>
+    <p id="location-message" class="location-message">A térkép használatra kész. A GPS-es séta indításához nyomd meg a Kalandra fel! gombot.</p>
+  </aside>
+</section>
 
     <section id="collection-view" class="view hidden">
       <h1>📖 Saját gyűjtemény</h1>
