@@ -2519,3 +2519,64 @@ body {
   background: #326d40;
   transform: translateY(-50%) scale(0.96);
 }
+
+
+/* VADLESŐ – A TÉRKÉPPANEL KICSÚSZÁSA BEZÁRÁSKOR */
+#map-drawer:not(.map-drawer-open) {
+  transition:
+    transform 0.28s ease,
+    visibility 0s linear 0.28s !important;
+}
+
+#map-drawer.map-drawer-open {
+  transition:
+    transform 0.28s ease,
+    visibility 0s !important;
+}
+
+
+/* VADLESŐ – ÖNÁLLÓ TELJES KÉPERNYŐS TÉRKÉPNÉZET */
+#map-view {
+  min-height: 100%;
+  padding: 14px;
+}
+
+.map-screen-header {
+  margin-bottom: 12px;
+}
+
+.map-screen-header h1 {
+  margin: 4px 0 8px;
+  color: #294b34;
+}
+
+.map-screen-header p {
+  line-height: 1.5;
+}
+
+#map-screen-host {
+  width: 100%;
+}
+
+#map-screen-host #map-workspace {
+  width: 100%;
+}
+
+#map-screen-host #map {
+  width: 100%;
+  height: 65vh;
+  min-height: 350px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+#map-screen-host #walk-toggle-button {
+  margin-bottom: 12px;
+}
+
+#map-screen-host #location-message {
+  padding: 12px;
+  line-height: 1.5;
+  background: #edf2e5;
+  border-radius: 10px;
+}

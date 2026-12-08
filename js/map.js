@@ -474,6 +474,40 @@ window.initVadlesoMap = function () {
   setTimeout(() => vadlesoMap.invalidateSize(), 300);
 };
 
+
+// A térkép egyetlen Leaflet-példányát mozgatjuk a két nézet között.
+window.VadlesoMoveMapTo = function (targetId) {
+  const workspace = document.getElementById("map-workspace");
+  const target = document.getElementById(targetId);
+
+  if (!workspace || !target) return;
+
+  target.appendChild(workspace);
+
+  if (vadlesoMap) {
+    setTimeout(() => vadlesoMap.invalidateSize(), 350);
+  }
+};
+
+window.VadlesoShowMapScreen = function () {
+  const drawer = document.getElementById("map-drawer");
+  const backdrop = document.getElementById("map-drawer-backdrop");
+
+  if (drawer) {
+    drawer.classList.remove("map-drawer-open");
+    drawer.setAttribute("aria-hidden", "true");
+  }
+
+  if (backdrop) backdrop.classList.remove("map-drawer-backdrop-visible");
+
+  window.VadlesoMoveMapTo("map-screen-host");
+  window.initVadlesoMap();
+
+  if (window.VadlesoWalk) {
+    window.VadlesoWalk.start();
+  }
+};
+
 window.locateVadlesoPlayer = function () {
   window.VadlesoWalk.start();
 };
@@ -532,6 +566,10 @@ console.log("Vadleső folyamatos GPS-es séta modul betöltve.");
   if (!drawer || !backdrop || !openButton || !closeButton) return;
 
   function openMapDrawer() {
+    if (window.VadlesoMoveMapTo) {
+      window.VadlesoMoveMapTo("map-drawer");
+    }
+
     drawer.classList.add("map-drawer-open");
     backdrop.classList.add("map-drawer-backdrop-visible");
     drawer.setAttribute("aria-hidden", "false");

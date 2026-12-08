@@ -12,7 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#173d2b">
   <title>Vadleső</title>
-  <link rel="stylesheet" href="css/style.css?v=20261208-3">
+  <link rel="stylesheet" href="css/style.css?v=20261208-5">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
@@ -44,7 +44,7 @@
         data-view="explore" aria-label="Felfedezés" title="Felfedezés"></button>
 
       <button class="menu-card etalon-hotspot etalon-hotspot-map"
-        data-view="explore" aria-label="Térkép" title="Térkép"></button>
+        data-view="map" aria-label="Térkép" title="Térkép"></button>
 
       <button class="menu-card etalon-hotspot etalon-hotspot-encyclopedia"
         data-view="encyclopedia" aria-label="Állatlexikon" title="Állatlexikon"></button>
@@ -95,7 +95,7 @@
         <button class="menu-card etalon-hotspot etalon-hotspot-nav-explore"
           data-view="explore" aria-label="Felfedezés"></button>
         <button class="menu-card etalon-hotspot etalon-hotspot-nav-map"
-          data-view="explore" aria-label="Térkép"></button>
+          data-view="map" aria-label="Térkép"></button>
         <button class="menu-card etalon-hotspot etalon-hotspot-nav-encyclopedia"
           data-view="encyclopedia" aria-label="Lexikon"></button>
         <button class="menu-card etalon-hotspot etalon-hotspot-nav-profile"
@@ -154,9 +154,19 @@
     </div>
 
     <p class="map-drawer-intro">Itt követheted a helyzetedet és a megtett útvonalat.</p>
-    <div id="map"></div>
-    <p id="location-message" class="location-message">A térkép használatra kész. A GPS-es séta indításához nyomd meg a Kalandra fel! gombot.</p>
+    <div id="map-workspace">
+      <div id="map"></div>
+      <p id="location-message" class="location-message">A térkép használatra kész. A GPS-es séta indításához nyomd meg a Kalandra fel! gombot.</p>
+    </div>
   </aside>
+</section>
+
+<section id="map-view" class="view hidden">
+  <div class="map-screen-header">
+    <h1>🗺️ Felfedezőtérkép</h1>
+    <p>A helyzeted és a sikeresen befejezett felfedezéseid helyszínei.</p>
+  </div>
+  <div id="map-screen-host"></div>
 </section>
 
     <section id="collection-view" class="view hidden">
@@ -282,7 +292,7 @@
 <script src="js/animal-minigames.js?v=20261203-1"></script>
     <script src="js/missions/missions.js"></script>
     <script src="js/game.js"></script>
-  <script src="js/map.js?v=20261208-5"></script>
+  <script src="js/map.js?v=20261208-6"></script>
   <script src="js/audio.js?v=20261128-3"></script>
   <script src="js/progression.js?v=20261203-1"></script>
   <script src="js/player-profile.js?v=20261205-1"></script>

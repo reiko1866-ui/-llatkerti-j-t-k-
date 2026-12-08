@@ -41,6 +41,10 @@ function showView(viewName) {
   // A térkép és a GPS csak a térkép megnyitásakor,
   // illetve a Kalandra fel! gomb megnyomásakor indul.
 
+  if (viewName === "map" && window.VadlesoShowMapScreen) {
+    window.VadlesoShowMapScreen();
+  }
+
   if (viewName === "collection") {
     renderCollection();
   }
