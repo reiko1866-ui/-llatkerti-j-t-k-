@@ -259,8 +259,12 @@
     } else {
       photo.classList.add("hidden");
     }
+    // Történet: ha van külön bejegyzés, az; ha nincs (a több száz új
+    // helynél nincs kézzel írt történet), a leírásból készül:
+    // leírás + kérdés. A leírás nyílt adatból / sablonból származik.
+    var storyText = STORIES[place.id];
     $("adventure-story-text").textContent =
-      STORIES[place.id] || place.description || "";
+      storyText || (place.description ? place.description + " Vajon merre ment?" : "");
     $("adventure-story-type").textContent =
       "🔭 Megfigyelőpont: " + (VIEWPOINTS[place.type] || "megfigyelőpont") +
       " — a les nem mindig les: lehet kilátó, tanösvény, vagy bármi, amit kiránduláskor használnak.";
