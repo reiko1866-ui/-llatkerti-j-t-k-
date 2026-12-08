@@ -478,27 +478,18 @@ window.locateVadlesoPlayer = function () {
   window.VadlesoWalk.start();
 };
 
-// A séta gomb kezelése.
-const locateButton = document.getElementById("locate-button");
-
-if (locateButton) {
-  locateButton.textContent = "🧭 Kalandra fel!";
-  locateButton.addEventListener("click", () => {
-    window.VadlesoWalk.start();
-  });
-}
-
-// Külön leállítás/folytatás gomb.
+// Egyetlen, állapotváltó kalandgomb a térkép alatt.
 const stopButton = document.createElement("button");
 stopButton.id = "walk-toggle-button";
 stopButton.className = "action-button";
-stopButton.textContent = "🏁 Kaland befejezése";
+stopButton.textContent = "🧭 Kalandra fel!";
 stopButton.style.display = "block";
 stopButton.style.width = "100%";
 stopButton.style.marginTop = "8px";
 
-if (locateButton) {
-  locateButton.insertAdjacentElement("afterend", stopButton);
+const mapElement = document.getElementById("map");
+if (mapElement) {
+  mapElement.insertAdjacentElement("afterend", stopButton);
 }
 
 stopButton.addEventListener("click", () => {
