@@ -188,6 +188,26 @@
             : place;
         })
         .filter(function (place) { return place && place.journeyReady; });
+      // JAVÍTÁS (2026-12-08, este): ha az élő oldalon a
+      // data/discovery-spots.json még üres (a 1. fázis javítás
+      // nem került fel GitHubra), a kaland ne maradjon üres.
+      // Ilyenkor a 2 legismertebb hely beépített másolata
+      // jelenik meg, ugyanazokkal a koordinátákkal és
+      // GPS-állomásokkal, mint az 1. fázis fájljában.
+      // Amint a valódi fájl felkerül, az veszi át a helyét.
+      if (!state.places.length) {
+        var fallback = [
+          { id: "normafa-budapest", name: "Normafa, Budapest", latitude: 47.50328, longitude: 18.96589, type: "meadow", habitat: "forest", speciesId: "red-squirrel", description: "Nyilvános kirándulóhely a Budai-hegységben: rét, erdőszél és jelölt turistaösvények. Mókusokat gyakran látni a fák között.", safetyNote: "Csak jelölt ösvényeken közlekedj, és gyerekként mindig felnőttel menj kirándulni!", stages: [{ latitude: 47.50328, longitude: 18.96589, name: "Normafa rét – első nyomállomás" }, { latitude: 47.50438, longitude: 18.96649, name: "Normafa erdőszél – második nyomállomás" }] },
+          { id: "varosliget-budapest", name: "Városliget, Budapest", latitude: 47.51559, longitude: 19.07861, type: "park", habitat: "urban", speciesId: "red-squirrel", description: "Budapest legnagyobb közparkja: tavak, fasorok és rétek. A mókusok a park fái között élnek, és nappal is megfigyelhetők.", safetyNote: "Maradj a park sétányain, és gyerekként mindig felnőttel fedezz fel!", stages: [{ latitude: 47.51559, longitude: 19.07861, name: "Városliget – első nyomállomás" }, { latitude: 47.51669, longitude: 19.07921, name: "Városliget fasor – második nyomállomás" }] }
+        ];
+        state.places = fallback
+          .map(function (place) {
+            return window.VadlesoSpots.normalizePlace
+              ? window.VadlesoSpots.normalizePlace(place)
+              : place;
+          })
+          .filter(function (place) { return place && place.journeyReady; });
+      }
       state.placesLoaded = true;
     } catch (error) {
       if (list) list.innerHTML = "<p>A helyszínek most nem tölthetők be. Frissítsd az oldalt!</p>";
