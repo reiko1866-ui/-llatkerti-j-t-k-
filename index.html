@@ -183,6 +183,32 @@
       </nav>
     </div>
 
+    <!-- TÉLI ALSÓ SÁV (2026-12-09, tulajdonosi kérés): a főmenü
+         alján egy festett, pergamen stílusú sáv — benne a
+         karácsonyfa (csak karácsonyi hangulatban látszik) és
+         mellette a Család kártya. Nem különálló sötét gomb, mint
+         a korábbi hibás verzió, hanem a sáv része. A Család
+         kártya ugyanoda visz, mint a Játékosprofil "Család"
+         kártyája (family nézet) — nem duplikálja a funkciót.
+         A fenyőfára koppintva száncsengő csilingel. -->
+    <div id="winter-strip" class="winter-strip">
+      <button type="button" id="winter-tree" class="winter-tree hidden"
+        aria-label="Karácsonyfa — koppints rá, száncsengő csilingel!">
+        <span class="winter-tree-emoji" aria-hidden="true">🎄</span>
+        <span id="winter-ornaments" class="winter-ornaments" aria-hidden="true"></span>
+        <span class="winter-tree-caption"><span id="winter-tree-count">🎄 Karácsonyfa</span><small>Koppints a fára — csilingel! 🔔</small></span>
+      </button>
+      <button type="button" class="menu-card winter-family-card"
+        data-view="family" aria-label="Család — játék anyával, apával, barátokkal">
+        <span class="winter-family-emoji" aria-hidden="true">👨‍👩‍👧</span>
+        <span class="winter-family-copy">
+          <strong>Család</strong>
+          <small>💛 Szeretnél anyával, apával együtt játszani? Vagy a barátaiddal?</small>
+        </span>
+        <span class="winter-family-arrow" aria-hidden="true">›</span>
+      </button>
+    </div>
+
   </div>
 </section>
 
@@ -521,7 +547,7 @@
   <!-- KARÁCSONYI HANGULAT (2026-12-09, ideiglenes): havazás,
        karácsonyi szalag, téli kaland. Decemberben automatikus,
        januárban eltűnik, a Beállításokban kikapcsolható. -->
-  <script src="js/christmas.js?v=20261209-karacsony3"></script>
+  <script src="js/christmas.js?v=20261209-teli1"></script>
 
 <script id="vadleso-etalon-profile">
 (function () {

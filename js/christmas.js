@@ -261,10 +261,9 @@
     snowLayer = null;
   }
 
-  /* ---------- Karácsonyi fényfüzér + karácsonyfa dísz ---------- */
+  /* ---------- Karácsonyi fényfüzér ---------- */
 
   var lightsEl = null;
-  var treeEl = null;
 
   function startDecor() {
     stopDecor();
@@ -281,21 +280,14 @@
     }
     document.body.appendChild(lights);
     lightsEl = lights;
-    // Karácsonyfa a képernyő sarkában — csak dísz, nem takar gombot.
-    var tree = document.createElement("div");
-    tree.id = "christmas-tree";
-    tree.setAttribute("aria-hidden", "true");
-    tree.innerHTML = '<span class="christmas-tree-emoji">🎄</span>' +
-      '<span class="christmas-tree-text">Boldog karácsonyt!</span>';
-    document.body.appendChild(tree);
-    treeEl = tree;
+    // A sarokban lévő külön karácsonyfa-dísz megszűnt (2026-12-09):
+    // mostantól a főmenü alján van egy IGAZI, interaktív
+    // karácsonyfa a téli sávban — két fa felesleges lenne.
   }
 
   function stopDecor() {
     if (lightsEl && lightsEl.parentNode) lightsEl.parentNode.removeChild(lightsEl);
     lightsEl = null;
-    if (treeEl && treeEl.parentNode) treeEl.parentNode.removeChild(treeEl);
-    treeEl = null;
   }
 
   /* ---------- Karácsonyi szalag a főképernyő tetején ---------- */
@@ -388,6 +380,281 @@
     if (card && card.parentNode) card.parentNode.removeChild(card);
   }
 
+  /* ============================================================
+     TÉLI ALSÓ SÁV — FENYŐFA, DÍSZEK, SZÁNCSENGŐ (2026-12-09)
+     A tulajdonos kérte, pontosan így:
+     - A főmenü alján egy fenyőfa (téli sáv, index.html).
+       Minden nap egy dísz kerül rá: december 1-jén 1 dísz,
+       december 2-án 2, stb., max. 24-ig. A naptári nap adja a
+       díszek számát; a localStorage-ben (vadlesoTreeDays)
+       nyilvántartjuk, melyik decemberi napon járt már a
+       játékos — az aznapi dísz arany fénnyel "gyűjtött".
+       Decemberen kívül, kézzel bekapcsolt karácsonyi
+       hangulatban mind a 24 dísz rajta van.
+     - Ha a játékos rányom a fára, SZÁNCSENGŐ csilingel:
+       "Sleigh bells.wav", The Midnite Wolf, CC0 (közkincs),
+       Wikimedia Commonsról letöltve, Ogg Vorbisra tömörítve
+       (1,3 MB -> 98 KB, 9,8 mp).
+       assets/audio/christmas-sleigh-bells.ogg
+     - A fa csak karácsonyi hangulatban látszik; a mellette
+       lévő Család kártya mindig ott van a sávban.
+     ============================================================ */
+
+  var TREE_DAYS_KEY = "vadlesoTreeDays";
+  var ORNAMENT_COLORS = ["#ff5b5b", "#ffd34d", "#6db3ff", "#ff9de2", "#7ddb7d", "#ffb347"];
+  // 24 dísz helye a fán (háromszög alakban, %):
+  var ORNAMENT_SPOTS = [
+    [50, 7],
+    [40, 17], [60, 17],
+    [32, 28], [50, 28], [68, 28],
+    [26, 40], [44, 40], [56, 40], [74, 40],
+    [20, 52], [36, 52], [50, 52], [64, 52], [80, 52],
+    [16, 64], [30, 64], [44, 64], [58, 64], [72, 64], [84, 64],
+    [28, 78], [50, 78], [72, 78]
+  ];
+  var bellAudio = null;
+
+  function treeDayKey(date) {
+    return date.getFullYear() + "-" +
+      String(date.getMonth() + 1).padStart(2, "0") + "-" +
+      String(date.getDate()).padStart(2, "0");
+  }
+
+  function recordTreeDay() {
+    try {
+      var now = new Date();
+      if (now.getMonth() !== 11) return;
+      var days = JSON.parse(localStorage.getItem(TREE_DAYS_KEY) || "[]");
+      if (!Array.isArray(days)) days = [];
+      var key = treeDayKey(now);
+      if (days.indexOf(key) === -1) {
+        days.push(key);
+        localStorage.setItem(TREE_DAYS_KEY, JSON.stringify(days));
+      }
+    } catch (e) { /* nem blokkol */ }
+  }
+
+  function treeVisitedDays() {
+    try {
+      var days = JSON.parse(localStorage.getItem(TREE_DAYS_KEY) || "[]");
+      if (!Array.isArray(days)) return [];
+      var year = new Date().getFullYear();
+      return days.filter(function (d) { return String(d).indexOf(year + "-12-") === 0; });
+    } catch (e) { return []; }
+  }
+
+  function treeOrnamentCount() {
+    var now = new Date();
+    if (now.getMonth() === 11) return Math.min(now.getDate(), 24);
+    var visited = treeVisitedDays().length;
+    return visited > 0 ? visited : 24; // decemberen kívül: teljes fa
+  }
+
+  function updateTree() {
+    var tree = document.getElementById("winter-tree");
+    var layer = document.getElementById("winter-ornaments");
+    var countEl = document.getElementById("winter-tree-count");
+    if (!tree || !layer) return;
+    if (!isActive()) { tree.classList.add("hidden"); return; }
+    tree.classList.remove("hidden");
+    recordTreeDay();
+    var visited = treeVisitedDays();
+    var count = treeOrnamentCount();
+    layer.replaceChildren();
+    for (var i = 0; i < count; i++) {
+      var spot = ORNAMENT_SPOTS[i % ORNAMENT_SPOTS.length];
+      var dot = document.createElement("span");
+      dot.className = "winter-ornament";
+      dot.style.left = spot[0] + "%";
+      dot.style.top = spot[1] + "%";
+      dot.style.background = ORNAMENT_COLORS[i % ORNAMENT_COLORS.length];
+      // Az aznapi dísz arany fénnyel "gyűjtött", ha a játékos
+      // aznap már járt a játékban.
+      var day = i + 1;
+      var key = new Date().getFullYear() + "-12-" + String(day).padStart(2, "0");
+      if (visited.indexOf(key) !== -1) dot.classList.add("collected");
+      dot.title = "dec. " + day + ".";
+      layer.appendChild(dot);
+    }
+    if (countEl) countEl.textContent = "🎄 Karácsonyfa · " + count + " / 24 dísz";
+  }
+
+  function ringSleighBell() {
+    if (!soundEnabled()) return;
+    try {
+      if (typeof window.Audio !== "function") return;
+      if (!bellAudio) {
+        bellAudio = new Audio("assets/audio/christmas-sleigh-bells.ogg");
+        bellAudio.volume = 0.8;
+        bellAudio.preload = "auto";
+      }
+      bellAudio.currentTime = 0;
+      var p = bellAudio.play();
+      if (p && typeof p.catch === "function") p.catch(function () { /* nem blokkol */ });
+    } catch (e) { /* nem blokkol */ }
+    var tree = document.getElementById("winter-tree");
+    if (tree) {
+      tree.classList.remove("winter-tree-ring");
+      void tree.offsetWidth; // animáció újraindítása
+      tree.classList.add("winter-tree-ring");
+    }
+  }
+
+  function wireTree() {
+    var tree = document.getElementById("winter-tree");
+    if (!tree || tree.dataset.wired) return;
+    tree.dataset.wired = "true";
+    tree.addEventListener("click", ringSleighBell);
+  }
+
+  /* ============================================================
+     HÓ A FŐMENÜ KÁRTYÁIN — LESEPERHETŐ, CSAK SÖPRÉSSEL
+     (2026-12-09, tulajdonosi pontosítás)
+     - A hó a 6 festett menükártya tetején ül (a hotspotok
+       %-os helyzete alapján), fehér foltok formájában.
+     - KOPPINTÁS önmagában SEMMIT nem csinál a hóval.
+     - SÖPRÉS (touch swipe / egérhúzás a kártyán): minden
+       seprő mozdulat csak EGY réteget vesz le. A hónak 4
+       rétege / fokozata van: 4 seprés kell, mire egy kártya
+       teljesen hómentes lesz. A hó fokozatosan vékonyodik,
+       ritkul — ez látszik is (átlátszóság lépésenként).
+     - A hó réteg nem kattintható (pointer-events: none):
+       a kártyák alatta MINDIG kattinthatók maradnak.
+     - A hó 3 perc múlva, illetve a következő belépéskor
+       újra megjelenik (az állapot csak memóriában él,
+       nem mentődik el).
+     ============================================================ */
+
+  var SNOW_LEVELS = 4; // 4 seprés kell egy kártya letakarításához
+  var SNOW_RESTORE_MS = 3 * 60 * 1000; // 3 perc múlva újra havazik
+  var SNOW_CARDS = [
+    { id: "explore", left: 3, top: 19, width: 46, height: 23 },
+    { id: "map", left: 51, top: 19, width: 46, height: 23 },
+    { id: "encyclopedia", left: 3, top: 43, width: 46, height: 22 },
+    { id: "collection", left: 51, top: 43, width: 46, height: 22 },
+    { id: "player-card", left: 3, top: 66, width: 46, height: 22 },
+    { id: "my-experiences", left: 51, top: 66, width: 46, height: 22 }
+  ];
+
+  var cardSnowLayer = null;
+  var cardSnowLevels = {}; // kártya id -> megmaradt rétegek (4..0)
+  var cardSnowRestoreTimer = null;
+  var swipeState = null; // egy folyamatban lévő húzás állapota
+
+  function buildCardSnow() {
+    removeCardSnow();
+    var wrap = document.querySelector(".etalon-image-wrap");
+    if (!wrap) return;
+    var layer = document.createElement("div");
+    layer.id = "winter-card-snow";
+    layer.setAttribute("aria-hidden", "true");
+    SNOW_CARDS.forEach(function (card) {
+      cardSnowLevels[card.id] = SNOW_LEVELS;
+      var patch = document.createElement("div");
+      patch.className = "winter-snow-patch winter-snow-level-4";
+      patch.dataset.card = card.id;
+      patch.style.left = card.left + "%";
+      patch.style.top = card.top + "%";
+      patch.style.width = card.width + "%";
+      patch.style.height = card.height + "%";
+      // Pár hópehely-jel a folton, hogy "hó" legyen, ne sima fehér sáv.
+      for (var i = 0; i < 3; i++) {
+        var flake = document.createElement("span");
+        flake.className = "winter-snow-flake";
+        flake.textContent = "❄";
+        flake.style.left = (12 + i * 32) + "%";
+        flake.style.top = (10 + (i % 2) * 38) + "%";
+        patch.appendChild(flake);
+      }
+      layer.appendChild(patch);
+    });
+    wrap.appendChild(layer);
+    cardSnowLayer = layer;
+    wireSnowSwipe(wrap);
+  }
+
+  function removeCardSnow() {
+    if (cardSnowLayer && cardSnowLayer.parentNode) {
+      cardSnowLayer.parentNode.removeChild(cardSnowLayer);
+    }
+    cardSnowLayer = null;
+    cardSnowLevels = {};
+    if (cardSnowRestoreTimer) { clearTimeout(cardSnowRestoreTimer); cardSnowRestoreTimer = null; }
+  }
+
+  function cardAtPoint(wrap, clientX, clientY) {
+    var rect = wrap.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    var x = (clientX - rect.left) / rect.width * 100;
+    var y = (clientY - rect.top) / rect.height * 100;
+    for (var i = 0; i < SNOW_CARDS.length; i++) {
+      var c = SNOW_CARDS[i];
+      if (x >= c.left && x <= c.left + c.width && y >= c.top && y <= c.top + c.height) return c.id;
+    }
+    return null;
+  }
+
+  function sweepSnowCard(cardId) {
+    if (!(cardId in cardSnowLevels)) return;
+    if (cardSnowLevels[cardId] <= 0) return;
+    cardSnowLevels[cardId]--;
+    var patch = cardSnowLayer && cardSnowLayer.querySelector('[data-card="' + cardId + '"]');
+    if (patch) {
+      patch.classList.remove("winter-snow-level-4", "winter-snow-level-3",
+        "winter-snow-level-2", "winter-snow-level-1");
+      patch.classList.add("winter-snow-level-" + cardSnowLevels[cardId]);
+    }
+    // 3 perc múlva a hó mindenhová visszakerül.
+    if (cardSnowRestoreTimer) clearTimeout(cardSnowRestoreTimer);
+    cardSnowRestoreTimer = setTimeout(function () {
+      if (!cardSnowLayer) return;
+      SNOW_CARDS.forEach(function (c) {
+        cardSnowLevels[c.id] = SNOW_LEVELS;
+        var p = cardSnowLayer.querySelector('[data-card="' + c.id + '"]');
+        if (p) {
+          p.classList.remove("winter-snow-level-3", "winter-snow-level-2",
+            "winter-snow-level-1", "winter-snow-level-0");
+          p.classList.add("winter-snow-level-4");
+        }
+      });
+    }, SNOW_RESTORE_MS);
+  }
+
+  function wireSnowSwipe(wrap) {
+    if (!wrap || wrap.dataset.snowWired) return;
+    wrap.dataset.snowWired = "true";
+    // touch-action: a böngésző ne vegye el a húzást görgetésnek
+    // a képen — a seprést mi kezeljük.
+    wrap.style.touchAction = "pan-y";
+    wrap.addEventListener("pointerdown", function (e) {
+      swipeState = {
+        startX: e.clientX, startY: e.clientY,
+        moved: false, sweptCards: {}
+      };
+    });
+    wrap.addEventListener("pointermove", function (e) {
+      if (!swipeState) return;
+      var dx = e.clientX - swipeState.startX;
+      var dy = e.clientY - swipeState.startY;
+      // Csak akkor számít seprésnek, ha tényleg HÚZTA az ujját /
+      // az egeret (legalább 24 px) — egy koppintás nem mozdul
+      // ennyit, ezért az nem csinál semmit a hóval.
+      if (Math.sqrt(dx * dx + dy * dy) < 24) return;
+      swipeState.moved = true;
+      var cardId = cardAtPoint(wrap, e.clientX, e.clientY);
+      // Egy húzáson belül egy kártyáról csak egy réteg jön le —
+      // ahhoz, hogy mind a 4 réteg lejöjjön, 4 külön seprés kell.
+      if (cardId && !swipeState.sweptCards[cardId]) {
+        swipeState.sweptCards[cardId] = true;
+        sweepSnowCard(cardId);
+      }
+    });
+    function endSwipe() { swipeState = null; }
+    wrap.addEventListener("pointerup", endSwipe);
+    wrap.addEventListener("pointercancel", endSwipe);
+    wrap.addEventListener("pointerleave", endSwipe);
+  }
+
   /* ---------- Beállítások-kapcsolók ---------- */
 
   function syncToggle() {
@@ -429,6 +696,9 @@
       showBanner();
       ensureExploreCard();
       startMusic();
+      wireTree();
+      updateTree();
+      buildCardSnow();
     } else {
       musicPausedByAdventure = false;
       stopMusic();
@@ -436,6 +706,9 @@
       stopDecor();
       hideBanner();
       removeExploreCard();
+      removeCardSnow();
+      var tree = document.getElementById("winter-tree");
+      if (tree) tree.classList.add("hidden");
     }
     syncToggle();
   }
@@ -503,6 +776,8 @@
     pauseMusic: pauseMusic,
     resumeMusic: resumeMusic,
     setMusicEnabled: setMusicEnabled,
+    updateTree: updateTree,
+    ringSleighBell: ringSleighBell,
     isMusicPlaying: function () { return musicPlaying; }
   };
 

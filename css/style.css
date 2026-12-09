@@ -3920,3 +3920,184 @@ body.christmas-mode .etalon-image-wrap {
   height: 110px;
   font-size: 44px;
 }
+
+/* ============================================================
+   TÉLI ALSÓ SÁV — FENYŐFA + CSALÁD KÁRTYA (2026-12-09)
+   A tulajdonos kérte: a főmenü alján legyen egy fenyőfa
+   (minden nap egy dísz kerül rá) és mellette a Család kártya.
+   A sáv a játék pergamen stílusában készült — nem különálló
+   sötét gomb, mint a korábbi hibás verzió. A fa csak
+   karácsonyi hangulatban látszik (decemberben automatikusan,
+   januárban eltűnik); a Család kártya mindig ott van.
+   ============================================================ */
+
+#home-view .winter-strip {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 12px 13px 16px;
+  box-sizing: border-box;
+  line-height: 1.4;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(116, 91, 42, .22), transparent 70%),
+    linear-gradient(180deg, #151d10, #101407 72%);
+}
+
+/* A fenyőfa: gomb, rákoppintva száncsengő csilingel. */
+#home-view .winter-tree {
+  position: relative;
+  flex: 0 0 132px;
+  min-height: 132px;
+  padding: 6px 4px 8px;
+  box-sizing: border-box;
+  background: linear-gradient(145deg, #244b32, #163522);
+  border: 2px solid #d5aa59;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+}
+#home-view .winter-tree .winter-tree-emoji {
+  display: block;
+  font-size: 64px;
+  line-height: 1.15;
+}
+#home-view .winter-tree .winter-tree-caption {
+  display: block;
+  margin-top: 2px;
+  color: #ffe4a0;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.3;
+}
+#home-view .winter-tree .winter-tree-caption small {
+  display: block;
+  color: #fff4d5;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: normal;
+  opacity: .9;
+}
+/* A díszek a fa fölött, háromszög alakban. */
+#home-view .winter-ornaments {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 84px;
+  height: 84px;
+  margin-left: -42px;
+  pointer-events: none;
+}
+#home-view .winter-ornament {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px 1px rgba(255, 255, 255, .5);
+}
+/* Az aznapi, "begyűjtött" dísz arany fénnyel világít. */
+#home-view .winter-ornament.collected {
+  box-shadow: 0 0 10px 3px rgba(255, 215, 90, .95);
+  outline: 2px solid #ffe9b0;
+}
+/* Csilingeléskor a fa megremeg egy kicsit. */
+#home-view .winter-tree.winter-tree-ring {
+  animation: winter-tree-shake .45s ease-in-out;
+}
+@keyframes winter-tree-shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2deg); }
+  75% { transform: rotate(-1deg); }
+}
+
+/* A Család kártya a sávban — ugyanaz a stílus, mint a főmenü
+   alatti extra kártyáké (pergamen, arany szegély). */
+#home-view .winter-family-card {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  box-sizing: border-box;
+  text-align: left;
+  background: linear-gradient(145deg, #f2e7c8, #e8dcc3);
+  color: #3a2a18;
+  border: 2px solid #d5aa59;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1.4;
+}
+#home-view .winter-family-card:active { transform: scale(.98); }
+#home-view .winter-family-emoji { flex: 0 0 auto; font-size: 30px; }
+#home-view .winter-family-copy { flex: 1 1 auto; min-width: 0; }
+#home-view .winter-family-copy strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  color: #4a2f14;
+}
+#home-view .winter-family-copy small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #3a2a18;
+}
+#home-view .winter-family-arrow {
+  flex: 0 0 22px;
+  font-size: 24px;
+  color: #8a6a2f;
+}
+
+/* ============================================================
+   HÓ A FŐMENÜ KÁRTYÁIN — LESEPERHETŐ (2026-12-09)
+   A hó réteg a festett menükép 6 kártyájának tetején ül.
+   pointer-events: none — a kártyák alatta MINDIG kattinthatók.
+   A hónak 4 fokozata van: minden seprő mozdulat egy réteget
+   vesz le, a hó fokozatosan vékonyodik (átlátszóság lépésenként).
+   Koppintás önmagában semmit nem csinál a hóval — csak a
+   húzás / söprés számít (a logika a js/christmas.js-ben van).
+   ============================================================ */
+
+#game-screen .etalon-image-wrap #winter-card-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+#game-screen .etalon-image-wrap .winter-snow-patch {
+  position: absolute;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse 42% 34% at 18% 0%, rgba(255, 255, 255, .98) 0 60%, transparent 72%),
+    radial-gradient(ellipse 48% 30% at 62% 4%, rgba(255, 255, 255, .95) 0 60%, transparent 74%),
+    radial-gradient(ellipse 36% 42% at 88% 22%, rgba(255, 255, 255, .9) 0 55%, transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .55) 42%, rgba(255, 255, 255, 0) 78%);
+  transition: opacity .35s ease;
+}
+#game-screen .etalon-image-wrap .winter-snow-patch .winter-snow-flake {
+  position: absolute;
+  color: #fff;
+  font-size: 15px;
+  text-shadow: 0 0 4px rgba(255, 255, 255, .9);
+}
+#game-screen .etalon-image-wrap .winter-snow-patch.winter-snow-level-4 { opacity: .96; }
+#game-screen .etalon-image-wrap .winter-snow-patch.winter-snow-level-3 { opacity: .72; }
+#game-screen .etalon-image-wrap .winter-snow-patch.winter-snow-level-2 { opacity: .48; }
+#game-screen .etalon-image-wrap .winter-snow-patch.winter-snow-level-1 { opacity: .22; }
+#game-screen .etalon-image-wrap .winter-snow-patch.winter-snow-level-0 {
+  opacity: 0;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  #game-screen .etalon-image-wrap .winter-snow-patch { transition: none; }
+  #home-view .winter-tree.winter-tree-ring { animation: none; }
+}
