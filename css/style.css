@@ -3742,3 +3742,59 @@ body.christmas-mode .etalon-image-wrap {
 /* Jelvényfal: a zárolt jelvény halványabb — a player-profile.js
    inline stílusai mellé csak a rácsot erősítjük meg. */
 #player-profile-content .family-badge-wall { gap: 10px; }
+
+/* ============================================================
+   ÚJ MINI-JÁTÉKOK (2026-12-09): árnyékjáték, párosítás,
+   számold meg, melyik hiányzik? — 9 játék a kalandban.
+   ============================================================ */
+
+/* Árnyékjáték: a valódi fotóból CSS filterrel készült sziluett.
+   A fekete alak a fotó körvonala — nem rajzolt kép. */
+#explore-view .adventure-shadow-wrap {
+  margin: 12px auto;
+  max-width: 320px;
+  padding: 12px;
+  background: linear-gradient(145deg, #fdf6d8, #f2e3b3);
+  border: 3px solid #d5aa59;
+  border-radius: 14px;
+  text-align: center;
+}
+#explore-view .adventure-shadow-img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: center 30%;
+  filter: brightness(0);
+  border-radius: 8px;
+}
+
+/* Számold meg!: a megszámolandó fotók rácsban. */
+#explore-view .adventure-count-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+#explore-view .adventure-count-img {
+  display: block;
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  object-position: center 30%;
+  border: 3px solid #d5aa59;
+  border-radius: 14px;
+}
+
+/* Melyik hiányzik?: az elrejtett kártya helyén kérdőjel. */
+#explore-view .adventure-missing-card.adventure-missing-hidden {
+  background: linear-gradient(145deg, #3a3a3a, #222);
+  border-style: dashed;
+}
+#explore-view .adventure-missing-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 110px;
+  font-size: 44px;
+}
