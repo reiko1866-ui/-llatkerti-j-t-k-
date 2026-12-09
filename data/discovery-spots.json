@@ -306,6 +306,12 @@
       "type": "historic_site",
       "habitat": "grassland",
       "speciesId": "roe-deer",
+      "speciesOptions": [
+        { "id": "roe-deer", "weight": 4 },
+        { "id": "red-fox", "weight": 3 },
+        { "id": "red-squirrel", "weight": 2 },
+        { "id": "rana-dalmatina", "weight": 1 }
+      ],
       "description": "A Mánya-réten 1705-ben II. Rákóczi Ferenc beszédet mondott katonáinak. Az emlékoszlop a rét szélén áll, körülötte nyílt, füves terület.",
       "safetyNote": "Csak jelölt ösvényeken és sétányokon közlekedj, és gyerekként mindig felnőttel menj kirándulni!",
       "stages": [
@@ -330,6 +336,12 @@
       "type": "castle",
       "habitat": "urban",
       "speciesId": "red-squirrel",
+      "speciesOptions": [
+        { "id": "red-squirrel", "weight": 4 },
+        { "id": "roe-deer", "weight": 3 },
+        { "id": "red-fox", "weight": 2 },
+        { "id": "rana-dalmatina", "weight": 1 }
+      ],
       "description": "A Teleki-kastély 1847-ben épült, Hild József tervei szerint, és egy szép angolpark öleli körül. A park fái között mókusok élnek.",
       "safetyNote": "Csak jelölt ösvényeken és sétányokon közlekedj, és gyerekként mindig felnőttel menj kirándulni!",
       "stages": [
@@ -3835,6 +3847,12 @@
       "name": "Gyömrői fürdőtó",
       "safetyNote": "A vízparton óvatosan közlekedj, ne menj be a nádasba, és gyerekként mindig felnőttel menj!",
       "speciesId": "rana-dalmatina",
+      "speciesOptions": [
+        { "id": "rana-dalmatina", "weight": 5 },
+        { "id": "roe-deer", "weight": 2 },
+        { "id": "red-fox", "weight": 2 },
+        { "id": "red-squirrel", "weight": 1 }
+      ],
       "stages": [
         {
           "latitude": 47.43528,
@@ -15018,6 +15036,12 @@
       "type": "lake",
       "habitat": "wetland",
       "speciesId": "rana-dalmatina",
+      "speciesOptions": [
+        { "id": "rana-dalmatina", "weight": 5 },
+        { "id": "roe-deer", "weight": 2 },
+        { "id": "red-squirrel", "weight": 2 },
+        { "id": "red-fox", "weight": 1 }
+      ],
       "description": "A Tőzeges-tó Gyömrő természetes tava, nádas parttal és tanösvénnyel. Békák és vízimadarak élnek itt.",
       "safetyNote": "Csak jelölt ösvényeken és sétányokon közlekedj, és gyerekként mindig felnőttel menj kirándulni!",
       "stages": [
@@ -15042,6 +15066,12 @@
       "type": "lake",
       "habitat": "wetland",
       "speciesId": "rana-dalmatina",
+      "speciesOptions": [
+        { "id": "rana-dalmatina", "weight": 4 },
+        { "id": "roe-deer", "weight": 3 },
+        { "id": "red-squirrel", "weight": 2 },
+        { "id": "red-fox", "weight": 1 }
+      ],
       "description": "A gyömrői Tófürdő 1926 óta működő strandfürdő, fákkal és zöld környezettel a tó partján.",
       "safetyNote": "Csak jelölt ösvényeken és sétányokon közlekedj, és gyerekként mindig felnőttel menj kirándulni!",
       "stages": [
@@ -15066,6 +15096,12 @@
       "type": "historic_site",
       "habitat": "urban",
       "speciesId": "red-squirrel",
+      "speciesOptions": [
+        { "id": "red-squirrel", "weight": 4 },
+        { "id": "roe-deer", "weight": 3 },
+        { "id": "red-fox", "weight": 2 },
+        { "id": "rana-dalmatina", "weight": 1 }
+      ],
       "description": "Az artézi kút 1926 óta ad hideg vizet Gyömrőn, a városi sétaútvonal egyik állomása.",
       "safetyNote": "Csak jelölt ösvényeken és sétányokon közlekedj, és gyerekként mindig felnőttel menj kirándulni!",
       "stages": [
@@ -15090,6 +15126,12 @@
       "type": "historic_site",
       "habitat": "urban",
       "speciesId": "red-squirrel",
+      "speciesOptions": [
+        { "id": "red-squirrel", "weight": 4 },
+        { "id": "roe-deer", "weight": 3 },
+        { "id": "red-fox", "weight": 2 },
+        { "id": "rana-dalmatina", "weight": 1 }
+      ],
       "description": "A gyömrői Tájház a régi falusi életet mutatja be, a Teleki-kastély közelében.",
       "safetyNote": "Csak jelölt ösvényeken és sétányokon közlekedj, és gyerekként mindig felnőttel menj kirándulni!",
       "stages": [

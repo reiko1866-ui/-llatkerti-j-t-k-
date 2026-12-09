@@ -1933,7 +1933,18 @@ window.VadlesoJourney = {
   },
 
   start(place) {
-    const error = this.getStartError(place);
+    // ÁLLATVÁLASZTÁS (2026-12-09): ha a felfedezés közvetlenül a
+    // térképről indul (nem a történet-kalandból), itt is a napi
+    // sorsolás dönt — ugyanazt adja, mint a történet, mert a
+    // sorsolás naponta rögzített (hely + dátum).
+    var runPlace = place;
+    if (window.VadlesoSpots && typeof window.VadlesoSpots.pickSpecies === "function") {
+      var picked = window.VadlesoSpots.pickSpecies(place);
+      if (picked && picked !== place.speciesId) {
+        runPlace = Object.assign({}, place, { speciesId: picked });
+      }
+    }
+    const error = this.getStartError(runPlace);
 
     if (error) {
       this.active = null;
@@ -1941,12 +1952,12 @@ window.VadlesoJourney = {
       return false;
     }
 
-    const speciesId = place.speciesId;
+    const speciesId = runPlace.speciesId;
     const tasks = this.tasks[speciesId];
-    const stages = place.stages;
+    const stages = runPlace.stages;
 
     this.active = {
-      place,
+      place: runPlace,
       speciesId,
       tasks,
       stages,
@@ -1980,6 +1991,28 @@ window.VadlesoJourney = {
         ? "Első nyom – oldd meg a feladatot!"
         : "Második nyom – keresd meg a következő GPS-pontot!";
     panel.appendChild(distance);
+
+    // TÓPARTI TÁRSAK (2026-12-09): tóparti helyen az első
+    // nyomállomáson megmutatjuk a víz körül élő társakat is —
+    // récét, halakat, vízimadarakat a lexikonból, fotóval.
+    if (journey.stage === 0) {
+      var neighbours = window.VadlesoSpots &&
+        typeof window.VadlesoSpots.waterNeighbours === "function"
+        ? window.VadlesoSpots.waterNeighbours(journey.place) : [];
+      if (neighbours.length) {
+        var nBox = document.createElement("div");
+        nBox.style.cssText = "margin:12px 0;padding:12px;border:2px solid #7fb0c9;border-radius:14px;background:#e8f2f7;color:#23404f;text-align:left;";
+        var nHtml = "<strong>💧 Tóparti társak — nézz körül, kik élnek még itt!</strong>";
+        neighbours.forEach(function (n) {
+          nHtml += '<div style="display:flex;gap:10px;align-items:center;margin-top:10px;">' +
+            '<img src="' + n.photo + '" alt="' + n.name + '" style="width:64px;height:64px;object-fit:cover;border-radius:10px;flex:0 0 auto;">' +
+            '<span><strong>' + n.name + '</strong><br><small>' + n.fact + '</small></span></div>';
+        });
+        nHtml += "<small>Őket csak megfigyeljük — nem zavarjuk meg, és nem etetjük őket.</small>";
+        nBox.innerHTML = nHtml;
+        panel.appendChild(nBox);
+      }
+    }
 
     const current = window.VadlesoCurrentPosition;
     const positionIsUsable = current &&
@@ -2339,7 +2372,11 @@ window.VadlesoJourney = {
    * A végső kvíz helyes válasza után, a mentés ELŐTT fut. Csak sikeres
    * kirakás után hívódik meg az onSolved() — az állat adatlapja
    * (mentés + jutalom) addig nem jelenhet meg.
-   * 3×3-as csereberés kirakó: két darabra koppintva felcserélődnek.
+   * 3×3-as HÚZÓS kirakó (2026-12-09): a darabot húzni kell a
+   * helyére (touch + egér, pointer events). Csak akkor ragad be,
+   * ha a megfelelő hely közelébe húzzák; rossz helyre húzva
+   * visszacsúszik a kiinduló helyére. Húzás közben a darab
+   * megnő és kiemelkedik.
    * Fotó módban a faj valós fotójából darabol; ha a fotó nem tölthető
    * be, emoji módban játszik (a helyes sorrend ilyenkor is látszik).
    */
@@ -2359,7 +2396,8 @@ window.VadlesoJourney = {
 
     const instruction = document.createElement("p");
     instruction.textContent =
-      "Rakd össze a képet! Koppints két darabra, hogy felcseréld őket. " +
+      "Rakd össze a képet! Húzd a darabokat a helyükre — fogd meg, " +
+      "és húzd oda, ahová illik. Ha rossz helyre húzod, visszacsúszik. " +
       "Csak a kész kirakó után kerül be az állat a gyűjteményedbe.";
     panel.appendChild(instruction);
 
@@ -2369,7 +2407,6 @@ window.VadlesoJourney = {
 
     const photoUrl = this.puzzlePhotos[journey.speciesId] || null;
     let order = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-    let selected = null;
     let solved = false;
 
     const grid = document.createElement("div");
@@ -2393,16 +2430,18 @@ window.VadlesoJourney = {
 
     const render = (usePhoto) => {
       grid.replaceChildren();
-      selected = null;
 
       order.forEach((value, position) => {
         const tile = document.createElement("button");
         tile.type = "button";
+        tile.className = "discovery-puzzle-tile";
+        tile.draggable = false;
         tile.setAttribute("aria-label", "Kirakódarab " + (position + 1));
         tile.style.cssText =
           "aspect-ratio:1/1;padding:0;border:2px solid #8b9b75;" +
-          "border-radius:10px;cursor:pointer;overflow:hidden;" +
-          "font-size:34px;background-color:#e4edda;";
+          "border-radius:10px;cursor:grab;overflow:hidden;" +
+          "font-size:34px;background-color:#e4edda;" +
+          "touch-action:none;user-select:none;-webkit-user-select:none;";
 
         if (usePhoto) {
           tile.style.backgroundImage = "url(" + photoUrl + ")";
@@ -2413,27 +2452,97 @@ window.VadlesoJourney = {
           tile.textContent = this.puzzleEmojis[value];
         }
 
-        tile.addEventListener("click", () => {
+        // HÚZÓS kirakó: a darab követi az ujjat/egeret, húzás
+        // közben megnő és kiemelkedik. Csak a megfelelő hely
+        // közelébe húzva ragad be (a helyére kerül, a másik darab
+        // pedig az ő régi helyére); rossz helyre húzva
+        // visszacsúszik a kiinduló helyére.
+        let down = false;
+        let startX = 0;
+        let startY = 0;
+        let dragging = false;
+        let justDragged = false;
+
+        tile.addEventListener("pointerdown", (event) => {
           if (solved) return;
+          event.preventDefault();
+          down = true;
+          startX = event.clientX;
+          startY = event.clientY;
+          dragging = false;
+          justDragged = false;
+          try { tile.setPointerCapture(event.pointerId); } catch (e) {}
+        });
 
-          if (selected === null) {
-            selected = position;
-            tile.style.border = "3px solid #e5bd53";
-            tile.style.outline = "2px solid #fff4d5";
+        tile.addEventListener("pointermove", (event) => {
+          if (solved || !down) return;
+          const dx = event.clientX - startX;
+          const dy = event.clientY - startY;
+          if (!dragging && Math.hypot(dx, dy) > 8) {
+            dragging = true;
+            tile.classList.add("dragging");
+          }
+          if (dragging) {
+            tile.style.transform =
+              "translate(" + dx + "px," + dy + "px) scale(1.12)";
+            tile.style.zIndex = "10";
+          }
+        });
+
+        const revertTile = () => {
+          tile.classList.remove("dragging");
+          tile.style.zIndex = "";
+          tile.style.transition = "transform .18s ease";
+          tile.style.transform = "";
+          setTimeout(() => render(usePhoto), 180);
+        };
+
+        tile.addEventListener("pointerup", (event) => {
+          if (!down) return;
+          down = false;
+          if (!dragging) {
+            feedback.textContent =
+              "Húzd a darabot a helyére! 👆 Fogd meg, és húzd oda, ahová illik.";
+            return;
+          }
+          justDragged = true;
+          setTimeout(() => { justDragged = false; }, 100);
+          tile.classList.remove("dragging");
+          tile.style.zIndex = "";
+
+          // Célhely: melyik rácsmező középpontjához van legközelebb
+          // az ujj/egér — csak fél darabnyi távolságon belül számít.
+          const tiles = Array.from(grid.children);
+          const size = tile.getBoundingClientRect().width || 100;
+          let target = -1;
+          let best = Infinity;
+          tiles.forEach((other, index) => {
+            const r = other.getBoundingClientRect();
+            const d = Math.hypot(
+              event.clientX - (r.left + r.width / 2),
+              event.clientY - (r.top + r.height / 2)
+            );
+            if (d < best) { best = d; target = index; }
+          });
+          const near = target >= 0 && best < size * 0.6;
+          // Beragad, ha a húzott darab pont oda illik, vagy a
+          // célhelyen lévő darab a húzott darab helyére illik.
+          const snaps =
+            near && (value === target || order[target] === position);
+
+          if (!snaps) {
+            feedback.textContent =
+              "Nem oda illik — próbáld máshová! 🙂";
+            revertTile();
             return;
           }
 
-          if (selected === position) {
-            selected = null;
-            render(usePhoto);
-            return;
-          }
-
-          [order[selected], order[position]] =
-            [order[position], order[selected]];
+          [order[position], order[target]] =
+            [order[target], order[position]];
+          feedback.textContent = "";
           render(usePhoto);
 
-          if (order.every((value, index) => value === index)) {
+          if (order.every((v, index) => v === index)) {
             solved = true;
             feedback.textContent =
               "🎉 Kész a kirakó! Mentjük a felfedezést...";
@@ -2443,6 +2552,21 @@ window.VadlesoJourney = {
             setTimeout(() => {
               if (this.active === journey) onSolved();
             }, 700);
+          }
+        });
+
+        tile.addEventListener("pointercancel", () => {
+          if (!down) return;
+          down = false;
+          dragging = false;
+          revertTile();
+        });
+
+        // Húzás utáni kattintás ne csináljon semmit.
+        tile.addEventListener("click", (event) => {
+          if (justDragged) {
+            event.preventDefault();
+            event.stopPropagation();
           }
         });
 
