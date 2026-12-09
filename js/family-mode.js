@@ -1,6 +1,13 @@
 /**
  * Vadleső — CSALÁDI MÓD / SZÜLŐI CSATLAKOZÁS (NAGY BŐVÍTÉS, 2026-12-09)
  *
+ * DESIGN-JAVÍTÁS (2026-12-09): a főmenü alatti különálló sötét gomb
+ * kivéve — kilógott a festett menükép alól. A belépés most a
+ * Játékosprofil nézetben van, "Család" kártyaként (player-profile.js),
+ * a családi nézet kártyái pedig pergamen stílusúak (style.css).
+ * A funkció változatlan: családi kód, családtagok, együtt játszás
+ * feladat, szülői követés, összefoglaló másolása.
+ *
  * A tulajdonos kérte: a szülők is csatlakozhassanak — mindkét módon:
  *   a) EGYÜTT JÁTSZÁS: szülő + gyerek ugyanabban a kalandban.
  *      A kaland mini-játéka mellett megjelenik egy "Szülői feladat"
@@ -247,6 +254,7 @@
     var animals = readLog("vadlesoAnimals");
 
     var intro = document.createElement("p");
+    intro.className = "family-intro";
     intro.textContent = "A családi módban a szülő együtt játszik a gyerekkel, és követheti a haladását. Minden adat a telefonon marad — sehová nem küldjük el.";
     root.appendChild(intro);
 
@@ -257,7 +265,7 @@
     codeTitle.textContent = "🔐 Családi kód";
     codeCard.appendChild(codeTitle);
     var codeText = document.createElement("p");
-    codeText.innerHTML = "A családi kód: <strong style='font-size:26px;letter-spacing:4px;'>" + getCode() + "</strong>";
+    codeText.innerHTML = "A családi kód: <strong class='family-code'>" + getCode() + "</strong>";
     codeCard.appendChild(codeText);
     var codeNote = document.createElement("p");
     codeNote.textContent = "Csak annak mutasd meg, aki a családhoz tartozik. A kóddal nyílik a szülői nézet ezen az eszközön. Idegen nem tud bejönni.";
@@ -313,6 +321,7 @@
     var members = getMembers();
     members.forEach(function (m, i) {
       var row = document.createElement("p");
+      row.className = "family-member-row";
       row.textContent = (m.avatar || "🧭") + " " + m.name + " — " + (m.role === "szülő" ? "szülő" : "gyerek");
       membersCard.appendChild(row);
     });
@@ -359,11 +368,15 @@
       "🏆 Jelvények: " + ((p.badges || []).length),
       "🧠 Kvízek: " + (stats.quizzes || 0)
     ];
+    var statGrid = document.createElement("div");
+    statGrid.className = "family-stat-grid";
     lines.forEach(function (t) {
-      var row = document.createElement("p");
-      row.textContent = t;
-      dashCard.appendChild(row);
+      var tile = document.createElement("div");
+      tile.className = "family-stat";
+      tile.textContent = t;
+      statGrid.appendChild(tile);
     });
+    dashCard.appendChild(statGrid);
     var places = [];
     obs.forEach(function (o) {
       if (o.place && places.indexOf(o.place) === -1) places.push(o.place);

@@ -3692,44 +3692,124 @@ body.christmas-mode .etalon-image-wrap {
   line-height: 1.45;
 }
 
-/* Családi mód — gomb a főmenü alatt (a 6 kártya érintetlen). */
-.home-family-link { padding: 0 13px; }
-.home-family-button {
-  display: block;
-  width: 100%;
-  padding: 13px;
-  margin: 10px 0 0;
-  border-radius: 12px;
-  border: 1px solid #8da77b;
-  background: linear-gradient(145deg, #2c4a3a, #203b2c);
-  color: #fff4d5;
-  font-size: 16px;
-  font-weight: bold;
+/* ============================================================
+   CSALÁDI MÓD — DESIGN-JAVÍTÁS (2026-12-09)
+   A főmenü alatti különálló sötét gombot kivettük: kilógott a
+   festett 2×3-as menükép alól, mintha nem oda tartozna. A belépés
+   most a Játékosprofil nézetben van, "Család" kártyaként.
+   A családi nézet kártyái pedig pergamen stílusúak lettek —
+   ugyanazok a színek, mint a főmenü pergamen kártyáin:
+   pergamen #e8dcc3, mély erdei zöld, sötétbarna szöveg,
+   réz/arany #d5aa59 keret, Georgia serif címek.
+   ============================================================ */
+
+/* A családi nézet bevezetője: pergamen panel, nem sima szöveg. */
+#family-view .intro,
+#family-content .family-intro {
+  max-width: 520px;
+  margin: 14px auto;
+  padding: 16px 18px;
+  background: linear-gradient(145deg, #f2e7c8, #e8dcc3);
+  color: #3a2a18;
+  border: 2px solid #d5aa59;
+  border-radius: 16px;
+  line-height: 1.55;
   text-align: center;
-  cursor: pointer;
+}
+#family-view h1 {
+  color: #ffe2a8;
+  font-family: Georgia, serif;
 }
 
-/* Családi nézet kártyái. */
-.family-card { margin: 14px 0; }
-.family-card h2 { margin-top: 0; }
+/* Családi nézet kártyái — pergamen, mint a menü kártyái. */
+.family-card {
+  margin: 14px auto;
+  max-width: 520px;
+  padding: 20px;
+  background: linear-gradient(145deg, #f2e7c8, #e8dcc3);
+  color: #3a2a18;
+  border: 2px solid #d5aa59;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+  line-height: 1.55;
+}
+.family-card h2 {
+  margin-top: 0;
+  color: #4a2f14;
+  font-family: Georgia, serif;
+}
+.family-card p { color: #3a2a18; }
+
+/* A családi kód: nagy, ritkított, sötétbarna betűk pergamenen. */
+.family-code {
+  display: inline-block;
+  font-size: 28px;
+  letter-spacing: 5px;
+  font-weight: bold;
+  color: #4a2f14;
+  background: #fbf3d9;
+  border: 2px dashed #b08a3e;
+  border-radius: 10px;
+  padding: 6px 14px;
+}
+
+/* Családtag sorok: vékony arany elválasztóval. */
+.family-member-row {
+  padding: 8px 2px;
+  border-bottom: 1px solid #cbb37a;
+}
+.family-member-row:last-of-type { border-bottom: none; }
+
+/* Szülői követés: kis pergamen csempék, mint a profil statisztikái. */
+.family-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.family-stat {
+  padding: 12px;
+  background: #fbf3d9;
+  border: 1px solid #cbb37a;
+  border-radius: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Őszinte megjegyzés: halvány borostyán pergamenen, sötét szöveg. */
 .family-honest {
   padding: 12px;
   border-radius: 10px;
   background: #f4d8a0;
   color: #263d2d;
+  border: 1px solid #cbb37a;
   line-height: 1.5;
 }
 
-/* Szülői feladat a kaland mini-játéka mellett. */
+/* A családi nézet gombjai pergamen kártyán: arany gomb. */
+.family-card .action-button {
+  background: #d5aa59;
+  color: #3a2a18;
+  border: 1px solid #8a6a2f;
+}
+
+/* Szülői feladat a kaland mini-játéka mellett — szintén pergamen,
+   ne sötétzöld tömb legyen a festett kaland közepén. */
 .family-parent-task {
   margin: 16px 0;
   padding: 16px;
   border-radius: 14px;
-  background: linear-gradient(145deg, #2c4a3a, #1d3325);
-  color: #fff4d5;
-  border: 1px solid #d5aa59;
+  background: linear-gradient(145deg, #f2e7c8, #e8dcc3);
+  color: #3a2a18;
+  border: 2px solid #d5aa59;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
 }
-.family-parent-task h3 { margin: 0 0 8px; }
+.family-parent-task h3 {
+  margin: 0 0 8px;
+  color: #4a2f14;
+  font-family: Georgia, serif;
+}
+.family-parent-task p { color: #3a2a18; }
 .family-question { margin: 12px 0; }
 .family-option {
   display: block;

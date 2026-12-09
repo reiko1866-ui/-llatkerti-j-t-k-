@@ -208,6 +208,26 @@
       "🏅 Jelvényfal — " + earnedCount + " / " + BADGES.length + " jelvényed van",
       badgeContent));
 
+    // CSALÁD (DESIGN-JAVÍTÁS, 2026-12-09): a családi mód belépése
+    // itt van, a profilban — nem a főmenü alatt külön gombként.
+    // A szülői követés ide tartozik: itt van az XP, a jelvényfal
+    // és a haladás. A kártya a profil többi kártyájával azonos
+    // stílusú (makeCard), a gomb a családi nézetbe visz.
+    const familyContent = document.createElement("div");
+    const familyText = document.createElement("p");
+    familyText.textContent = "Szülőknek: együtt játszás a gyerekkel, családi kód, és a haladás követése — minden adat a telefonon marad.";
+    familyText.style.cssText = "margin:0 0 12px;";
+    familyContent.appendChild(familyText);
+    const familyButton = document.createElement("button");
+    familyButton.type = "button";
+    familyButton.textContent = "👨‍👩‍👧 Családi mód megnyitása";
+    familyButton.style.cssText = "width:100%;padding:13px;border:0;border-radius:10px;background:#f4d8a0;color:#263d2d;font-weight:bold;font-size:16px;cursor:pointer;";
+    familyButton.addEventListener("click", function () {
+      if (window.VadlesoShowView) window.VadlesoShowView("family");
+    });
+    familyContent.appendChild(familyButton);
+    root.appendChild(makeCard("👨‍👩‍👧 Család", familyContent));
+
     const habitatContent = document.createElement("div");
     // JAVÍTÁS (2026-12-09, B5): az élőhelyek eddig angol kulcsként
     // jelentek meg ("forest", "meadow") — most magyar néven.

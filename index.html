@@ -12,7 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#173d2b">
   <title>Vadleső</title>
-  <link rel="stylesheet" href="css/style.css?v=20261209-minigames2">
+  <link rel="stylesheet" href="css/style.css?v=20261209-csalad1">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
@@ -89,11 +89,12 @@
          üresen marad, nem hibázik. -->
     <div id="vadleso-weather" class="vadleso-weather" aria-live="polite"></div>
 
-    <!-- CSALÁDI MÓD (NAGY BŐVÍTÉS, 2026-12-09): szülői csatlakozás —
-         a főmenü 6 kártyája érintetlen, ez egy külön kis gomb alatta. -->
-    <div class="home-family-link">
-      <button type="button" class="menu-card home-family-button" data-view="family">👨‍👩‍👧 Családi mód — szülői nézet</button>
-    </div>
+    <!-- CSALÁDI MÓD — DESIGN-JAVÍTÁS (2026-12-09): a főmenü alatti
+         különálló sötét gombot kivettük, mert kilógott a festett
+         menükép alól. A belépés most a Játékosprofil nézetben van,
+         "Család" kártyaként (player-profile.js) — oda tartozik,
+         mert ott van az XP, a jelvényfal és a haladás. A családi
+         nézet (family-view) megmaradt, csak a belépési pont költözött. -->
 
     <div class="etalon-extra-cards">
 
@@ -492,7 +493,7 @@
   <script src="js/map.js?v=20261209-nagy1"></script>
   <script src="js/audio.js?v=20261128-3"></script>
   <script src="js/progression.js?v=20261209-nagy1"></script>
-  <script src="js/player-profile.js?v=20261209-nagy1"></script>
+  <script src="js/player-profile.js?v=20261209-csalad1"></script>
   <script src="js/habitat-world.js?v=20261209-video1"></script>
   <script src="js/trail-test-mode.js?v=20261208-fix1"></script>
   <!-- JAVÍTÁS (H8): a kamera és a 3D róka betöltése. A fox3d.js ES-modul,
@@ -513,7 +514,7 @@
   <script src="js/weather.js?v=20261209-nagy1"></script>
   <!-- CSALÁDI MÓD (NAGY BŐVÍTÉS, 2026-12-09): szülői csatlakozás,
        családi kód, szülői követés — szerver nélkül, helyben. -->
-  <script src="js/family-mode.js?v=20261209-nagy1"></script>
+  <script src="js/family-mode.js?v=20261209-csalad1"></script>
   <!-- KARÁCSONYI HANGULAT (2026-12-09, ideiglenes): havazás,
        karácsonyi szalag, téli kaland. Decemberben automatikus,
        januárban eltűnik, a Beállításokban kikapcsolható. -->
