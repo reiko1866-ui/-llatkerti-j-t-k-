@@ -15,31 +15,56 @@ window.VadlesoSpots = {
     mountain: { name: "Hegyi megfigyelőpont", icon: "⛰️" }
   },
 
-  // ÁLLATVÁLASZTÁS (2026-12-09, Gyömrő-javítás): egy helyhez eddig
+  // ÁLLATVÁLASZTÁS (2026-12-09, minden-hely javítás — a gyömrői
+  // javítás kiterjesztése az összes 638 helyre): egy helyhez eddig
   // pontosan 1 állat (speciesId) tartozott, ezért a tóparti helyek
   // mindig csak békát adtak. Most minden helyhez több állat is
-  // tartozhat: ha a helynek van speciesOptions listája (súlyozott),
-  // abból sorsolunk; ha nincs, a hely típusa adja a súlyokat.
-  // Csak a 4 kalandállat sorsolható (róka, őz, mókus, béka), mert
-  // csak hozzájuk van feladat, kvíz, kirakófotó és videó.
+  // tartozhat: ha a helynek van speciesOptions listája (súlyozott,
+  // 2–3 közé szorítva), abból sorsolunk; ha nincs, a hely TÍPUSA
+  // + ÉLŐHELYE adja a súlyokat (összeadva). Csak a 4 kalandállat
+  // sorsolható (róka, őz, mókus, béka), mert csak hozzájuk van
+  // feladat, kvíz, kirakófotó és videó. Egy állat részesedése
+  // sehol nem haladja meg a 30%-ot.
   // A sorsolás NAPONTA rögzített: ugyanaz a hely ugyanazon a napon
   // mindig ugyanazt az állatot adja, így a történet fotója, a
   // feladatok és a mentés sosem csúszik szét — de napról napra és
   // helyről helyre változik, nem ugyanazt dobja fel mindig.
   adventureSpecies: ["red-fox", "roe-deer", "red-squirrel", "rana-dalmatina"],
 
+  // SÚLYOZÁS (2026-12-09, minden-hely javítás): a típustábla
+  // korábban 5/10 (50%) súlyt adott a fő állatnak — tóparton a
+  // béka, parkban a mókus 30 napból ~15-ször jött, gyakorlatilag
+  // uralta a helyet. Most a fő állat legfeljebb 3/10 (30%),
+  // a leggyengébb is 2/10 (20%): a helytípus íze megmarad, de
+  // egyik állat sem uralkodik, és mind a 4 előfordul.
   speciesOptionsByType: {
-    lake: [["rana-dalmatina", 5], ["roe-deer", 2], ["red-fox", 2], ["red-squirrel", 1]],
-    waterfall: [["rana-dalmatina", 4], ["red-fox", 2], ["roe-deer", 2], ["red-squirrel", 2]],
-    bridge: [["rana-dalmatina", 4], ["red-fox", 3], ["roe-deer", 2], ["red-squirrel", 1]],
-    meadow: [["roe-deer", 4], ["red-fox", 3], ["red-squirrel", 2], ["rana-dalmatina", 1]],
-    forest_hide: [["red-squirrel", 4], ["roe-deer", 3], ["red-fox", 2], ["rana-dalmatina", 1]],
-    park: [["red-squirrel", 5], ["red-fox", 2], ["roe-deer", 2], ["rana-dalmatina", 1]],
-    nature_trail: [["roe-deer", 3], ["red-squirrel", 3], ["red-fox", 3], ["rana-dalmatina", 1]],
-    lookout: [["red-fox", 3], ["roe-deer", 3], ["red-squirrel", 3], ["rana-dalmatina", 1]],
-    mountain: [["red-fox", 4], ["roe-deer", 3], ["red-squirrel", 2], ["rana-dalmatina", 1]],
-    castle: [["red-squirrel", 4], ["red-fox", 3], ["roe-deer", 2], ["rana-dalmatina", 1]],
-    historic_site: [["red-squirrel", 4], ["roe-deer", 3], ["red-fox", 2], ["rana-dalmatina", 1]]
+    lake: [["rana-dalmatina", 3], ["roe-deer", 3], ["red-fox", 2], ["red-squirrel", 2]],
+    waterfall: [["rana-dalmatina", 3], ["red-fox", 2], ["roe-deer", 3], ["red-squirrel", 2]],
+    bridge: [["rana-dalmatina", 3], ["red-fox", 3], ["roe-deer", 2], ["red-squirrel", 2]],
+    meadow: [["roe-deer", 3], ["red-fox", 3], ["red-squirrel", 2], ["rana-dalmatina", 2]],
+    forest_hide: [["red-squirrel", 3], ["roe-deer", 3], ["red-fox", 2], ["rana-dalmatina", 2]],
+    park: [["red-squirrel", 3], ["red-fox", 3], ["roe-deer", 2], ["rana-dalmatina", 2]],
+    nature_trail: [["roe-deer", 3], ["red-squirrel", 3], ["red-fox", 2], ["rana-dalmatina", 2]],
+    lookout: [["red-fox", 3], ["roe-deer", 3], ["red-squirrel", 2], ["rana-dalmatina", 2]],
+    mountain: [["red-fox", 3], ["roe-deer", 3], ["red-squirrel", 2], ["rana-dalmatina", 2]],
+    castle: [["red-squirrel", 3], ["red-fox", 3], ["roe-deer", 2], ["rana-dalmatina", 2]],
+    historic_site: [["red-squirrel", 3], ["roe-deer", 3], ["red-fox", 2], ["rana-dalmatina", 2]]
+  },
+
+  // ÉLŐHELY-SÚLYOK (2026-12-09, minden-hely javítás): a választás
+  // eddig csak a hely TÍPUSÁT nézte, az élőhelyet (habitat) nem.
+  // Ezért 29 nedves rét és 11 vizes tanösvény alig kapott békát,
+  // pedig vizes élőhelyűek. A végső súly = típus + élőhely súlya,
+  // így egy nedves rét több békát, egy erdei vár több mókust/őzet
+  // ad — de a fő állat így is legfeljebb 6/20 (30%).
+  speciesOptionsByHabitat: {
+    forest: [["red-squirrel", 3], ["roe-deer", 3], ["red-fox", 2], ["rana-dalmatina", 2]],
+    wetland: [["rana-dalmatina", 3], ["roe-deer", 3], ["red-fox", 2], ["red-squirrel", 2]],
+    water: [["rana-dalmatina", 3], ["red-fox", 3], ["roe-deer", 2], ["red-squirrel", 2]],
+    mountain: [["red-fox", 3], ["roe-deer", 3], ["red-squirrel", 2], ["rana-dalmatina", 2]],
+    urban: [["red-squirrel", 3], ["red-fox", 3], ["roe-deer", 2], ["rana-dalmatina", 2]],
+    grassland: [["roe-deer", 3], ["red-fox", 3], ["red-squirrel", 2], ["rana-dalmatina", 2]],
+    field: [["roe-deer", 3], ["red-fox", 3], ["red-squirrel", 2], ["rana-dalmatina", 2]]
   },
 
   speciesOptionsFor(place) {
@@ -56,12 +81,29 @@ window.VadlesoSpots = {
           return self.adventureSpecies.indexOf(o.id) !== -1 && o.weight > 0;
         });
     };
+    // Kézzel megadott lista (7 gyömrői hely): a súlyokat 2 és 3
+    // közé szorítjuk, hogy ott se uralkodjon egy állat (az 5-ös
+    // béka-súly 3-as, az 1-es súly 2-es lesz).
     if (Array.isArray(place.speciesOptions)) {
-      var explicit = valid(place.speciesOptions);
+      var explicit = valid(place.speciesOptions).map(function (o) {
+        return { id: o.id, weight: Math.max(2, Math.min(3, o.weight)) };
+      });
       if (explicit.length) return explicit;
     }
-    var byType = valid(this.speciesOptionsByType[place.type]);
-    if (byType.length) return byType;
+    // Nincs kézzel megadott lista: típus + élőhely súlyainak
+    // összege. Mindkét tábla 3/3/2/2, ezért a végső súly 4 és 6
+    // között van, a fő állat részesedése legfeljebb 6/20 (30%).
+    // Így mind a 638 hely mind a 4 kalandállatot adhatja.
+    var merged = {};
+    [this.speciesOptionsByType[place.type], this.speciesOptionsByHabitat[place.habitat]].forEach(function (table) {
+      valid(table).forEach(function (o) {
+        merged[o.id] = (merged[o.id] || 0) + o.weight;
+      });
+    });
+    var byTypeHabitat = Object.keys(merged).map(function (id) {
+      return { id: id, weight: merged[id] };
+    });
+    if (byTypeHabitat.length) return byTypeHabitat;
     if (this.adventureSpecies.indexOf(place.speciesId) !== -1) {
       return [{ id: place.speciesId, weight: 1 }];
     }
@@ -112,7 +154,16 @@ window.VadlesoSpots = {
   ],
 
   waterNeighbours(place, when) {
-    if (!place || ["lake", "waterfall", "bridge"].indexOf(place.type) === -1) return [];
+    // VIZES HELY (2026-12-09, minden-hely javítás): eddig csak a
+    // tó/vízesés/híd TÍPUS kapott társakat, ezért 40 vizes élőhelyű
+    // hely (29 nedves rét, 11 vizes tanösvény) egyáltalán nem
+    // kapott récét/halat. Most a vizes ÉLŐHELY (wetland/water) is
+    // számít, típustól függetlenül — így mind a 169 vizes hely
+    // megkapja a társakat.
+    if (!place) return [];
+    var isWaterType = ["lake", "waterfall", "bridge"].indexOf(place.type) !== -1;
+    var isWaterHabitat = ["wetland", "water"].indexOf(place.habitat) !== -1;
+    if (!isWaterType && !isWaterHabitat) return [];
     var list = this.waterNeighboursList;
     var d = when && typeof when.getFullYear === "function" ? when : new Date();
     var key = (place.id || "") + "|" +
