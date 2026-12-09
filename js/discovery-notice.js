@@ -232,14 +232,39 @@ window.VadlesoNotice = {
       window.VadlesoRefreshDiscoveryMarkers();
     }
 
-    if (
-      window.VadlesoMissions &&
-      typeof window.VadlesoMissions.recordProgress === "function"
-    ) {
-      try {
+    // JAVÍTÁS (2026-12-09, B4): a megfigyelés és a felfedezés XP-je
+    // eddig CSAK akkor járt, ha a küldetésmodul (VadlesoMissions)
+    // betöltődött — ha nem, csendben elmaradt, ezért mutatta a
+    // profil "Megfigyelések: 0"-t és "Felfedezett állatok: 1"-et,
+    // miközben a naplóban és a gyűjteményben megvolt az állat.
+    // Most: a küldetésmodul a fő út, de ha nincs, a fejlődési
+    // rendszer (VadlesoProgression) közvetlenül adja a pontokat.
+    // A felfedezés (+40 XP, discoveries+1) is ITT történik, új
+    // állatnál — nem a jutalomkiosztásban, mert az ételjutalom
+    // sikere nem határozhatja meg, hogy felfedezésnek számít-e.
+    try {
+      if (window.VadlesoMissions &&
+          typeof window.VadlesoMissions.recordProgress === "function") {
         await window.VadlesoMissions.recordProgress("observe");
+      } else if (window.VadlesoProgression &&
+          typeof window.VadlesoProgression.awardXP === "function") {
+        window.VadlesoProgression.awardXP("Megfigyelés", 20, "observations");
+      }
+    } catch (error) {
+      console.warn("Megfigyelési XP vagy küldetés frissítési hiba:", error);
+    }
+
+    if (!alreadyOwned) {
+      try {
+        if (window.VadlesoMissions &&
+            typeof window.VadlesoMissions.recordProgress === "function") {
+          await window.VadlesoMissions.recordProgress("discovery");
+        } else if (window.VadlesoProgression &&
+            typeof window.VadlesoProgression.awardXP === "function") {
+          window.VadlesoProgression.awardXP("Felfedezés", 40, "discoveries");
+        }
       } catch (error) {
-        console.warn("Megfigyelési XP vagy küldetés frissítési hiba:", error);
+        console.warn("Felfedezési XP vagy küldetés frissítési hiba:", error);
       }
     }
 
@@ -316,14 +341,9 @@ window.VadlesoNotice = {
         JSON.stringify(claimed)
       );
 
-      if (isNewDiscovery && window.VadlesoMissions) {
-        try {
-          await window.VadlesoMissions.recordProgress("discovery");
-        } catch (error) {
-          console.warn("Küldetésfrissítési hiba:", error);
-        }
-      }
-
+      // A felfedezés XP-je már a saveDiscoveredAnimal-ben megtörtént
+      // (2026-12-09, B4) — itt már nem duplázunk. Ez a függvény csak
+      // az ételjutalmat adja.
       return `Jutalmad: ${reward.icon || "🎁"} ${reward.name}`;
     } catch (error) {
       console.error("Jutalom kiosztási hiba:", error);
@@ -414,72 +434,6 @@ window.VadlesoNotice = {
 
     panel.appendChild(button);
     return;
-
-    button.addEventListener("click", async () => {
-      button.disabled = true;
-      button.textContent = "A kihívás betöltése...";
-
-      if (!window.VadlesoQuiz) {
-        button.disabled = false;
-        button.textContent = "A kvízrendszer nem érhető el.";
-        return;
-      }
-
-      try {
-        await window.VadlesoQuiz.start(
-          speciesId,
-          async success => {
-            if (!success) {
-              button.disabled = false;
-              button.textContent = "Újrapróbálom";
-              return;
-            }
-
-            button.textContent = "✨ Sikeres megfigyelés!";
-
-            const saved = await this.saveDiscoveredAnimal(
-              speciesId,
-              place
-            );
-
-            if (!saved.success) {
-              button.disabled = false;
-              button.textContent = "Mentési hiba – újrapróbálom";
-              this.show(saved.message);
-              return;
-            }
-
-            const rewardMessage = await this.giveReward(
-              place,
-              speciesId
-            );
-
-            const result = document.createElement("p");
-            result.textContent = saved.alreadyOwned
-              ? "🌿 " + saved.message
-              : "🎉 " + saved.message;
-
-            panel.appendChild(result);
-
-            const reward = document.createElement("p");
-            reward.textContent = rewardMessage;
-            panel.appendChild(reward);
-
-            button.textContent = saved.alreadyOwned
-              ? "Már felfedezett faj"
-              : "Sikeres felfedezés!";
-
-            button.disabled = true;
-          }
-        );
-      } catch (error) {
-        console.error("Felfedezési hiba:", error);
-        button.disabled = false;
-        button.textContent = "Hiba történt – újrapróbálom";
-      }
-    });
-
-    panel.appendChild(button);
   }
 };
 

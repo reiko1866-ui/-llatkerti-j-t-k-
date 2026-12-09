@@ -774,12 +774,17 @@ window.VadlesoJourney = {
 
     // Fotó-előnézet + betöltés-ellenőrzés: ha a kép nem jön be,
     // emoji módban indul a kirakó (nem blokkolja a játékot).
+    // JAVÍTÁS (2026-12-09): a rács AZONNAL kirajzolódik emoji
+    // csempékkel — korábban a fotó betöltésére vártunk, és a panel
+    // akár 4 másodpercig üres volt. Ha a fotó betöltődik, ugyanaz
+    // a keverés fotós csempékre vált.
     const preview = document.createElement("img");
     preview.src = photoUrl;
     preview.alt = speciesName + " — a kirakó mintaképe";
     preview.style.cssText =
       "display:block;width:120px;margin:10px auto;border-radius:10px;";
     panel.insertBefore(preview, grid);
+    render(false);
 
     const probe = new Image();
     let decided = false;
@@ -795,8 +800,9 @@ window.VadlesoJourney = {
           "A fotó most nem tölthető be — emoji kirakóval játszol. " +
           "Helyes sorrend: " + this.puzzleEmojis.join(" ");
         panel.insertBefore(reference, grid);
+      } else {
+        render(true);
       }
-      render(usePhoto);
     };
 
     probe.onload = () => decide(true);

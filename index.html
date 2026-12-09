@@ -12,7 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#173d2b">
   <title>Vadleső</title>
-  <link rel="stylesheet" href="css/style.css?v=20261208-5">
+  <link rel="stylesheet" href="css/style.css?v=20261209-video1">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
@@ -174,7 +174,7 @@
 <section id="my-experiences-view" class="view hidden">
   <div class="feature-panel">
     <h2>📷 Saját élményem, felfedezésem</h2>
-    <p>Itt kap majd helyet a saját állatfotóidból és megfigyeléseidből álló felfedezési naplód.</p>
+    <p>Itt van a saját állatfotóidból és megfigyeléseidből álló felfedezési naplód.</p>
     <div id="my-stories-list" class="my-stories-list">
       <p>Még nincs saját történeted. Fejezz be egy kalandot, fényképezd le az állatot — és itt lesz a történeted!</p>
     </div>
@@ -217,7 +217,8 @@
 
     <!-- 2–3. LÉPÉS: LES + NAGY IRÁNYTŰ -->
     <section id="adventure-compass-panel" class="adventure-compass hidden" aria-label="A nagy iránytű">
-      <h2>2–3. A nagy iránytű</h2>
+      <h2>🧭 Les és nagy iránytű</h2>
+      <p class="adventure-step-sub">2–3. lépés: felmászol, mozgást látsz — az iránytű a biztonságos irányba mutat.</p>
       <p id="adventure-compass-text">Felmásztál — és mozgást láttál! Az iránytű a biztonságos irányba mutat: arra van a következő állomás, forgalomtól elzárt, sétáló helyen.</p>
       <div class="adventure-compass-wrap">
         <svg id="adventure-compass" viewBox="0 0 200 200" role="img" aria-label="Iránytű">
@@ -273,11 +274,15 @@
       <h2>📷 Az állat megjelent!</h2>
       <p id="adventure-ar-text"></p>
       <div class="adventure-ar-stage">
-        <video id="adventure-camera-video" playsinline muted></video>
-        <img id="adventure-ar-overlay" src="" alt="">
+        <video id="adventure-animal-video" playsinline muted loop preload="auto"></video>
+        <video id="adventure-camera-video" playsinline muted class="hidden"></video>
+        <img id="adventure-ar-overlay" src="" alt="" class="hidden">
       </div>
+      <p id="adventure-moment-note" class="adventure-moment-note" aria-live="polite"></p>
+      <p id="adventure-video-credit" class="adventure-video-credit"></p>
       <p id="adventure-ar-note" class="adventure-ar-note"></p>
       <button type="button" id="adventure-photo-button" class="action-button">📷 Lefényképezem!</button>
+      <button type="button" id="adventure-skip-photo-button" class="action-button adventure-secondary">🚶 Nem fényképezem le — hadd éljen nyugodtan</button>
       <button type="button" id="adventure-fox3d-button" class="action-button hidden">🦊 Róka 3D-ben is</button>
       <img id="adventure-photo-preview" class="adventure-photo-preview hidden" alt="Elkészült fénykép">
       <label class="adventure-story-label" for="adventure-story-input">Saját történetem (1 mondat):</label>
@@ -454,18 +459,18 @@
   <script src="js/discovery-station-builder.js?v=20261208-fix1"></script>
   <script src="js/minigames/engine.js?v=20261129-2"></script>
   <script src="js/minigames/quiz.js?v=20261129-2"></script>
-  <script src="js/discovery-notice.js?v=20261208-fix1"></script>
-  <script src="js/discovery-journey.js?v=20261208-fix1"></script>
+  <script src="js/discovery-notice.js?v=20261209-video1"></script>
+  <script src="js/discovery-journey.js?v=20261209-video1"></script>
   <script src="js/inventory.js?v=20261129-1"></script>
 <script src="js/animal-care.js"></script>
 <script src="js/animal-minigames.js?v=20261203-1"></script>
   <script src="js/missions/missions.js"></script>
-  <script src="js/game.js?v=20261208-fix1"></script>
-  <script src="js/map.js?v=20261208-fix1"></script>
+  <script src="js/game.js?v=20261209-video1"></script>
+  <script src="js/map.js?v=20261209-video1"></script>
   <script src="js/audio.js?v=20261128-3"></script>
-  <script src="js/progression.js?v=20261203-1"></script>
-  <script src="js/player-profile.js?v=20261205-1"></script>
-  <script src="js/habitat-world.js?v=20261208-1"></script>
+  <script src="js/progression.js?v=20261209-video1"></script>
+  <script src="js/player-profile.js?v=20261209-video1"></script>
+  <script src="js/habitat-world.js?v=20261209-video1"></script>
   <script src="js/trail-test-mode.js?v=20261208-fix1"></script>
   <!-- JAVÍTÁS (H8): a kamera és a 3D róka betöltése. A fox3d.js ES-modul,
        ezért type="module" kell — klasszikus scriptként SyntaxError-t
@@ -479,7 +484,7 @@
   <script src="js/explore-menu.js?v=20261208-menu1"></script>
   <!-- FELFEDEZÉS-KALAND (2026-12-08): nevezetesség → les → iránytű →
        mini-játékok → kirakó → VR/AR állat + fénykép + saját történet. -->
-  <script src="js/adventure-story.js?v=20261208-kaland1"></script>
+  <script src="js/adventure-story.js?v=20261209-video1"></script>
 
 <script id="vadleso-etalon-profile">
 (function () {

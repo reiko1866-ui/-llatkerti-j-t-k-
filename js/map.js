@@ -218,6 +218,17 @@ window.VadlesoWalk = {
       3: "A GPS-helymeghatározás túllépte az időkorlátot."
     };
 
+    // JAVÍTÁS (H9): hiba után a séta eddig "futó" állapotban ragadt
+    // (active igaz maradt, a watch tovább futott, a gomb pedig
+    // "befejezés" állapotot mutatott). Most a séta tisztán leáll,
+    // és újraindítható a "Kalandra fel!" gombbal.
+    if (this.watchId !== null) {
+      navigator.geolocation.clearWatch(this.watchId);
+    }
+    this.watchId = null;
+    this.active = false;
+    this.updateButton();
+
     this.updateMessage(
       "GPS-hiba: " + (messages[error.code] || error.message)
     );
@@ -505,6 +516,11 @@ window.VadlesoRefreshDiscoveryMarkers = function () {
     );
   });
 
+  // JAVÍTÁS (2026-12-09, B8): a jelölőn mostantól FELIRAT is van
+  // (a hely neve + a felfedezett állat), nem csak egy mancs-ikon —
+  // és a térkép ránagyít a felfedezett helyek környékére, nem az
+  // egész Magyarországot mutatja messziről.
+  const bounds = [];
   places.forEach(place => {
     const marker = L.marker([
       place.latitude,
@@ -516,6 +532,14 @@ window.VadlesoRefreshDiscoveryMarkers = function () {
         iconSize: [36, 36],
         iconAnchor: [18, 18]
       })
+    });
+
+    const label = place.name + " — " + Array.from(place.species).join(", ");
+    marker.bindTooltip(label, {
+      permanent: true,
+      direction: "top",
+      offset: [0, -18],
+      className: "vadleso-discovery-label"
     });
 
     const popup = document.createElement("div");
@@ -531,7 +555,17 @@ window.VadlesoRefreshDiscoveryMarkers = function () {
 
     marker.bindPopup(popup);
     discoveryMarkers.addLayer(marker);
+    bounds.push([place.latitude, place.longitude]);
   });
+
+  // Ránagyítás a felfedezett helyekre (max. 13-as nagyítás,
+  // hogy a környék is látszódjon). Ha még nincs felfedezett hely,
+  // a térkép az országos nézetben marad.
+  if (bounds.length && vadlesoMap) {
+    try {
+      vadlesoMap.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
+    } catch (e) { /* a nagyítás hiánya nem blokkol */ }
+  }
 };
 
 window.initVadlesoMap = function () {

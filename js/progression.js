@@ -73,6 +73,19 @@
 
   let profile = load();
 
+  // JAVÍTÁS (2026-12-09, B4): a "Felfedezett állatok" számláló
+  // összehangolása a gyűjteménnyel (vadlesoAnimals). Régi profiloknál
+  // előfordulhatott, hogy a gyűjteményben 2 állat volt, a profilban
+  // csak 1 felfedezés — mert a felfedezés XP csak a jutalomkiosztás
+  // sikerétől függött. A gyűjtemény az egyetlen igazságforrás az
+  // állatok számáról: ha több állat van benne, a számlálót felhozzuk.
+  try {
+    const owned = JSON.parse(localStorage.getItem("vadlesoAnimals") || "[]");
+    if (Array.isArray(owned) && owned.length > (Number(profile.stats.discoveries) || 0)) {
+      profile.stats.discoveries = owned.length;
+    }
+  } catch (e) { /* a számláló hiánya nem blokkol */ }
+
   function save() {
     profile.level = Math.floor(profile.xp / 100) + 1;
     localStorage.setItem(KEY, JSON.stringify(profile));
@@ -309,7 +322,9 @@
     window.VadlesoMinigames._progressionConnected = true;
   }
 
-  /* Állatok saját játékainak közös jutalmazása */
+  /* Állatok saját játékainak közös jutalmazása (gondozási játékok).
+     Ez NEM a kaland mini-játékaihoz való: azok az
+     awardAdventureMiniGame-et használják. */
   function awardMiniGame(gameId, points = 25) {
     profile.stats.careGames =
       (Number(profile.stats.careGames) || 0) + 1;
@@ -317,6 +332,18 @@
   }
 
   window.VadlesoProgression.awardMiniGame = awardMiniGame;
+
+  /* JAVÍTÁS (2026-12-09, B4): a kaland mini-játékai
+     (nyomfelismerés, memória, különleges pillanat) a
+     stats.minigames számlálót növelik — eddig tévesen a
+     "Gondozási játékok" számlálót növelték, ezért mutatta a
+     profil "Mini-játékok: 0"-t és "Gondozási játékok: 6"-ot
+     úgy, hogy egyet sem gondoztak. */
+  function awardAdventureMiniGame(gameId, points = 25) {
+    return awardXP("Kaland mini-játék: " + gameId, points, "minigames");
+  }
+
+  window.VadlesoProgression.awardAdventureMiniGame = awardAdventureMiniGame;
 
   /* Leltár összekötése a játékosprofillal */
   if (window.VadlesoInventory &&

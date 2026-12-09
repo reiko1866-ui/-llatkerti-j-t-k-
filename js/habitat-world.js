@@ -583,7 +583,7 @@
       photo,
       icon: "🐾",
       favorite: false,
-      rarity: rare.has(id) ? "rare" : "common",
+      rarity: rare.has(id) ? "Ritka" : "Gyakori",
       discoveredAt: new Date().toISOString(),
       habitat: habitat.name
     };

@@ -6,6 +6,16 @@ const backButton = document.getElementById("back-button");
 const views = document.querySelectorAll(".view");
 
 function showView(viewName) {
+  if (viewName === "explore" && window.VadlesoDiscoveryWiring) {
+    // JAVÍTÁS (H2–H5): a Felfedezés-nézet megnyitásakor élednek fel a
+    // helyszínkereső, fajkereső, állomásrögzítő és próbakaland modulok.
+    // Idempotens: csak az első megnyitáskor hozza létre a gombokat.
+    try {
+      window.VadlesoDiscoveryWiring.init();
+    } catch (error) {
+      console.warn("Felfedezés-bekötés hiba:", error);
+    }
+  }
   if (viewName === "encyclopedia" && window.VadlesoEncyclopedia) {
     window.VadlesoEncyclopedia.init();
   }
@@ -198,8 +208,18 @@ function renderCollection() {
 
     card.appendChild(encyclopediaButton);
 
+    // JAVÍTÁS (2026-12-09, B5): a ritkaság angolul is bekerülhetett
+    // ("common" — habitat-world.js), azt magyarra fordítjuk.
+    const rarityLabels = {
+      common: "Gyakori",
+      uncommon: "Nem gyakori",
+      rare: "Ritka",
+      "Gyakori": "Gyakori",
+      "Nem gyakori": "Nem gyakori",
+      "Ritka": "Ritka"
+    };
     const rarity = document.createElement("p");
-    rarity.textContent = "Ritkaság: " + (animal.rarity || "Gyakori");
+    rarity.textContent = "Ritkaság: " + (rarityLabels[animal.rarity] || animal.rarity || "Gyakori");
     card.appendChild(rarity);
 
     const favoriteStatus = document.createElement("p");

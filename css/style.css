@@ -2924,6 +2924,15 @@ body {
   line-height: 1.5;
   background: #edf2e5;
   border-radius: 10px;
+  /* JAVÍTÁS (2026-12-09, B3): a világosszürke szöveg világos
+     háttéren olvashatatlan volt — most sötétzöld szöveg. */
+  color: #263d2d;
+}
+
+/* A térkép GPS-üzenete máshol is sötét alapon világos volt;
+   a világos háttérhez sötét szöveg kell. */
+#map-workspace #location-message {
+  color: #263d2d;
 }
 
 /* ============================================================
@@ -3283,6 +3292,19 @@ body {
 
 #my-experiences-view .my-story-card strong { display: block; }
 #my-experiences-view .my-story-card small { opacity: .85; }
+/* JAVÍTÁS (2026-12-09, B3): a .view .feature-panel p !important
+   szabály sötét szöveget kényszerített a sötétzöld kártyára —
+   a mentett történet szinte olvashatatlan volt. Most a kártya
+   szövege végig krémszínű, felülírva azt a szabályt. */
+#my-experiences-view .my-story-card p,
+#my-experiences-view .my-story-card strong,
+#my-experiences-view .my-story-card small {
+  color: #fff4d5 !important;
+}
+#my-experiences-view .my-story-no-photo {
+  font-style: italic;
+  opacity: .9;
+}
 
 /* JAVÍTÁS (2026-12-08): tartalék-kirakó, közeli helyek, kereső */
 #explore-view .adventure-places-note {
@@ -3336,3 +3358,130 @@ body {
   white-space: normal;
   text-align: left;
 }
+
+/* ============================================================
+   JAVÍTÁS (2026-12-09, B1): Állatlexikon — a keresőgomb és az
+   állatcsoport-csempék a .menu-card stílust kapták (min. 145 px
+   magas, üres zöld csempe, a szöveg a csempe alján). Most
+   kompakt, teljes szélességű gombok; a keresőmező is teljes
+   szélességű, nem fél.
+   ============================================================ */
+#encyclopedia-view #encyclopedia-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  font-size: 16px;
+  border: 2px solid #b6a16b;
+  border-radius: 12px;
+  background: #fff8e6;
+  color: #2c3b24;
+}
+#encyclopedia-view #encyclopedia-search-button.menu-card,
+#encyclopedia-view #encyclopedia-results .menu-card {
+  min-height: 0;
+  height: auto;
+  padding: 12px 14px;
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 15px;
+  background: #dce8c9;
+  color: #263d2d;
+  border: 1px solid #789078;
+}
+#encyclopedia-view #encyclopedia-search-button.menu-card {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* ============================================================
+   JAVÍTÁS (2026-12-09, B1): Felfedezés — az eszköztár
+   (megjegyzés, GPS-gomb, kereső) a 2 oszlopos rács ELŐTT,
+   teljes szélességben él; a rácsban csak helykártyák vannak.
+   ============================================================ */
+#explore-view .adventure-place-tools {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+}
+#explore-view .adventure-place-tools .adventure-places-note {
+  margin: 8px 0 12px;
+  font-weight: bold;
+}
+#explore-view .adventure-place-tools .action-button {
+  max-width: none;
+}
+#explore-view .adventure-place-tools .adventure-search {
+  margin-top: 14px;
+}
+#explore-view .adventure-place-tools .adventure-search label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+#explore-view .adventure-place-tools .adventure-search input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #d5aa59;
+  border-radius: 12px;
+  font-size: 16px;
+  background: #fff8e6;
+  color: #2c3b24;
+  box-sizing: border-box;
+}
+#explore-view .adventure-place-list {
+  grid-column: 1 / -1;
+}
+
+/* ============================================================
+   JAVÍTÁS (2026-12-09, A): videós állatfotó — a videó tölti ki
+   a színpadot; a "Most!" gomb aranyosan pulzál; a videó
+   forrásmegjelölése olvasható.
+   ============================================================ */
+#explore-view #adventure-animal-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #101407;
+}
+#explore-view .adventure-ar-stage {
+  background: linear-gradient(145deg, #2c5a3c, #163522);
+}
+#explore-view .adventure-moment-note {
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffe4a0;
+  min-height: 1.4em;
+  margin: 10px 0 0;
+}
+#explore-view .adventure-video-credit {
+  text-align: center;
+  font-size: 12px;
+  opacity: .85;
+  margin: 6px 0 0;
+}
+#explore-view #adventure-photo-button.adventure-photo-hot {
+  background: #e5bd53;
+  border: 3px solid #fff4d5;
+  animation: adventure-photo-hot 0.7s ease-in-out infinite;
+}
+@keyframes adventure-photo-hot {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+/* A térképen a felfedezett hely felirata */
+.vadleso-discovery-label {
+  background: #fff8e6;
+  border: 2px solid #d5aa59;
+  border-radius: 10px;
+  color: #263d2d;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 4px 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+}
+.vadleso-discovery-label::before { display: none; }

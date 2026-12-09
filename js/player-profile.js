@@ -192,11 +192,21 @@
     root.appendChild(makeCard("🏅 Jelvényeid", badgeContent));
 
     const habitatContent = document.createElement("div");
+    // JAVÍTÁS (2026-12-09, B5): az élőhelyek eddig angol kulcsként
+    // jelentek meg ("forest", "meadow") — most magyar néven.
+    const HABITAT_LABELS = {
+      forest: "🌲 Erdő",
+      meadow: "🌼 Rét",
+      waterside: "🏞️ Vízpart",
+      wetlands: "🪷 Mocsár és nádas",
+      mountains: "⛰️ Hegyvidék"
+    };
     const habitats = window.VadlesoProgression?.getUnlockedHabitats?.() || [];
     if (Array.isArray(habitats) && habitats.length) {
       habitats.forEach(function (habitat) {
+        const key = typeof habitat === "string" ? habitat : habitat.id || habitat.name;
         const line = document.createElement("p");
-        line.textContent = "🌿 " + (typeof habitat === "string" ? habitat : habitat.name || habitat.id || "Feloldott élőhely");
+        line.textContent = HABITAT_LABELS[key] || "🌿 " + (key || "Feloldott élőhely");
         habitatContent.appendChild(line);
       });
     } else {

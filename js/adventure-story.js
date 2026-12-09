@@ -76,6 +76,33 @@
 
   var CARDINALS = ["É", "ÉK", "K", "DK", "D", "DNY", "NY", "ÉNY"];
 
+  // JAVÍTÁS (2026-12-09, B6): a "-val/-vel" rag nem toldható rá
+  // mechanikusan a faj nevére ("mókusval", "rókaval" hibás).
+  // Fajonként a helyes, toldalékolt alak:
+  var SPECIES_WITH_SUFFIX = {
+    "red-fox": "rókával",
+    "roe-deer": "őzzel",
+    "red-squirrel": "mókussal",
+    "rana-dalmatina": "békával"
+  };
+
+  // Rövid megfigyelőpont-nevek a "Felmásztál ..." mondathoz —
+  // a VIEWPOINTS hosszú alakja ("Erdei tisztás — megfigyelőpont")
+  // oda nem illik, és a névelő is hibás lenne ("a erdei tisztás").
+  var VIEWPOINT_SHORT = {
+    lookout: "kilátóra",
+    mountain: "hegyi kilátóra",
+    meadow: "erdei tisztásra",
+    park: "parkba",
+    lake: "tópartra",
+    bridge: "folyópartra",
+    castle: "várromhoz",
+    historic_site: "nevezetességhez",
+    nature_trail: "tanösvényre",
+    forest_hide: "erdei lesre",
+    waterfall: "vízeséshez"
+  };
+
   /* ---------- Állapot ---------- */
 
   var state = {
@@ -88,7 +115,11 @@
     heartbeat: null, // { ctx, timer }
     cameraStream: null,
     photoDataUrl: null,
-    arMode: null, // "camera" | "frame"
+    arMode: null, // "video" | "frame"
+    videoOk: false,
+    specialMoment: false, // "Most!" ablak aktív-e
+    specialTaken: false, // különleges pillanatban készült-e a fotó
+    skippedPhoto: false, // a játékos nem fényképezte le az állatot
     placesLoaded: false
   };
 
@@ -142,11 +173,21 @@
     return p;
   }
 
+  // JAVÍTÁS (2026-12-09, B4): a kaland mini-játékai (nyomfelismerés,
+  // memória) eddig az awardMiniGame-en keresztül a "Gondozási játékok"
+  // számlálót növelték, a "Mini-játékok" pedig 0 maradt. Most a
+  // VadlesoProgression.awardAdventureMiniGame-et hívjuk, ami a
+  // stats.minigames-et növeli. A gondozási játékok továbbra is az
+  // awardMiniGame-et használják (animal-care.js).
   function award(points, gameId) {
-    if (window.VadlesoProgression &&
-        typeof window.VadlesoProgression.awardMiniGame === "function") {
-      try { window.VadlesoProgression.awardMiniGame(gameId, points); } catch (e) { /* nem blokkol */ }
-    }
+    if (!window.VadlesoProgression) return;
+    try {
+      if (typeof window.VadlesoProgression.awardAdventureMiniGame === "function") {
+        window.VadlesoProgression.awardAdventureMiniGame(gameId, points);
+      } else if (typeof window.VadlesoProgression.awardMiniGame === "function") {
+        window.VadlesoProgression.awardMiniGame(gameId, points);
+      }
+    } catch (e) { /* nem blokkol */ }
   }
 
   // JAVÍTÁS (2026-12-08): a kaland állapota localStorage-be mentődik,
@@ -269,17 +310,45 @@
     return card;
   }
 
+  // JAVÍTÁS (2026-12-09, B1+B2): a helylista egy 2 oszlopos rács
+  // (#adventure-place-list). Korábban a bevezető megjegyzés, a
+  // GPS-gomb és a keresőmező is a rács GYEREKE volt, ezért a
+  // bevezető keskeny bal oszlopba szorult, szavanként tört, a
+  // kereső csak fél szélességű lett, a GPS-gomb pedig magas, üres
+  // zöld csempének látszott. Most a rácsban CSAK helykártyák vannak;
+  // a megjegyzés, a GPS-gomb és a kereső külön, teljes szélességű
+  // eszköztárban (#adventure-place-tools) él, a rács ELŐTT.
+  // A kereső most SZŰRI a rácsot: beíráskor a rácsban csak a
+  // találatok jelennek meg — korábban a találatok a szűretlen
+  // 2-es rács ALÁ kerültek, és a hely kétszer is látszott.
+  function placeTools() {
+    var list = $("adventure-place-list");
+    if (!list) return null;
+    var tools = document.getElementById("adventure-place-tools");
+    if (!tools) {
+      tools = document.createElement("div");
+      tools.id = "adventure-place-tools";
+      tools.className = "adventure-place-tools";
+      list.parentNode.insertBefore(tools, list);
+    }
+    return tools;
+  }
+
   function renderPlaceCards(list, places, noteHtml) {
     list.replaceChildren();
-    if (noteHtml) {
-      var note = document.createElement("p");
-      note.className = "adventure-places-note";
-      note.innerHTML = noteHtml;
-      list.appendChild(note);
-    }
     places.forEach(function (place) {
       list.appendChild(placeCard(place, place._distanceText || ""));
     });
+    var tools = placeTools();
+    if (tools) {
+      tools.replaceChildren();
+      if (noteHtml) {
+        var note = document.createElement("p");
+        note.className = "adventure-places-note";
+        note.innerHTML = noteHtml;
+        tools.appendChild(note);
+      }
+    }
   }
 
   function withDistances(pos) {
@@ -306,8 +375,8 @@
       renderPlaceCards(list, closest,
         "📍 20 km-en belül most nincs kalandhely — ezek vannak a legközelebb. " +
         "Ha odamész, a lista frissül. Addig kereshetsz is:");
-      addSearchBox(list);
     }
+    addSearchBox();
   }
 
   function renderTrialAndSearch() {
@@ -324,13 +393,14 @@
     renderPlaceCards(list, trial,
       "🏠 GPS-helyzet most nincs, ezért próbamódban játszhatsz: " +
       "válassz a 2 hely közül, vagy keress név szerint!");
+    var tools = placeTools();
     var gpsBtn = document.createElement("button");
     gpsBtn.type = "button";
     gpsBtn.className = "action-button adventure-secondary";
     gpsBtn.textContent = "📍 GPS-helyzet lekérése — közeli helyek";
     gpsBtn.addEventListener("click", function () { renderPlaces(); });
-    list.appendChild(gpsBtn);
-    addSearchBox(list);
+    tools.appendChild(gpsBtn);
+    addSearchBox();
   }
 
   // Ékezet-érzéketlen keresés: "gyomro" megtalálja "Gyömrő"-t is.
@@ -339,31 +409,40 @@
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
 
-  function addSearchBox(list) {
+  function addSearchBox() {
+    var tools = placeTools();
+    if (!tools) return;
+    var old = tools.querySelector(".adventure-search");
+    if (old) old.remove();
     var wrap = document.createElement("div");
     wrap.className = "adventure-search";
     wrap.innerHTML =
       '<label for="adventure-place-search">🔎 Hely keresése név szerint:</label>' +
       '<input id="adventure-place-search" type="search" autocomplete="off" ' +
       'placeholder="pl. Gyömrő, Normafa, Eger…">';
-    var results = document.createElement("div");
-    results.className = "adventure-search-results";
-    wrap.appendChild(results);
-    list.appendChild(wrap);
+    tools.appendChild(wrap);
     var input = wrap.querySelector("#adventure-place-search");
+    var list = $("adventure-place-list");
+    // A szűrés előtti állapot, hogy a keresés törlésekor
+    // vissza tudjuk állítani az eredeti kártyákat.
+    var baseCards = Array.prototype.slice.call(list.children);
     input.addEventListener("input", function () {
       var q = foldText(input.value.trim());
-      results.replaceChildren();
-      if (q.length < 2) return;
-      var found = state.places.filter(function (p) {
-        return foldText(p.name).indexOf(q) !== -1;
+      if (q.length < 2) {
+        list.replaceChildren();
+        baseCards.forEach(function (card) { list.appendChild(card); });
+        return;
+      }
+      var found = state.places.filter(function (place) {
+        return foldText(place.name).indexOf(q) !== -1;
       }).slice(0, 10);
+      list.replaceChildren();
       if (!found.length) {
-        results.innerHTML = "<p>Nincs ilyen nevű hely a listában.</p>";
+        list.innerHTML = "<p>Nincs ilyen nevű hely a listában.</p>";
         return;
       }
       found.forEach(function (place) {
-        results.appendChild(placeCard(place, ""));
+        list.appendChild(placeCard(place, ""));
       });
     });
   }
@@ -445,7 +524,7 @@
       storyText || (place.description ? place.description + " Vajon merre ment?" : "");
     $("adventure-story-type").textContent =
       "🔭 Megfigyelőpont: " + (VIEWPOINTS[place.type] || "megfigyelőpont") +
-      " — a les nem mindig les: lehet kilátó, tanösvény, vagy bármi, amit kiránduláskor használnak.";
+      " — a megfigyelőpont nem mindig les: lehet kilátó, tanösvény, vagy bármi, amit kiránduláskor használnak.";
     $("adventure-story-safety").textContent =
       "🛡️ " + (place.safetyNote || "Csak jelölt ösvényeken, felnőttel menj!");
     show($("adventure-story"));
@@ -570,8 +649,8 @@
     wireHeading();
     startCompassUpdates();
     $("adventure-compass-text").textContent =
-      "Felmásztál a " + (VIEWPOINTS[state.place.type] || "megfigyelőpont").toLowerCase() +
-      "ra — és mozgást láttál " + cardinalName(safeBearing().deg) + " felé! " +
+      "Felmásztál " + (VIEWPOINT_SHORT[state.place.type] || "a megfigyelőpontra") +
+      " — és mozgást láttál " + cardinalName(safeBearing().deg) + " felé! " +
       "Az az irány MINDIG a biztonságos helyet mutatja: forgalomtól elzárt, sétáló helyet.";
     setStep(3);
     $("adventure-compass-panel").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -940,7 +1019,12 @@
       render();
     });
     order = shuffle(order);
-    if (!photoUrl) { render(); return; }
+    // JAVÍTÁS (2026-12-09): a rács AZONNAL kirajzolódik emoji
+    // csempékkel — korábban a fotó betöltésére vártunk, és a panel
+    // akár 4 másodpercig üres volt. Ha a fotó betöltődik, ugyanaz
+    // a keverés fotós csempékre vált (a sorrend megmarad).
+    render();
+    if (!photoUrl) return;
     var probe = new Image();
     var decided = false;
     var decide = function (ok) {
@@ -950,8 +1034,9 @@
       if (!ok) {
         feedback.textContent = "A fotó most nem tölthető be — emoji kirakóval játszol. " +
           "Helyes sorrend: " + emojis.join(" ");
+      } else {
+        render();
       }
-      render();
     };
     probe.onload = function () { decide(true); };
     probe.onerror = function () { decide(false); };
@@ -1064,16 +1149,39 @@
 
   /* ---------- 7. VR/AR állat + fénykép + saját történet ---------- */
 
+  /* ---------- 7. VIDEÓS ÁLLAT + FÉNYKÉP + saját történet ----------
+     * JAVÍTÁS (2026-12-09, A): az állat már nem álló kép, hanem MOZGÓ
+     * videó (a discovery-journey.js media URL-jei: Wikimedia webm,
+     * CC licenccel, mind a 4 fajhoz). A játékos a videó bármely
+     * pillanatában rákoppint a "Lefényképezem!" gombra — ekkor a
+     * videó aktuális képkockáját mentjük le canvas-szal.
+     * "Nem fényképezem le" opció is van: ekkor az állat "elsétál",
+     * és a történetbe az kerül, hogy "Láttam, de nem zavartam meg".
+     * "Különleges pillanat": időzített (3–8 mp-enként véletlenszerűen
+     * felvillanó "Most!" ablak, kb. 2,5 mp) — NEM videóelemzés, nem
+     * állítjuk, hogy a játék felismeri az állat tekintetét; a
+     * pillanatot az óra sorsolja. Ha akkor fényképezed le, a fotó
+     * "Különleges pillanat" jelölést kap +10 extra XP-t.
+     * Ha a videó nem indul el, visszaesünk a képkeret módra
+     * (a játék erdei képe előtt az állat fotója), és ezt kiírjuk. */
+
+  function animalVideo() {
+    var media = window.VadlesoJourney && window.VadlesoJourney.media &&
+      window.VadlesoJourney.media[state.place.speciesId];
+    var customUrl = state.place && state.place.videoUrl;
+    return {
+      url: customUrl || (media && media.url) || "",
+      media: (!customUrl && media) ? media : null
+    };
+  }
+
   function openAR() {
     setStep(7);
     var panel = $("adventure-ar");
     show(panel);
     $("adventure-ar-text").textContent =
       "Ott van! Egy " + state.species.name.toLowerCase() +
-      " — maradj csendben, és fényképezd le! A kép a saját történeted lesz.";
-    var overlay = $("adventure-ar-overlay");
-    overlay.src = state.species.photo || "";
-    overlay.alt = state.species.name;
+      " — nézd a videót, és kapd el a jó pillanatot!";
     var foxBtn = $("adventure-fox3d-button");
     if (state.place.speciesId === "red-fox") show(foxBtn);
     else hide(foxBtn);
@@ -1081,38 +1189,133 @@
     hide($("adventure-save-story-button"));
     hide($("adventure-view-stories-button"));
     state.photoDataUrl = null;
+    state.videoOk = false;
+    state.specialMoment = false;
+    state.specialTaken = false;
+    state.skippedPhoto = false;
     var input = $("adventure-story-input");
     input.value = "A " + state.place.name + " környékén találkoztam egy " +
-      state.species.name.toLowerCase() + "val.";
-    startARCamera();
+      (SPECIES_WITH_SUFFIX[state.place.speciesId] || state.species.name.toLowerCase() + "val") + ".";
+    var skipBtn = $("adventure-skip-photo-button");
+    if (skipBtn) show(skipBtn);
+    var photoBtn = $("adventure-photo-button");
+    if (photoBtn) {
+      photoBtn.classList.remove("adventure-photo-hot");
+      photoBtn.textContent = "📷 Lefényképezem!";
+    }
+    startAnimalVideo();
     panel.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  function startARCamera() {
-    var video = $("adventure-camera-video");
+  function stopMomentTimer() {
+    if (state.momentTimer) { clearTimeout(state.momentTimer); state.momentTimer = null; }
+    if (state.momentEndTimer) { clearTimeout(state.momentEndTimer); state.momentEndTimer = null; }
+  }
+
+  function scheduleMoment() {
+    stopMomentTimer();
+    // 3–8 másodpercenként véletlenszerűen felvillan a "Most!" ablak.
+    var delay = 3000 + Math.random() * 5000;
+    state.momentTimer = setTimeout(function () {
+      state.specialMoment = true;
+      var photoBtn = $("adventure-photo-button");
+      var note = $("adventure-moment-note");
+      if (photoBtn) {
+        photoBtn.classList.add("adventure-photo-hot");
+        photoBtn.textContent = "📷 MOST! Különleges pillanat!";
+      }
+      if (note) note.textContent = "✨ Most! Az állat épp feléd fordul — kapd el!";
+      state.momentEndTimer = setTimeout(function () {
+        state.specialMoment = false;
+        if (photoBtn) {
+          photoBtn.classList.remove("adventure-photo-hot");
+          photoBtn.textContent = "📷 Lefényképezem!";
+        }
+        if (note) note.textContent = "Figyeld a videót — a „Most!” jelzés bármikor felvillanhat.";
+        scheduleMoment();
+      }, 2500);
+    }, delay);
+  }
+
+  function startAnimalVideo() {
+    var video = $("adventure-animal-video");
+    var overlay = $("adventure-ar-overlay");
+    var cameraVideo = $("adventure-camera-video");
     var note = $("adventure-ar-note");
+    var credit = $("adventure-video-credit");
+    var momentNote = $("adventure-moment-note");
     stopARCamera();
-    state.arMode = "frame";
-    if (note) note.textContent = "Képkeret mód: az állat a játék erdei képe előtt jelenik meg.";
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      if (note) note.textContent = "Ez a böngésző nem támogatja a kamerát — képkeret módban fényképezhetsz.";
+    stopMomentTimer();
+    state.arMode = "video";
+    if (overlay) overlay.classList.add("hidden");
+    if (cameraVideo) cameraVideo.classList.add("hidden");
+    if (momentNote) momentNote.textContent = "Figyeld a videót — a „Most!” jelzés bármikor felvillanhat.";
+    var info = animalVideo();
+    if (!video || !info.url) {
+      startFrameMode("Ehhez az állathoz most nincs videó — képkeret módban fényképezhetsz.");
       return;
     }
-    navigator.mediaDevices.getUserMedia({
-      audio: false,
-      video: { facingMode: { ideal: "environment" } }
-    }).then(function (stream) {
-      state.cameraStream = stream;
-      state.arMode = "camera";
-      video.srcObject = stream;
-      return video.play();
-    }).then(function () {
-      if (note) note.textContent = "A kamera működik — az állat ott van előtted, mint egy VR-ben!";
-    }).catch(function (error) {
-      state.arMode = "frame";
-      if (note) note.textContent = "A kamera nem indult el (" + (error && error.name ? error.name : "hiba") +
-        ") — képkeret módban fényképezhetsz. A kamera HTTPS-kapcsolatot kér.";
-    });
+    video.classList.remove("hidden");
+    video.src = info.url;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    if (credit) {
+      if (info.media) {
+        credit.textContent = "Videó: " + info.media.title + " · " +
+          info.media.author + " · " + info.media.license + " · Wikimedia Commons";
+      } else {
+        credit.textContent = "";
+      }
+    }
+    if (note) note.textContent = "A videó betöltése…";
+    var decided = false;
+    var decideOk = function () {
+      if (decided) return;
+      decided = true;
+      state.videoOk = true;
+      if (note) note.textContent = "Az állat mozog a videón — kapd el a jó pillanatot, vagy hagyd elsétálni!";
+      scheduleMoment();
+    };
+    var decideFail = function () {
+      if (decided) return;
+      decided = true;
+      startFrameMode("A videó most nem indult el — képkeret módban fényképezhetsz.");
+    };
+    video.addEventListener("playing", decideOk, { once: true });
+    video.addEventListener("error", decideFail, { once: true });
+    var playPromise = null;
+    try { playPromise = video.play(); } catch (e) { decideFail(); return; }
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(function () { decideFail(); });
+    }
+    setTimeout(function () {
+      if (!decided && video.readyState < 2) decideFail();
+    }, 8000);
+  }
+
+  // Képkeret mód: a játék erdei képe előtt az állat fotója.
+  // (Korábban a start.png menükép volt a háttér — az rátakarta a
+  // "Vadleső" táblát a mókus fotója, és a menü fogaskerék-ikonja
+  // lógott a keret sarkára. Most sima erdei színátmenet a háttér.)
+  function startFrameMode(message) {
+    stopMomentTimer();
+    state.arMode = "frame";
+    state.videoOk = false;
+    var video = $("adventure-animal-video");
+    var overlay = $("adventure-ar-overlay");
+    var cameraVideo = $("adventure-camera-video");
+    if (video) video.classList.add("hidden");
+    if (cameraVideo) cameraVideo.classList.add("hidden");
+    if (overlay) {
+      overlay.src = state.species.photo || "";
+      overlay.alt = state.species.name;
+      overlay.classList.remove("hidden");
+    }
+    var note = $("adventure-ar-note");
+    if (note) note.textContent = message || "Képkeret mód: az állat a játék erdei képe előtt jelenik meg.";
+    var momentNote = $("adventure-moment-note");
+    if (momentNote) momentNote.textContent = "";
   }
 
   function stopARCamera() {
@@ -1124,59 +1327,103 @@
     if (video) video.srcObject = null;
   }
 
+  function drawPhotoCaption(ctx) {
+    ctx.fillStyle = "rgba(0,0,0,0.45)";
+    ctx.fillRect(0, 0, 800, 44);
+    ctx.fillStyle = "#ffe4a0";
+    ctx.font = "bold 26px Georgia, serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Vadleső — " + state.place.name, 400, 32);
+    if (state.specialTaken) {
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      ctx.fillRect(0, 556, 800, 44);
+      ctx.fillStyle = "#ffe4a0";
+      ctx.fillText("✨ Különleges pillanat", 400, 586);
+    }
+  }
+
   function takeARPhoto() {
-    var video = $("adventure-camera-video");
+    var video = $("adventure-animal-video");
     var overlay = $("adventure-ar-overlay");
     var canvas = document.createElement("canvas");
     canvas.width = 800;
     canvas.height = 600;
     var ctx = canvas.getContext("2d");
-    var drawOverlay = function () {
-      if (overlay && overlay.complete && overlay.naturalWidth) {
-        var w = 480, h = 480 * overlay.naturalHeight / overlay.naturalWidth;
-        if (h > 420) { h = 420; w = 420 * overlay.naturalWidth / overlay.naturalHeight; }
-        ctx.drawImage(overlay, (800 - w) / 2, 600 - h - 20, w, h);
-      }
-      ctx.fillStyle = "rgba(0,0,0,0.45)";
-      ctx.fillRect(0, 0, 800, 44);
-      ctx.fillStyle = "#ffe4a0";
-      ctx.font = "bold 26px Georgia, serif";
-      ctx.textAlign = "center";
-      ctx.fillText("Vadleső — " + state.place.name, 400, 32);
+    var finish = function () {
       state.photoDataUrl = canvas.toDataURL("image/jpeg", 0.85);
       var preview = $("adventure-photo-preview");
       preview.src = state.photoDataUrl;
       preview.classList.remove("hidden");
       show($("adventure-save-story-button"));
       var note = $("adventure-ar-note");
-      if (note) note.textContent = "Elkészült a fénykép! Írd meg a saját történeted, és mentsd el.";
+      if (note) {
+        note.textContent = state.specialTaken
+          ? "✨ Különleges pillanat — sikerült elkapnod! +10 extra XP. Írd meg a saját történeted, és mentsd el."
+          : "Elkészült a fénykép! Írd meg a saját történeted, és mentsd el.";
+      }
     };
-    if (state.arMode === "camera" && video && video.videoWidth) {
+    // Videó módban: az aktuális képkocka a fénykép.
+    if (state.arMode === "video" && video && video.videoWidth) {
+      state.specialTaken = state.specialMoment;
+      if (state.specialTaken) {
+        award(10, "kulonleges-pillanat");
+        stopMomentTimer();
+        var photoBtn = $("adventure-photo-button");
+        if (photoBtn) {
+          photoBtn.classList.remove("adventure-photo-hot");
+          photoBtn.textContent = "📷 Lefényképezem!";
+        }
+      }
       var vw = video.videoWidth, vh = video.videoHeight;
       var scale = Math.max(800 / vw, 600 / vh);
       var dw = vw * scale, dh = vh * scale;
       ctx.drawImage(video, (800 - dw) / 2, (600 - dh) / 2, dw, dh);
-      drawOverlay();
-    } else {
-      // Képkeret mód: a játék erdei kezdőképe a háttér.
-      var bg = new Image();
-      bg.onload = function () {
-        ctx.drawImage(bg, 0, 0, 800, 600);
-        drawOverlay();
-      };
-      bg.onerror = function () {
-        ctx.fillStyle = "#244b32";
-        ctx.fillRect(0, 0, 800, 600);
-        drawOverlay();
-      };
-      bg.src = "assets/images/start.png";
+      drawPhotoCaption(ctx);
+      finish();
+      return;
     }
+    // Képkeret mód: erdei színátmenet háttér + állatfotó.
+    var grad = ctx.createLinearGradient(0, 0, 0, 600);
+    grad.addColorStop(0, "#2c5a3c");
+    grad.addColorStop(1, "#163522");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 800, 600);
+    ctx.fillStyle = "#3a6b46";
+    ctx.beginPath();
+    ctx.arc(150, 520, 180, 0, Math.PI * 2);
+    ctx.arc(650, 540, 200, 0, Math.PI * 2);
+    ctx.fill();
+    if (overlay && overlay.complete && overlay.naturalWidth) {
+      var w = 420, h = 420 * overlay.naturalHeight / overlay.naturalWidth;
+      if (h > 400) { h = 400; w = 400 * overlay.naturalWidth / overlay.naturalHeight; }
+      ctx.drawImage(overlay, (800 - w) / 2, 600 - h - 20, w, h);
+    }
+    drawPhotoCaption(ctx);
+    finish();
+  }
+
+  // "Nem fényképezem le": az állat elsétál, a történet fotó nélkül
+  // is megmarad — "Láttam, de nem zavartam meg".
+  function skipARPhoto() {
+    state.skippedPhoto = true;
+    state.photoDataUrl = null;
+    stopMomentTimer();
+    var photoBtn = $("adventure-photo-button");
+    if (photoBtn) photoBtn.classList.remove("adventure-photo-hot");
+    var input = $("adventure-story-input");
+    input.value = "Láttam egy " +
+      (SPECIES_WITH_SUFFIX[state.place.speciesId] || state.species.name.toLowerCase() + "val") +
+      " a " + state.place.name + " környékén, de nem zavartam meg — hadd éljen nyugodtan.";
+    show($("adventure-save-story-button"));
+    var note = $("adventure-ar-note");
+    if (note) note.textContent = "Az állat elsétált — de a találkozás megmarad a történetedben. Írd meg, és mentsd el!";
   }
 
   function saveStory() {
-    if (!state.photoDataUrl) return;
     var text = ($("adventure-story-input").value || "").trim() ||
-      "Találkoztam egy " + state.species.name.toLowerCase() + "val.";
+      (state.skippedPhoto
+        ? "Láttam egy " + state.species.name.toLowerCase() + "t, de nem zavartam meg."
+        : "Találkoztam egy " + state.species.name.toLowerCase() + "val.");
     var stories = [];
     try { stories = JSON.parse(localStorage.getItem("vadlesoMyStories") || "[]"); } catch (e) { stories = []; }
     if (!Array.isArray(stories)) stories = [];
@@ -1187,7 +1434,9 @@
       placeId: state.place.id,
       placeName: state.place.name,
       date: new Date().toISOString(),
-      photo: state.photoDataUrl,
+      photo: state.photoDataUrl || "",
+      specialMoment: !!state.specialTaken,
+      skippedPhoto: !!state.skippedPhoto,
       story: text
     });
     stories = stories.slice(0, 20);
@@ -1199,6 +1448,7 @@
     }
     stopHeartbeat();
     stopARCamera();
+    stopMomentTimer();
     clearState();
     renderMyStories();
     show($("adventure-view-stories-button"));
@@ -1223,9 +1473,12 @@
       card.className = "my-story-card";
       var date = "";
       try { date = new Date(s.date).toLocaleDateString("hu-HU"); } catch (e) { date = ""; }
+      var badge = s.specialMoment ? " ✨ Különleges pillanat" : "";
       card.innerHTML =
-        '<img src="' + s.photo + '" alt="' + (s.speciesName || "állat") + '">' +
-        "<strong>" + (s.speciesName || "") + " — " + (s.placeName || "") + "</strong>" +
+        (s.photo
+          ? '<img src="' + s.photo + '" alt="' + (s.speciesName || "állat") + '">'
+          : '<p class="my-story-no-photo">📷 Nem fényképeztem le — csak megfigyeltem.</p>') +
+        "<strong>" + (s.speciesName || "") + " — " + (s.placeName || "") + badge + "</strong>" +
         "<small>" + date + "</small>" +
         "<p>" + (s.story || "") + "</p>";
       list.appendChild(card);
@@ -1259,7 +1512,7 @@
       storyText || (place.description ? place.description + " Vajon merre ment?" : "");
     $("adventure-story-type").textContent =
       "🔭 Megfigyelőpont: " + (VIEWPOINTS[place.type] || "megfigyelőpont") +
-      " — a les nem mindig les: lehet kilátó, tanösvény, vagy bármi, amit kiránduláskor használnak.";
+      " — a megfigyelőpont nem mindig les: lehet kilátó, tanösvény, vagy bármi, amit kiránduláskor használnak.";
     $("adventure-story-safety").textContent =
       "🛡️ " + (place.safetyNote || "Csak jelölt ösvényeken, felnőttel menj!");
     show($("adventure-story"));
@@ -1290,6 +1543,7 @@
     stopHeartbeat();
     stopCompassUpdates();
     stopARCamera();
+    stopMomentTimer();
     state.place = null;
     state.species = null;
     state.step = 0;
@@ -1343,6 +1597,8 @@
     if (walk) walk.addEventListener("click", startTracksGame);
     var photo = $("adventure-photo-button");
     if (photo) photo.addEventListener("click", takeARPhoto);
+    var skipPhoto = $("adventure-skip-photo-button");
+    if (skipPhoto) skipPhoto.addEventListener("click", skipARPhoto);
     var fox3d = $("adventure-fox3d-button");
     if (fox3d) fox3d.addEventListener("click", function () {
       if (typeof window.startFoxEncounter === "function") window.startFoxEncounter();
@@ -1372,6 +1628,7 @@
           stopHeartbeat();
           stopCompassUpdates();
           stopARCamera();
+          stopMomentTimer();
         }
       });
       viewObserver.observe(exploreView, { attributes: true, attributeFilter: ["class"] });
