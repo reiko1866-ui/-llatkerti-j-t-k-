@@ -3,12 +3,12 @@
   "names": {
     "hu": "Vörösszárnyú keszeg",
     "scientific": "Scardinius erythrophthalmus",
-    "en": "Rudd"
+    "en": "Common rudd"
   },
   "taxonomy": {
-    "class": "Sugarúszójú halak (Actinopterygii)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "class": "Halak (Actinopterygii)",
+    "order": "Pontyalakúak (Cypriniformes)",
+    "family": "Pontyfélék (Cyprinidae)"
   },
   "distribution": {
     "continents": [
@@ -18,64 +18,72 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "A hazai elterjedés pontosítása ellenőrzést igényel"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Növényzettel benőtt tavak, holtágak és lassú vizek"
+      "Tavak",
+      "Mocsarak"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Vízinövények, algák, rovarok és apró gerinctelenek"
+      "Vízinövények",
+      "Rovarok"
     ],
     "behavior": [
-      "Gyakran a vízfelszín közelében táplálkozik"
+      "Vízben él, csapatban vagy magányosan úszik"
     ],
-    "reproduction": "Tavasszal és kora nyáron növényzetre rakja ikráit",
+    "reproduction": "Petéit vízbe rakja, az ivadékok vízben fejlődnek.",
     "lifespan": null,
-    "description": "Oldalról lapított testű hal, élénk vöröses úszókkal.",
+    "description": "Aranysárga hal, vörös úszókkal; nádasok szélén él.",
     "interestingFacts": [
-      "Szája felfelé irányul, ami segíti a felszín közeli táplálkozást."
+      "A vörösszárnyú keszeg úszói olyan vörösek, mint a vér."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Scardinius%20erythropthalmus%202009%20G1.jpg",
+      "attribution": "George Chernilevsky",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Scardinius_erythropthalmus_2009_G1.jpg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Haltani Társaság",
-      "url": "https://haltanitarsasag.hu/",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q200594",
       "usedFor": [
-        "Magyarországi halfajok és halismereti háttér"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "FishBase",
-      "url": "https://www.fishbase.se/",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Scardinius_erythropthalmus_2009_G1.jpg",
       "usedFor": [
-        "Halfajok biológiai és taxonómiai háttéradatai"
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "Public domain"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

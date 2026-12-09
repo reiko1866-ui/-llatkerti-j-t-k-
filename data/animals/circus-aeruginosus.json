@@ -1,0 +1,91 @@
+{
+  "id": "circus-aeruginosus",
+  "names": {
+    "hu": "Barna rétihéja",
+    "scientific": "Circus aeruginosus",
+    "en": "Western marsh harrier"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Lúdalakúak (Anseriformes)",
+    "family": "Récefélék (Anatidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Nádasok",
+      "Mocsarak"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Békák",
+      "Kis madarak",
+      "Egerek"
+    ],
+    "behavior": [
+      "Nappal aktív",
+      "Fészkét gondosan építi, fiókáit eteti"
+    ],
+    "reproduction": "Fészekben költ, tojásait kotolja, fiókáit eteti.",
+    "lifespan": null,
+    "description": "Nádas fölött alacsonyan köröző ragadozó madár.",
+    "interestingFacts": [
+      "A barna rétihéja nádas fölött V alakban tartott szárnnyal repül."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Busard%20des%20roseaux%20Circus%20aeruginosus%20DSC%203073-p%20%2848841507981%29.jpg",
+      "attribution": "Pierre-Marie Epiney",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Busard_des_roseaux_Circus_aeruginosus_DSC_3073-p_%2848841507981%29.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q26431",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Busard_des_roseaux_Circus_aeruginosus_DSC_3073-p_%2848841507981%29.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

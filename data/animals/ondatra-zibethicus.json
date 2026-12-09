@@ -1,0 +1,91 @@
+{
+  "id": "ondatra-zibethicus",
+  "names": {
+    "hu": "Pézsmapocok",
+    "scientific": "Ondatra zibethicus",
+    "en": "Muskrat"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Rágcsálók (Rodentia)",
+    "family": "Hörcsögfélék (Cricetidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Tavak",
+      "Folyók",
+      "Mocsarak"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Vízinövények",
+      "Nád"
+    ],
+    "behavior": [
+      "Többnyire hajnalban és alkonyatkor aktív",
+      "Rejtőzködő életmódot folytat"
+    ],
+    "reproduction": "A nőstény évente általában egy almot nevel.",
+    "lifespan": null,
+    "description": "Észak-Amerikából betelepített vízi rágcsáló; növényi anyagból várat épít.",
+    "interestingFacts": [
+      "A pézsmapocok nevét a hímek pézsmaillatú mirigyváladékáról kapta."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ondatra%20zibethicus%20FWS.jpg",
+      "attribution": "David Menke",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Ondatra_zibethicus_FWS.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q26283",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Ondatra_zibethicus_FWS.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "Public domain"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

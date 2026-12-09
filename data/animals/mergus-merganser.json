@@ -1,0 +1,89 @@
+{
+  "id": "mergus-merganser",
+  "names": {
+    "hu": "Nagy bukó",
+    "scientific": "Mergus merganser",
+    "en": "Common merganser"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Lúdalakúak (Anseriformes)",
+    "family": "Récefélék (Anatidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Tavak",
+      "Folyók"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Halak"
+    ],
+    "behavior": [
+      "Nappal aktív",
+      "Fészkét gondosan építi, fiókáit eteti"
+    ],
+    "reproduction": "Fészekben költ, tojásait kotolja, fiókáit eteti.",
+    "lifespan": null,
+    "description": "Nagy, halászó réce, csőre keskeny és fogazott; télen érkezik.",
+    "interestingFacts": [
+      "A nagy bukó csőre szélén apró fogak vannak, hogy a hal ki ne csússzon."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Female%20Mergus%20merganser%20americanus%20at%20Las%20Gallinas%20Wildlife%20Ponds.jpg",
+      "attribution": "Frank Schulenburg",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Female_Mergus_merganser_americanus_at_Las_Gallinas_Wildlife_Ponds.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q180991",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Female_Mergus_merganser_americanus_at_Las_Gallinas_Wildlife_Ponds.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

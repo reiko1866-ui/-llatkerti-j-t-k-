@@ -1,0 +1,90 @@
+{
+  "id": "gallinula-chloropus",
+  "names": {
+    "hu": "Vízityúk",
+    "scientific": "Gallinula chloropus",
+    "en": "Common moorhen"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Lúdalakúak (Anseriformes)",
+    "family": "Récefélék (Anatidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Tavak",
+      "Mocsarak"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Vízinövények",
+      "Rovarok"
+    ],
+    "behavior": [
+      "Nappal aktív",
+      "Fészkét gondosan építi, fiókáit eteti"
+    ],
+    "reproduction": "Fészekben költ, tojásait kotolja, fiókáit eteti.",
+    "lifespan": null,
+    "description": "Fekete vízimadár, vörös homlokpajzzsal és sárga csőrheggyel.",
+    "interestingFacts": [
+      "A vízityúk fiókái már egy napos korukban úsznak."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Common%20Moorhen%20%28Gallinula%20chloropus%20pyrrhorrhoa%29%2C%20Mauritius.jpg",
+      "attribution": "gailhampshire from Cradley, Malvern, U.K",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_Moorhen_%28Gallinula_chloropus_pyrrhorrhoa%29%2C_Mauritius.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q18847",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Common_Moorhen_%28Gallinula_chloropus_pyrrhorrhoa%29%2C_Mauritius.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY 2.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

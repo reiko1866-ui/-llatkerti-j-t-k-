@@ -1,0 +1,90 @@
+{
+  "id": "anas-acuta",
+  "names": {
+    "hu": "Nyílfarkú réce",
+    "scientific": "Anas acuta",
+    "en": "Northern pintail"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Lúdalakúak (Anseriformes)",
+    "family": "Récefélék (Anatidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Tavak",
+      "Mocsarak"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Magvak",
+      "Vízinövények"
+    ],
+    "behavior": [
+      "Nappal aktív",
+      "Fészkét gondosan építi, fiókáit eteti"
+    ],
+    "reproduction": "Fészekben költ, tojásait kotolja, fiókáit eteti.",
+    "lifespan": null,
+    "description": "Karcsú réce, a hím farka hosszú, hegyes nyílra emlékeztet.",
+    "interestingFacts": [
+      "A nyílfarkú réce farka akár 10 cm-rel is hosszabb, mint a testének többi része."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Male%20northern%20pintail%20at%20Llano%20Seco.jpg",
+      "attribution": "Frank Schulenburg",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Male_northern_pintail_at_Llano_Seco.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q25450",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Male_northern_pintail_at_Llano_Seco.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

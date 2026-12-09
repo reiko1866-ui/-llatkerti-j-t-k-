@@ -1,0 +1,88 @@
+{
+  "id": "rhodeus-amarus",
+  "names": {
+    "hu": "Szivárványos ökle",
+    "scientific": "Rhodeus amarus",
+    "en": "European bitterling"
+  },
+  "taxonomy": {
+    "class": "Halak (Actinopterygii)",
+    "order": "Pontyalakúak (Cypriniformes)",
+    "family": "Pontyfélék (Cyprinidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Tavak",
+      "Holtágak"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Vízinövények"
+    ],
+    "behavior": [
+      "Vízben él, csapatban vagy magányosan úszik"
+    ],
+    "reproduction": "Petéit vízbe rakja, az ivadékok vízben fejlődnek.",
+    "lifespan": null,
+    "description": "Kis, színes hal; petéit kagylókba rakja.",
+    "interestingFacts": [
+      "A szivárványos ökle petéit édesvízi kagylókba rakja, ahol a kicsik védve fejlődnek."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rhodeus%20amarus%202008%20G1.jpg",
+      "attribution": "George Chernilevsky",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Rhodeus_amarus_2008_G1.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1402074",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Rhodeus_amarus_2008_G1.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "Public domain"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

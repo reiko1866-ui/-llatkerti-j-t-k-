@@ -1,0 +1,90 @@
+{
+  "id": "limax-maximus",
+  "names": {
+    "hu": "Nagy meztelencsiga",
+    "scientific": "Limax maximus",
+    "en": "Leopard slug"
+  },
+  "taxonomy": {
+    "class": "Csigák (Gastropoda)",
+    "order": "Tüdőscsigák (Stylommatophora)",
+    "family": "Meztelencsigafélék (Limacidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Kertek",
+      "Pincék",
+      "Erdők"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Levelek",
+      "Gombák"
+    ],
+    "behavior": [
+      "Nappal vagy éjszaka aktív, élőhelyéhez alkalmazkodott"
+    ],
+    "reproduction": "Petékkel szaporodik, lárvái az élőhelyen fejlődnek.",
+    "lifespan": null,
+    "description": "Ház nélküli csiga, szürke, foltos testtel; akár 20 cm-es is lehet.",
+    "interestingFacts": [
+      "A nagy meztelencsiga olyan hosszú, mint egy ceruza."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Limax%20maximus%20MHNT.jpg",
+      "attribution": "Didier Descouens",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Limax_maximus_MHNT.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q854808",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Limax_maximus_MHNT.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

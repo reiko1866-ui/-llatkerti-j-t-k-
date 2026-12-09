@@ -1,0 +1,90 @@
+{
+  "id": "coturnix-coturnix",
+  "names": {
+    "hu": "Fürj",
+    "scientific": "Coturnix coturnix",
+    "en": "Common quail"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Lúdalakúak (Anseriformes)",
+    "family": "Récefélék (Anatidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Rétek",
+      "Szántóföldek"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Magvak",
+      "Rovarok"
+    ],
+    "behavior": [
+      "Nappal aktív",
+      "Fészkét gondosan építi, fiókáit eteti"
+    ],
+    "reproduction": "Fészekben költ, tojásait kotolja, fiókáit eteti.",
+    "lifespan": null,
+    "description": "Apró tyúkféle, rejtőzködő életmódú; jellegzetes 'pity-palaty' hangja van.",
+    "interestingFacts": [
+      "A fürj hangja alapján könnyebb megtalálni, mint meglátni — olyan jól rejtőzködik."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Coturnix%20coturnix%2C%20Fraunberg%2C%20Bayern%2C%20Deutschland%202%2C%20Ausschnitt.jpg",
+      "attribution": "christoph_moning",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Coturnix_coturnix%2C_Fraunberg%2C_Bayern%2C_Deutschland_2%2C_Ausschnitt.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q28358",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Coturnix_coturnix%2C_Fraunberg%2C_Bayern%2C_Deutschland_2%2C_Ausschnitt.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY 4.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

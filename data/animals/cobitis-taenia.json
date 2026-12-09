@@ -1,0 +1,88 @@
+{
+  "id": "cobitis-taenia",
+  "names": {
+    "hu": "Vágócsík",
+    "scientific": "Cobitis taenia",
+    "en": "Spined loach"
+  },
+  "taxonomy": {
+    "class": "Halak (Actinopterygii)",
+    "order": "Pontyalakúak (Cypriniformes)",
+    "family": "Csíkfélék (Cobitidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Folyók",
+      "Patakok"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Rovarok"
+    ],
+    "behavior": [
+      "Vízben él, csapatban vagy magányosan úszik"
+    ],
+    "reproduction": "Petéit vízbe rakja, az ivadékok vízben fejlődnek.",
+    "lifespan": null,
+    "description": "Kis hal, szeménél tüske van; homokos fenéken él.",
+    "interestingFacts": [
+      "A vágócsík szeménél egy kis tüske van, amivel megvédi magát."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cobitis%20taenia%20141511035.jpg",
+      "attribution": "Julien Renoult",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cobitis_taenia_141511035.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q728408",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Cobitis_taenia_141511035.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY 4.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

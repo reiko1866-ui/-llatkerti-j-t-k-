@@ -1,0 +1,92 @@
+{
+  "id": "neomys-fodiens",
+  "names": {
+    "hu": "Vízi cickány",
+    "scientific": "Neomys fodiens",
+    "en": "Eurasian water shrew"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Rovarevők (Eulipotyphla)",
+    "family": "Cickányfélék (Soricidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Patakok",
+      "Tavak partja",
+      "Mocsarak"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Vízi rovarok",
+      "Kis halak",
+      "Csigák"
+    ],
+    "behavior": [
+      "Többnyire hajnalban és alkonyatkor aktív",
+      "Rejtőzködő életmódot folytat"
+    ],
+    "reproduction": "A nőstény évente általában egy almot nevel.",
+    "lifespan": null,
+    "description": "Fekete bundájú, vízben is ügyesen úszó cickány; lábán úszószegély van.",
+    "interestingFacts": [
+      "Bundája vízlepergető, így úszás után szinte száraz marad."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Neomys%20fodiens%20TF%20090829.jpg",
+      "attribution": "Accipiter (R. Altenkamp, Berlin)",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Neomys_fodiens_TF_090829.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q465986",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Neomys_fodiens_TF_090829.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

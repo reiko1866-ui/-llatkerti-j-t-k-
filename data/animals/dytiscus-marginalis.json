@@ -1,0 +1,88 @@
+{
+  "id": "dytiscus-marginalis",
+  "names": {
+    "hu": "Közönséges búvárbogár",
+    "scientific": "Dytiscus marginalis",
+    "en": "Great diving beetle"
+  },
+  "taxonomy": {
+    "class": "Rovarok (Insecta)",
+    "order": "Bogarak (Coleoptera)",
+    "family": "Csíkbogárfélék (Dytiscidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Tavak"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Vízi rovarok",
+      "Kis halak"
+    ],
+    "behavior": [
+      "Nappal vagy éjszaka aktív, élőhelyéhez alkalmazkodott"
+    ],
+    "reproduction": "Petékkel szaporodik, lárvái az élőhelyen fejlődnek.",
+    "lifespan": null,
+    "description": "Nagy vízi bogár, úszólábakkal; víz alatt vadászik.",
+    "interestingFacts": [
+      "A búvárbogár a hasán lévő légbuborékkal lélegzik a víz alatt."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dytiscus%20marginalis%2001%20by-dpckk.jpg",
+      "attribution": "Dytiscus_marginalis_01_by-dpc.jpg: David Perez\nderivative work: B kimmel (talk)",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dytiscus_marginalis_01_by-dpckk.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q20851",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Dytiscus_marginalis_01_by-dpckk.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY 3.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

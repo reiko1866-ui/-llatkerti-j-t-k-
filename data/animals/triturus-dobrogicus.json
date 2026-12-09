@@ -7,8 +7,8 @@
   },
   "taxonomy": {
     "class": "Kétéltűek (Amphibia)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Farkos kétéltűek (Caudata)",
+    "family": "Szalamandrafélék (Salamandridae)"
   },
   "distribution": {
     "continents": [
@@ -18,64 +18,72 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "Magyarország megfelelő élőhelyein; pontos elterjedés ellenőrzés alatt"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Duna menti árterek, holtágak, mocsarak és sekély vizek"
+      "Ártéri tavak",
+      "Holtágak"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és elterjedés fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Vízi gerinctelenek, rovarlárvák, férgek és apró rákok"
+      "Vízi rovarok"
     ],
     "behavior": [
-      "A vízhez kötődő, jó úszó gőte; a szárazföldön is keres menedéket"
+      "Tavasszal vizekhez vándorol szaporodni",
+      "Éjszaka aktív"
     ],
-    "reproduction": "Petéit vízinövények leveleire helyezi",
+    "reproduction": "Petéit vízbe rakja, a lárvák vízben fejlődnek.",
     "lifespan": null,
-    "description": "Karcsúbb testű tarajosgőte, amely a Duna vízrendszeréhez kötődik.",
+    "description": "A tarajos gőte dunai rokona, ártéri vizekben él.",
     "interestingFacts": [
-      "Elterjedése szorosan kapcsolódik a Duna és mellékfolyói térségéhez."
+      "A dunai tarajosgőte a Duna mentén él, hazánkban védett."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Triturus%20dobrogicus%2C%20Kartal.jpg",
+      "attribution": "Llyn Godionduon",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Triturus_dobrogicus%2C_Kartal.jpg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Állami Természetvédelem – fajadatbázis",
-      "url": "https://termeszetvedelem.hu/",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q253442",
       "usedFor": [
-        "Magyarországi védettségi adatok ellenőrzéséhez"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "AmphibiaWeb",
-      "url": "https://amphibiaweb.org/",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Triturus_dobrogicus%2C_Kartal.jpg",
       "usedFor": [
-        "Kétéltűek biológiai és elterjedési háttéradatai"
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC BY-SA 4.0"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A források háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

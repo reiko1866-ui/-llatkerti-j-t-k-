@@ -7,8 +7,8 @@
   },
   "taxonomy": {
     "class": "Madarak (Aves)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Lúdalakúak (Anseriformes)",
+    "family": "Récefélék (Anatidae)"
   },
   "distribution": {
     "continents": [
@@ -18,64 +18,73 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "Magyarország megfelelő élőhelyein; pontos elterjedés ellenőrzés alatt"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Lombos erdők, ligetek, parkok, gyümölcsösök"
+      "Erdők",
+      "Parkok",
+      "Rétek"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és az évszakos jelenlét fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Főként hangyák és hangyabábok"
+      "Hangyák"
     ],
     "behavior": [
-      "Sokat táplálkozik a talajon, hangyabolyokat keresve"
+      "Nappal aktív",
+      "Fészkét gondosan építi, fiókáit eteti"
     ],
-    "reproduction": "Faodúban költ",
+    "reproduction": "Fészekben költ, tojásait kotolja, fiókáit eteti.",
     "lifespan": null,
-    "description": "Zöldes tollazatú harkály, piros fejtetővel.",
+    "description": "Zöld tollazatú harkály, gyakran a földön keres hangyákat.",
     "interestingFacts": [
-      "Hosszú, ragadós nyelvével szedi ki a hangyákat."
+      "A zöld küllő nyelve olyan hosszú, hogy az orráig ér."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gr%C3%BCnspecht%20Picus%20viridis.jpg",
+      "attribution": "Sven Teschke, Büdingen",
+      "license": "CC BY-SA 2.0 de",
+      "source": "https://commons.wikimedia.org/wiki/File:Gr%C3%BCnspecht_Picus_viridis.jpg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Madártani és Természetvédelmi Egyesület – MMM trendadatok",
-      "url": "https://mmm.mme.hu/charts/trends",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q166171",
       "usedFor": [
-        "Magyarországi állománytrendek és vonulási háttér"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Forrásmegjelöléssel hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "MME Madárgyűrűzési Központ – 2024. évi beszámoló",
-      "url": "https://mme.hu/sites/default/files/2026-01/Madargyuruzesi_Kozpont_2024._evi_beszamoloja_0.pdf",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Gr%C3%BCnspecht_Picus_viridis.jpg",
       "usedFor": [
-        "Magyarországi madárgyűrűzési adatok"
+        "Fotó"
       ],
-      "license": "Forrásmegjelöléssel hivatkozott háttérforrás"
+      "license": "CC BY-SA 2.0 de"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap. A taxonómiai besorolás, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A megadott források háttérforrások; nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

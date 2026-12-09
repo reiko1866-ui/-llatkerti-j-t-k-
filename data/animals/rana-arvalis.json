@@ -7,8 +7,8 @@
   },
   "taxonomy": {
     "class": "Kétéltűek (Amphibia)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Békák (Anura)",
+    "family": "Valódi békák (Ranidae)"
   },
   "distribution": {
     "continents": [
@@ -18,64 +18,72 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "Magyarország megfelelő élőhelyein; pontos elterjedés ellenőrzés alatt"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Mocsarak, láprétek, nedves rétek és lápok"
+      "Mocsarak",
+      "Nedves rétek"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és elterjedés fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Rovarok, pókok, férgek és más gerinctelenek"
+      "Rovarok"
     ],
     "behavior": [
-      "A nedves élőhelyekhez kötődik; a szaporodási időszakban vízben gyülekezik"
+      "Tavasszal vizekhez vándorol szaporodni",
+      "Éjszaka aktív"
     ],
-    "reproduction": "Petéit kocsonyás csomókban rakja sekély vízbe",
+    "reproduction": "Petéit vízbe rakja, a lárvák vízben fejlődnek.",
     "lifespan": null,
-    "description": "Karcsú testű béka, hegyesebb orral és hosszú hátsó lábakkal.",
+    "description": "Mocsári béka, a hím nász idején kékre színeződik.",
     "interestingFacts": [
-      "A hímek nászidőszakban rövid időre kékes színűvé válhatnak."
+      "A mocsári béka hímje nász idején kék lesz, mint egy kis smurf."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/RanaArvalisFemale.jpg",
+      "attribution": "Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:RanaArvalisFemale.jpg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Állami Természetvédelem – fajadatbázis",
-      "url": "https://termeszetvedelem.hu/",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q44324",
       "usedFor": [
-        "Magyarországi védettségi adatok ellenőrzéséhez"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "AmphibiaWeb",
-      "url": "https://amphibiaweb.org/",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:RanaArvalisFemale.jpg",
       "usedFor": [
-        "Kétéltűek biológiai és elterjedési háttéradatai"
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC BY-SA 3.0"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A források háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

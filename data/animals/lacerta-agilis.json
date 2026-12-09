@@ -7,75 +7,85 @@
   },
   "taxonomy": {
     "class": "Hüllők (Reptilia)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Pikkelyes hüllők (Squamata)",
+    "family": "Valódi gyíkok (Lacertidae)"
   },
   "distribution": {
     "continents": [
       "Európa"
     ],
     "countries": [
-      "Magyarország (fajspecifikus előfordulás ellenőrzendő)"
+      "Magyarország"
     ],
     "hungarianRegions": [
-      "A hazai előfordulás és elterjedés fajspecifikus ellenőrzést igényel"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Rétek, erdőszélek, homokos területek és cserjések"
+      "Rétek",
+      "Erdőszélek",
+      "Homokos területek"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és elterjedés fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Rovarok, pókok és más gerinctelenek"
+      "Rovarok",
+      "Pókok"
     ],
     "behavior": [
-      "Nappal aktív; napozik, majd veszély esetén gyorsan fedezékbe húzódik"
+      "Nappal aktív, napozni szeret",
+      "Télen nyugalmi állapotba kerül"
     ],
-    "reproduction": "Tojásait laza, napos talajba rakja",
+    "reproduction": "Tojásokat rak, vagy elevenen szüli meg kicsinyeit.",
     "lifespan": null,
-    "description": "Zömökebb testű gyík; a hím nászidőszakban zöld oldalszínt viselhet.",
+    "description": "Közepes termetű gyík; a hím nász idején zöldre színeződik.",
     "interestingFacts": [
-      "A hímek tavaszi színezete különösen feltűnő."
+      "A fürge gyík hímje tavasszal élénkzöldre vált, mint egy kis sárkány."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jaszczurka.jpg",
+      "attribution": "Krzysztof Mizera",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jaszczurka.jpg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Állami Természetvédelem",
-      "url": "https://termeszetvedelem.hu/",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q148595",
       "usedFor": [
-        "Magyarországi fajvédelmi és természetvédelmi háttér"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "The Reptile Database",
-      "url": "https://reptile-database.reptarium.cz/",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Jaszczurka.jpg",
       "usedFor": [
-        "Hüllők taxonómiai és elterjedési háttéradatai"
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC BY-SA 3.0"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A források háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

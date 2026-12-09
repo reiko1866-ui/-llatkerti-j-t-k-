@@ -1,0 +1,89 @@
+{
+  "id": "scutigera-coleoptrata",
+  "names": {
+    "hu": "Házi százlábú",
+    "scientific": "Scutigera coleoptrata",
+    "en": "House centipede"
+  },
+  "taxonomy": {
+    "class": "Soklábúak (Myriapoda)",
+    "order": "Százlábúak (Scutigeromorpha)",
+    "family": "Házi százlábúfélék (Scutigeridae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Házak",
+      "Pincék"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Rovarok",
+      "Pókok"
+    ],
+    "behavior": [
+      "Nappal vagy éjszaka aktív, élőhelyéhez alkalmazkodott"
+    ],
+    "reproduction": "Petékkel szaporodik, lárvái az élőhelyen fejlődnek.",
+    "lifespan": null,
+    "description": "Hosszú lábú, gyors százlábú, házakban él; pókokra vadászik.",
+    "interestingFacts": [
+      "A házi százlábú olyan gyors, hogy szinte el sem lehet kapni."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Scutigera%20coleoptrata%20MHNT.jpg",
+      "attribution": "Didier Descouens",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Scutigera_coleoptrata_MHNT.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q367643",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Scutigera_coleoptrata_MHNT.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

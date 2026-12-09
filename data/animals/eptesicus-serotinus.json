@@ -1,0 +1,91 @@
+{
+  "id": "eptesicus-serotinus",
+  "names": {
+    "hu": "Közönséges késeidenevér",
+    "scientific": "Eptesicus serotinus",
+    "en": "Serotine bat"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Denevérek (Chiroptera)",
+    "family": "Simaorrú denevérek (Vespertilionidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Épületek",
+      "Padlások",
+      "Parkok"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Éjszakai rovarok",
+      "Bogarak"
+    ],
+    "behavior": [
+      "Többnyire hajnalban és alkonyatkor aktív",
+      "Rejtőzködő életmódot folytat"
+    ],
+    "reproduction": "A nőstény évente általában egy almot nevel.",
+    "lifespan": null,
+    "description": "Nagy denevér, gyakran házak padlásán él; késő este repül ki.",
+    "interestingFacts": [
+      "A késeidenevér nevéhez hűen későn, sötétedés után indul vadászni."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Eptesicus%20serotinus.jpg",
+      "attribution": "Mnolf",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Eptesicus_serotinus.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q214869",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Eptesicus_serotinus.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

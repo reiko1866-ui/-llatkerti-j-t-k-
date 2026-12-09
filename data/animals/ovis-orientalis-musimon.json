@@ -1,0 +1,90 @@
+{
+  "id": "ovis-orientalis-musimon",
+  "names": {
+    "hu": "Muflon",
+    "scientific": "Ovis orientalis musimon",
+    "en": "Mouflon"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Párosujjú patások (Artiodactyla)",
+    "family": "Tülkösszarvúak (Bovidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Hegyvidéki erdők",
+      "Sziklás területek"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Füvek",
+      "Levelek"
+    ],
+    "behavior": [
+      "Többnyire hajnalban és alkonyatkor aktív",
+      "Rejtőzködő életmódot folytat"
+    ],
+    "reproduction": "A nőstény évente általában egy almot nevel.",
+    "lifespan": null,
+    "description": "Vad juhfaj, a kosok nagy, csavarodott szarvat viselnek.",
+    "interestingFacts": [
+      "A muflon kos szarva akár 80 cm hosszúra is megnőhet."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mufflon-02.jpg",
+      "attribution": "Unknown authorUnknown author",
+      "license": "CC BY-SA 2.0 de",
+      "source": "https://commons.wikimedia.org/wiki/File:Mufflon-02.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q993274",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Mufflon-02.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY-SA 2.0 de"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

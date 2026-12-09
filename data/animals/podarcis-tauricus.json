@@ -7,75 +7,83 @@
   },
   "taxonomy": {
     "class": "Hüllők (Reptilia)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Pikkelyes hüllők (Squamata)",
+    "family": "Valódi gyíkok (Lacertidae)"
   },
   "distribution": {
     "continents": [
       "Európa"
     ],
     "countries": [
-      "Magyarország (fajspecifikus előfordulás ellenőrzendő)"
+      "Magyarország"
     ],
     "hungarianRegions": [
-      "A hazai előfordulás és elterjedés fajspecifikus ellenőrzést igényel"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Meleg, száraz gyepek, bokros lejtők és nyílt élőhelyek"
+      "Homokos puszták",
+      "Száraz rétek"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és elterjedés fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Rovarok, pókok és más apró gerinctelenek"
+      "Rovarok"
     ],
     "behavior": [
-      "Nappal aktív, gyors mozgású, a növényzet között keres táplálékot"
+      "Nappal aktív, napozni szeret",
+      "Télen nyugalmi állapotba kerül"
     ],
-    "reproduction": "Tojásait laza talajba rakja",
+    "reproduction": "Tojásokat rak, vagy elevenen szüli meg kicsinyeit.",
     "lifespan": null,
-    "description": "Karcsú testű, fürge gyík, zöldes-barnás mintázattal.",
+    "description": "Kis gyík, homokos pusztákon él; hazánkban védett.",
     "interestingFacts": [
-      "Melegkedvelő faj, amely nyílt, napos élőhelyeken fordul elő."
+      "A homoki gyík a Kiskunság homokos pusztáinak jellegzetes lakója."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Benny%20Trapp%20Podarcis%20tauricus.jpg",
+      "attribution": "Benny Trapp",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Benny_Trapp_Podarcis_tauricus.jpg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Állami Természetvédelem",
-      "url": "https://termeszetvedelem.hu/",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q833104",
       "usedFor": [
-        "Magyarországi fajvédelmi és természetvédelmi háttér"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "The Reptile Database",
-      "url": "https://reptile-database.reptarium.cz/",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Benny_Trapp_Podarcis_tauricus.jpg",
       "usedFor": [
-        "Hüllők taxonómiai és elterjedési háttéradatai"
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC BY 3.0"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A források háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

@@ -1,0 +1,89 @@
+{
+  "id": "andrena-fulva",
+  "names": {
+    "hu": "Vörös bundásméh",
+    "scientific": "Andrena fulva",
+    "en": "Tawny mining bee"
+  },
+  "taxonomy": {
+    "class": "Rovarok (Insecta)",
+    "order": "Hártyásszárnyúak (Hymenoptera)",
+    "family": "Bundásméhfélék (Andrenidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Kertek",
+      "Rétek"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Nektár",
+      "Virágpor"
+    ],
+    "behavior": [
+      "Nappal vagy éjszaka aktív, élőhelyéhez alkalmazkodott"
+    ],
+    "reproduction": "Petékkel szaporodik, lárvái az élőhelyen fejlődnek.",
+    "lifespan": null,
+    "description": "Vörös bundájú méh, földbe ássa fészkét.",
+    "interestingFacts": [
+      "A vörös bundásméh tavasszal az elsők között jelenik meg."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Andrena%20fulva01.jpg",
+      "attribution": "Wikimedia Commons",
+      "license": "Attribution",
+      "source": "https://commons.wikimedia.org/wiki/File:Andrena_fulva01.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1970391",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Andrena_fulva01.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "Attribution"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

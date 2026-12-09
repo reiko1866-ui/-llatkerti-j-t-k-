@@ -1,0 +1,88 @@
+{
+  "id": "lymnaea-stagnalis",
+  "names": {
+    "hu": "Nagy mocsári csiga",
+    "scientific": "Lymnaea stagnalis",
+    "en": "Great pond snail"
+  },
+  "taxonomy": {
+    "class": "Csigák (Gastropoda)",
+    "order": "Tüdőscsigák (Basommatophora)",
+    "family": "Mocsáricsigafélék (Lymnaeidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Tavak",
+      "Mocsarak"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Algák"
+    ],
+    "behavior": [
+      "Nappal vagy éjszaka aktív, élőhelyéhez alkalmazkodott"
+    ],
+    "reproduction": "Petékkel szaporodik, lárvái az élőhelyen fejlődnek.",
+    "lifespan": null,
+    "description": "Nagy vízi csiga, hegyes házzal; tavakban él.",
+    "interestingFacts": [
+      "A nagy mocsári csiga a víz felszínén is tud lélegezni."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lymnaea%20stagnalis%2001.JPG",
+      "attribution": "H. Zell",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lymnaea_stagnalis_01.JPG"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q911251",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Lymnaea_stagnalis_01.JPG",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

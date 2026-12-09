@@ -1,0 +1,88 @@
+{
+  "id": "salticus-scenicus",
+  "names": {
+    "hu": "Zebrapók",
+    "scientific": "Salticus scenicus",
+    "en": "Zebra jumping spider"
+  },
+  "taxonomy": {
+    "class": "Pókszabásúak (Arachnida)",
+    "order": "Pókok (Araneae)",
+    "family": "Ugrópókfélék (Salticidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Falak",
+      "Kerítések"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Rovarok"
+    ],
+    "behavior": [
+      "Nappal vagy éjszaka aktív, élőhelyéhez alkalmazkodott"
+    ],
+    "reproduction": "Petékkel szaporodik, lárvái az élőhelyen fejlődnek.",
+    "lifespan": null,
+    "description": "Fekete-fehér csíkos, ugráló pók, kiváló látással.",
+    "interestingFacts": [
+      "A zebrapók olyan jól lát, hogy a zsákmányát messziről észreveszi, és ráugrik."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kaldari%20Salticus%20scenicus%20female%2001.jpg",
+      "attribution": "Kaldari",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kaldari_Salticus_scenicus_female_01.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q169513",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Kaldari_Salticus_scenicus_female_01.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

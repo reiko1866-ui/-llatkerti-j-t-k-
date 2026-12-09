@@ -3,12 +3,12 @@
   "names": {
     "hu": "Márna",
     "scientific": "Barbus barbus",
-    "en": "Barbel"
+    "en": "Common barbel"
   },
   "taxonomy": {
-    "class": "Sugarúszójú halak (Actinopterygii)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "class": "Halak (Actinopterygii)",
+    "order": "Pontyalakúak (Cypriniformes)",
+    "family": "Pontyfélék (Cyprinidae)"
   },
   "distribution": {
     "continents": [
@@ -18,64 +18,71 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "A hazai elterjedés pontosítása ellenőrzést igényel"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Közepes és nagy folyók, kavicsos és gyorsabb sodrású szakaszok"
+      "Folyók"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "A mederben élő rovarlárvák, férgek, puhatestűek és más gerinctelenek"
+      "Rovarok",
+      "Csigák"
     ],
     "behavior": [
-      "A fenék közelében keres táplálékot; bajuszszálai segítik a tájékozódást"
+      "Vízben él, csapatban vagy magányosan úszik"
     ],
-    "reproduction": "Folyóvízi kavicsos szakaszokon ívik",
+    "reproduction": "Petéit vízbe rakja, az ivadékok vízben fejlődnek.",
     "lifespan": null,
-    "description": "Hosszúkás testű hal, szája körül négy bajuszszállal.",
+    "description": "Nagy, bajuszos hal, gyors folyású vizekben él.",
     "interestingFacts": [
-      "Nevét a száj körüli bajuszszálairól kapta."
+      "A márna bajusza segít a táplálék megtalálásában a kavicsok között."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Barbel.jpg",
+      "attribution": "Neil Phillips from uk",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Barbel.jpg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Haltani Társaság",
-      "url": "https://haltanitarsasag.hu/",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q326219",
       "usedFor": [
-        "Magyarországi halfajok és halismereti háttér"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "FishBase",
-      "url": "https://www.fishbase.se/",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Barbel.jpg",
       "usedFor": [
-        "Halfajok biológiai és taxonómiai háttéradatai"
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC BY 2.0"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

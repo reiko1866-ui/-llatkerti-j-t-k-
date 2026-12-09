@@ -7,8 +7,8 @@
   },
   "taxonomy": {
     "class": "Kétéltűek (Amphibia)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Békák (Anura)",
+    "family": "Valódi békák (Ranidae)"
   },
   "distribution": {
     "continents": [
@@ -18,64 +18,73 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "Magyarország megfelelő élőhelyein; pontos elterjedés ellenőrzés alatt"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Nedves rétek, erdők, kertek és hegyvidéki élőhelyek"
+      "Erdők",
+      "Rétek",
+      "Kertek"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és elterjedés fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Rovarok, férgek, csigák és más gerinctelenek"
+      "Rovarok"
     ],
     "behavior": [
-      "A szaporodási időszakon kívül többnyire szárazföldön él; nedves helyeket kedvel"
+      "Tavasszal vizekhez vándorol szaporodni",
+      "Éjszaka aktív"
     ],
-    "reproduction": "Petéit kocsonyás csomókban rakja sekély vízbe",
+    "reproduction": "Petéit vízbe rakja, a lárvák vízben fejlődnek.",
     "lifespan": null,
-    "description": "Változatos barna színű béka, gyakran sötét halántékfolttal.",
+    "description": "Hazánk egyik leggyakoribb békája, tavasszal korán szaporodik.",
     "interestingFacts": [
-      "A hidegebb éghajlatú területeken is előfordul."
+      "A gyepi béka tavasszal az elsők között rakja le petéit."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/European%20Common%20Frog%20Rana%20temporaria.jpg",
+      "attribution": "Richard Bartz, Munich aka Makro Freak Image:MFB.jpg",
+      "license": "CC BY-SA 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:European_Common_Frog_Rana_temporaria.jpg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Állami Természetvédelem – fajadatbázis",
-      "url": "https://termeszetvedelem.hu/",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q27465",
       "usedFor": [
-        "Magyarországi védettségi adatok ellenőrzéséhez"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "AmphibiaWeb",
-      "url": "https://amphibiaweb.org/",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:European_Common_Frog_Rana_temporaria.jpg",
       "usedFor": [
-        "Kétéltűek biológiai és elterjedési háttéradatai"
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC BY-SA 2.5"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A források háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

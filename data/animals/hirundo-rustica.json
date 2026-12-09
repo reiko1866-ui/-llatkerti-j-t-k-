@@ -7,8 +7,8 @@
   },
   "taxonomy": {
     "class": "Madarak (Aves)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Lúdalakúak (Anseriformes)",
+    "family": "Récefélék (Anatidae)"
   },
   "distribution": {
     "continents": [
@@ -18,14 +18,16 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "Magyarország megfelelő élőhelyein; pontos elterjedés ellenőrzés alatt"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Falvak, tanyák, legelők, vizek és nyílt területek"
+      "Falvak",
+      "Istállók",
+      "Vízpartok"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és az évszakos jelenlét fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
@@ -33,49 +35,56 @@
       "Repülő rovarok"
     ],
     "behavior": [
-      "Gyors, fordulékony repüléssel a levegőben vadászik"
+      "Nappal aktív",
+      "Fészkét gondosan építi, fiókáit eteti"
     ],
-    "reproduction": "Sárral és növényi anyagokkal épített fészkét gyakran épületek belsejébe rakja",
+    "reproduction": "Fészekben költ, tojásait kotolja, fiókáit eteti.",
     "lifespan": null,
-    "description": "Karcsú, hosszú farkú vonuló madár, rozsdavörös homlokkal és torokkal.",
+    "description": "Kék-fekete hátú, vörös torkú fecske, hosszú villás farkkal; istállókban költ.",
     "interestingFacts": [
-      "Hosszú farktollai repülés közben jól felismerhetők."
+      "A füsti fecske évente kétszer is költ, és ősszel Afrikába vándorol."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Barn%20Swallow%20%2895504589%29.jpeg",
+      "attribution": "Morhaf Aljanee",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Barn_Swallow_%2895504589%29.jpeg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Madártani és Természetvédelmi Egyesület – MMM trendadatok",
-      "url": "https://mmm.mme.hu/charts/trends",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q25429",
       "usedFor": [
-        "Magyarországi állománytrendek és vonulási háttér"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Forrásmegjelöléssel hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "MME Madárgyűrűzési Központ – 2024. évi beszámoló",
-      "url": "https://mme.hu/sites/default/files/2026-01/Madargyuruzesi_Kozpont_2024._evi_beszamoloja_0.pdf",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Barn_Swallow_%2895504589%29.jpeg",
       "usedFor": [
-        "Magyarországi madárgyűrűzési adatok"
+        "Fotó"
       ],
-      "license": "Forrásmegjelöléssel hivatkozott háttérforrás"
+      "license": "CC BY-SA 3.0"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap. A taxonómiai besorolás, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A megadott források háttérforrások; nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

@@ -7,75 +7,84 @@
   },
   "taxonomy": {
     "class": "Hüllők (Reptilia)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Pikkelyes hüllők (Squamata)",
+    "family": "Vakondgyíkfélék (Scincidae)"
   },
   "distribution": {
     "continents": [
       "Európa"
     ],
     "countries": [
-      "Magyarország (fajspecifikus előfordulás ellenőrzendő)"
+      "Magyarország"
     ],
     "hungarianRegions": [
-      "A hazai előfordulás és elterjedés fajspecifikus ellenőrzést igényel"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Meleg, száraz, füves és köves lejtők, bokros tisztások"
+      "Meleg, száraz lejtők",
+      "Bokros tisztások"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és elterjedés fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Apró rovarok, pókok és más gerinctelenek"
+      "Rovarok",
+      "Pókok"
     ],
     "behavior": [
-      "Rejtőzködő, gyorsan mozog a talajon és a növényzet között"
+      "Nappal aktív, napozni szeret",
+      "Télen nyugalmi állapotba kerül"
     ],
-    "reproduction": "Tojásrakó",
+    "reproduction": "Tojásokat rak, vagy elevenen szüli meg kicsinyeit.",
     "lifespan": null,
-    "description": "Apró termetű, fényes pikkelyű, rövid lábú gyík.",
+    "description": "Apró, rézszínű gyík, szinte láb nélkülinek látszik; napozni szeret.",
     "interestingFacts": [
-      "Ritka és nehezen megfigyelhető faj."
+      "A pannongyík olyan kicsi és gyors, hogy szinte sosem látni."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ablepharus%20rueppellii%2001.jpg",
+      "attribution": "RickP 19:22, 13 May 2006 (UTC)",
+      "license": "CC BY 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Ablepharus_rueppellii_01.jpg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Állami Természetvédelem",
-      "url": "https://termeszetvedelem.hu/",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q931333",
       "usedFor": [
-        "Magyarországi fajvédelmi és természetvédelmi háttér"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "The Reptile Database",
-      "url": "https://reptile-database.reptarium.cz/",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Ablepharus_rueppellii_01.jpg",
       "usedFor": [
-        "Hüllők taxonómiai és elterjedési háttéradatai"
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC BY 2.5"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A források háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

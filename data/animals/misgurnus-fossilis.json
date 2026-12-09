@@ -1,0 +1,88 @@
+{
+  "id": "misgurnus-fossilis",
+  "names": {
+    "hu": "Réticsík",
+    "scientific": "Misgurnus fossilis",
+    "en": "Weatherfish"
+  },
+  "taxonomy": {
+    "class": "Halak (Actinopterygii)",
+    "order": "Pontyalakúak (Cypriniformes)",
+    "family": "Csíkfélék (Cobitidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Mocsarak",
+      "Árkok"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Rovarok"
+    ],
+    "behavior": [
+      "Vízben él, csapatban vagy magányosan úszik"
+    ],
+    "reproduction": "Petéit vízbe rakja, az ivadékok vízben fejlődnek.",
+    "lifespan": null,
+    "description": "Hosszú, kígyószerű hal, iszapos vizekben él; időjárás-változást jelez.",
+    "interestingFacts": [
+      "A réticsík a víz felszínére jön levegőt venni, ha vihar közeleg — ezért hívják időjós halnak."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Misgurnus%20fossilis%202009%20G1.jpg",
+      "attribution": "George Chernilevsky",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Misgurnus_fossilis_2009_G1.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q747794",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Misgurnus_fossilis_2009_G1.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "Public domain"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

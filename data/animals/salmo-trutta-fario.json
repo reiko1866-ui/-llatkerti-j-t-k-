@@ -1,0 +1,88 @@
+{
+  "id": "salmo-trutta-fario",
+  "names": {
+    "hu": "Sebes pisztráng",
+    "scientific": "Salmo trutta fario",
+    "en": "Brown trout"
+  },
+  "taxonomy": {
+    "class": "Halak (Actinopterygii)",
+    "order": "Lazacalakúak (Salmoniformes)",
+    "family": "Lazacfélék (Salmonidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Hegyvidéki patakok"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Rovarok",
+      "Kis halak"
+    ],
+    "behavior": [
+      "Vízben él, csapatban vagy magányosan úszik"
+    ],
+    "reproduction": "Petéit vízbe rakja, az ivadékok vízben fejlődnek.",
+    "lifespan": null,
+    "description": "Pisztráng, hideg, tiszta patakokban él; testén vörös és fekete foltok vannak.",
+    "interestingFacts": [
+      "A sebes pisztráng csak tiszta, oxigéndús vízben él meg."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Salmo%20trutta%20fario.jpg",
+      "attribution": "Robermix",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Salmo_trutta_fario.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1671485",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Salmo_trutta_fario.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

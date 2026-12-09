@@ -1,0 +1,91 @@
+{
+  "id": "dama-dama",
+  "names": {
+    "hu": "Dámszarvas",
+    "scientific": "Dama dama",
+    "en": "Fallow deer"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Párosujjú patások (Artiodactyla)",
+    "family": "Szarvasfélék (Cervidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Erdők",
+      "Parkok"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Füvek",
+      "Levelek",
+      "Mak"
+    ],
+    "behavior": [
+      "Többnyire hajnalban és alkonyatkor aktív",
+      "Rejtőzködő életmódot folytat"
+    ],
+    "reproduction": "A nőstény évente általában egy almot nevel.",
+    "lifespan": null,
+    "description": "Közepes termetű szarvasféle, lapátos aganccsal; bundáján gyakran világos foltok vannak.",
+    "interestingFacts": [
+      "A dámszarvas agancsa lapát alakú, nem ágazik el úgy, mint a gímszarvasé."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fallow%20deer%20in%20field.jpg",
+      "attribution": "Johann-Nikolaus Andreae",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fallow_deer_in_field.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q159857",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Fallow_deer_in_field.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

@@ -7,8 +7,8 @@
   },
   "taxonomy": {
     "class": "Rovarok (Insecta)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Bogarak (Coleoptera)",
+    "family": "Cincérfélék (Cerambycidae)"
   },
   "distribution": {
     "continents": [
@@ -18,72 +18,70 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "A hazai elterjedés pontosítása ellenőrzést igényel"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Melegkedvelő, idős tölgyesek és magányos öreg tölgyfák"
+      "Tölgyesek"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "A lárvák tölgyfák elhalt vagy legyengült faanyagában fejlődnek; a kifejlett bogár fa nedveit fogyaszthatja"
+      "Fanedv"
     ],
     "behavior": [
-      "A kifejlett bogár főként alkonyatkor és éjszaka aktív"
+      "Nappal vagy éjszaka aktív, élőhelyéhez alkalmazkodott"
     ],
-    "reproduction": "A nőstény a tölgy kérgének repedéseibe rakja petéit; a lárvák a fában fejlődnek",
+    "reproduction": "Petékkel szaporodik, lárvái az élőhelyen fejlődnek.",
     "lifespan": null,
-    "description": "Nagy termetű cincér, rendkívül hosszú csápokkal.",
+    "description": "Nagy cincér, hosszú csápokkal; öreg tölgyekben él.",
     "interestingFacts": [
-      "Lárvája több évig élhet a tölgyfa belsejében."
+      "A nagy hőscincér csápja hosszabb, mint a teste."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cerambyx%20cerdo%20Saarland%202012-05-17%20004.jpg",
+      "attribution": "Orchi",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cerambyx_cerdo_Saarland_2012-05-17_004.jpg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Madártani és Természetvédelmi Egyesület",
-      "url": "https://mme.hu/",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q570703",
       "usedFor": [
-        "Természetvédelmi háttér és fajismeret"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "European Red List of Butterflies",
-      "url": "https://www.iucn.org/",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Cerambyx_cerdo_Saarland_2012-05-17_004.jpg",
       "usedFor": [
-        "Lepkék természetvédelmi háttere"
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
-    },
-    {
-      "name": "Magyar Állami Természetvédelem",
-      "url": "https://termeszetvedelem.hu/",
-      "usedFor": [
-        "Magyarországi természetvédelmi háttér"
-      ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC BY-SA 3.0"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

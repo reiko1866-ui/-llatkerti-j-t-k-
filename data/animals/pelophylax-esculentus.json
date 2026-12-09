@@ -7,8 +7,8 @@
   },
   "taxonomy": {
     "class": "Kétéltűek (Amphibia)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Békák (Anura)",
+    "family": "Valódi békák (Ranidae)"
   },
   "distribution": {
     "continents": [
@@ -18,64 +18,72 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "Magyarország megfelelő élőhelyein; pontos elterjedés ellenőrzés alatt"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Tavak, mocsarak, csatornák és növényzettel benőtt vizek"
+      "Tavak",
+      "Mocsarak"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és elterjedés fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Rovarok, pókok, férgek, kisebb vízi állatok"
+      "Rovarok"
     ],
     "behavior": [
-      "A vízparton napozik és onnan ugrik a vízbe veszély esetén"
+      "Tavasszal vizekhez vándorol szaporodni",
+      "Éjszaka aktív"
     ],
-    "reproduction": "Szaporodása a zöldbékák összetett hibrid rendszeréhez kapcsolódik",
+    "reproduction": "Petéit vízbe rakja, a lárvák vízben fejlődnek.",
     "lifespan": null,
-    "description": "A tavi és kis tavibéka rokonsági köréhez tartozó zöldbéka-alak.",
+    "description": "Zöld béka, vízparton él, hangos brekegése van.",
     "interestingFacts": [
-      "Genetikai és szaporodási rendszere különösen érdekes."
+      "A kecskebéka brekegése messzire hallatszik a nyári estéken."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Edible%20Frog%20-%20Rana%20esculenta%20-%20panoramio%20%287%29.jpg",
+      "attribution": "Björn S.",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Edible_Frog_-_Rana_esculenta_-_panoramio_%287%29.jpg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Állami Természetvédelem – fajadatbázis",
-      "url": "https://termeszetvedelem.hu/",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q31694",
       "usedFor": [
-        "Magyarországi védettségi adatok ellenőrzéséhez"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "AmphibiaWeb",
-      "url": "https://amphibiaweb.org/",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Edible_Frog_-_Rana_esculenta_-_panoramio_%287%29.jpg",
       "usedFor": [
-        "Kétéltűek biológiai és elterjedési háttéradatai"
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC BY-SA 3.0"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A források háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

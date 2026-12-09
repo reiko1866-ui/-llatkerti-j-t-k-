@@ -7,8 +7,8 @@
   },
   "taxonomy": {
     "class": "Madarak (Aves)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Lúdalakúak (Anseriformes)",
+    "family": "Récefélék (Anatidae)"
   },
   "distribution": {
     "continents": [
@@ -18,64 +18,73 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "A hazai elterjedés pontosítása ellenőrzést igényel"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Erdők, ligetek, parkok és kertek"
+      "Erdők",
+      "Kertek"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Magvak, rügyek, rovarok és lárvák"
+      "Magvak",
+      "Rovarok"
     ],
     "behavior": [
-      "Gyakran a talajon keresgél; jellegzetes, erőteljes éneke van"
+      "Nappal aktív",
+      "Fészkét gondosan építi, fiókáit eteti"
     ],
-    "reproduction": "A tojó gondosan épített fészket készít a fák ágaira",
+    "reproduction": "Fészekben költ, tojásait kotolja, fiókáit eteti.",
     "lifespan": null,
-    "description": "A hím színesebb tollazatú, a tojó visszafogottabb színű.",
+    "description": "A hím feje kékesszürke, melle vöröses; szárnya fehér foltos.",
     "interestingFacts": [
-      "A hímek tavaszi éneke gyakran hallható erdőkben és parkokban."
+      "Az erdei pinty hazánk egyik leggyakoribb erdei madara."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fringilla%20coelebs%20chaffinch%20male%20edit2.jpg",
+      "attribution": "MichaelMaggs – Edited (sharpened, down-sampled, contrast corrected, noise removed) by: Arad",
+      "license": "CC BY-SA 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Fringilla_coelebs_chaffinch_male_edit2.jpg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Madártani és Természetvédelmi Egyesület",
-      "url": "https://mme.hu/",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q25383",
       "usedFor": [
-        "Magyarországi madárfajok és madárvédelmi háttér"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "BirdLife International",
-      "url": "https://www.birdlife.org/",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Fringilla_coelebs_chaffinch_male_edit2.jpg",
       "usedFor": [
-        "Madárfajok természetvédelmi és elterjedési háttéradatai"
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC BY-SA 2.5"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

@@ -7,8 +7,8 @@
   },
   "taxonomy": {
     "class": "Rovarok (Insecta)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Lepkék (Lepidoptera)",
+    "family": "Tarkalepkefélék (Nymphalidae)"
   },
   "distribution": {
     "continents": [
@@ -18,72 +18,71 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "A hazai elterjedés pontosítása ellenőrzést igényel"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Kertek, rétek, erdőszélek, parkok és csalános területek"
+      "Kertek",
+      "Rétek"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Hernyója főként nagy csalán leveleit fogyasztja; a kifejlett lepke nektárral táplálkozik"
+      "Nektár"
     ],
     "behavior": [
-      "Nappal aktív, gyakran kertekben és virágos réteken látható"
+      "Nappal vagy éjszaka aktív, élőhelyéhez alkalmazkodott"
     ],
-    "reproduction": "Petéit csalánra rakja; hernyói többnyire csoportosan fejlődnek",
+    "reproduction": "Petékkel szaporodik, lárvái az élőhelyen fejlődnek.",
     "lifespan": null,
-    "description": "Narancsos-vörös szárnyú lepke fekete foltokkal és kék szegélyfoltokkal.",
+    "description": "Narancssárga lepke, fekete foltokkal; hernyója csalánon él.",
     "interestingFacts": [
-      "Gyakran keresi a virágzó kertek és rétek nektárforrásait."
+      "A csalánlepke hernyói csoportosan élnek a csalánon."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Aglais%20urticae%20MHNT%20CUT%202013%203%2014%20Cahors.jpg",
+      "attribution": "Didier Descouens",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aglais_urticae_MHNT_CUT_2013_3_14_Cahors.jpg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Madártani és Természetvédelmi Egyesület",
-      "url": "https://mme.hu/",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q157609",
       "usedFor": [
-        "Természetvédelmi háttér és fajismeret"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "European Red List of Butterflies",
-      "url": "https://www.iucn.org/",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Aglais_urticae_MHNT_CUT_2013_3_14_Cahors.jpg",
       "usedFor": [
-        "Lepkék természetvédelmi háttere"
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
-    },
-    {
-      "name": "Magyar Állami Természetvédelem",
-      "url": "https://termeszetvedelem.hu/",
-      "usedFor": [
-        "Magyarországi természetvédelmi háttér"
-      ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC BY-SA 4.0"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

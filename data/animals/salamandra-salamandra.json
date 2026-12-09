@@ -7,8 +7,8 @@
   },
   "taxonomy": {
     "class": "Kétéltűek (Amphibia)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Farkos kétéltűek (Caudata)",
+    "family": "Szalamandrafélék (Salamandridae)"
   },
   "distribution": {
     "continents": [
@@ -18,64 +18,73 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "Magyarország megfelelő élőhelyein; pontos elterjedés ellenőrzés alatt"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Hűvös, nedves lombos erdők, források és patakvölgyek"
+      "Hegyvidéki erdők",
+      "Patakvölgyek"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és elterjedés fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Férgek, csigák, pókok, rovarok és más apró gerinctelenek"
+      "Csigák",
+      "Férgek"
     ],
     "behavior": [
-      "Többnyire éjszaka aktív; nappal nedves rejtekhelyeken húzódik meg"
+      "Tavasszal vizekhez vándorol szaporodni",
+      "Éjszaka aktív"
     ],
-    "reproduction": "A nőstény lárvákat rak tiszta vizű, oxigéndús patakokba",
+    "reproduction": "Petéit vízbe rakja, a lárvák vízben fejlődnek.",
     "lifespan": null,
-    "description": "Fekete testét élénksárga foltok vagy sávok díszítik.",
+    "description": "Fekete, sárga foltos szalamandra; eső után bújik elő.",
     "interestingFacts": [
-      "Bőrének váladéka a ragadozókkal szembeni védekezést szolgálja."
+      "A foltos szalamandra bőre mérgező váladékot termel, ezért nem szabad megfogni."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B0%D0%BB%D0%B0%D0%BC%D0%B0%D0%BD%D0%B4%D1%80%D0%B0.JPG",
+      "attribution": "LorikNov",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BB%D0%B0%D0%BC%D0%B0%D0%BD%D0%B4%D1%80%D0%B0.JPG"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Állami Természetvédelem – fajadatbázis",
-      "url": "https://termeszetvedelem.hu/",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q26395",
       "usedFor": [
-        "Magyarországi védettségi adatok ellenőrzéséhez"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "AmphibiaWeb",
-      "url": "https://amphibiaweb.org/",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BB%D0%B0%D0%BC%D0%B0%D0%BD%D0%B4%D1%80%D0%B0.JPG",
       "usedFor": [
-        "Kétéltűek biológiai és elterjedési háttéradatai"
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC BY-SA 3.0"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A források háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

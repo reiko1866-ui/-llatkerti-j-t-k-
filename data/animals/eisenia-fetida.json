@@ -1,0 +1,88 @@
+{
+  "id": "eisenia-fetida",
+  "names": {
+    "hu": "Trágyagiliszta",
+    "scientific": "Eisenia fetida",
+    "en": "Red wiggler"
+  },
+  "taxonomy": {
+    "class": "Gyűrűsférgek (Clitellata)",
+    "order": "Földigiliszták (Haplotaxida)",
+    "family": "Földigiliszta-félék (Lumbricidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Komposzt",
+      "Trágya"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Elhalt növényi részek"
+    ],
+    "behavior": [
+      "Nappal vagy éjszaka aktív, élőhelyéhez alkalmazkodott"
+    ],
+    "reproduction": "Petékkel szaporodik, lárvái az élőhelyen fejlődnek.",
+    "lifespan": null,
+    "description": "Vörös csíkos giliszta, komposztban és trágyában él.",
+    "interestingFacts": [
+      "A trágyagiliszta komposztál: a konyhai hulladékból tápanyagdús földet készít."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Redwiggler1.jpg",
+      "attribution": "Mihai Duguleana;",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Redwiggler1.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1501422",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Redwiggler1.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "Public domain"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

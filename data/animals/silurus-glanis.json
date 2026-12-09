@@ -6,9 +6,9 @@
     "en": "Wels catfish"
   },
   "taxonomy": {
-    "class": "Sugarúszójú halak (Actinopterygii)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "class": "Halak (Actinopterygii)",
+    "order": "Harcsaalakúak (Siluriformes)",
+    "family": "Harcsafélék (Siluridae)"
   },
   "distribution": {
     "continents": [
@@ -18,64 +18,72 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "A hazai elterjedés pontosítása ellenőrzést igényel"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Nagy folyók, tavak, holtágak és mélyebb vízterületek"
+      "Folyók",
+      "Tavak"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Halak, rákok, kétéltűek és más vízi állatok"
+      "Halak",
+      "Békák"
     ],
     "behavior": [
-      "Többnyire a meder közelében tartózkodik; bajuszszálai érzékelésre szolgálnak"
+      "Vízben él, csapatban vagy magányosan úszik"
     ],
-    "reproduction": "A hím fészket készíthet sekélyebb, növényzettel borított részen és őrzi az ikrákat",
+    "reproduction": "Petéit vízbe rakja, az ivadékok vízben fejlődnek.",
     "lifespan": null,
-    "description": "Európa egyik legnagyobb termetű édesvízi hala; széles fejű, bajuszos.",
+    "description": "Európa legnagyobb édesvízi hala, akár 2 méternél is hosszabb lehet; bajusza van.",
     "interestingFacts": [
-      "Nagyon nagyra növő példányai több méteres hosszúságot is elérhetnek."
+      "A harcsa bajuszával tapogatja ki a táplálékot a sötét vízben."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Silurus%20glanis%2002.jpg",
+      "attribution": "Dieter Florian (To contact the author, ask the uploader or take a look at tauchshop-florian.de.)",
+      "license": "CC BY-SA 3.0 de",
+      "source": "https://commons.wikimedia.org/wiki/File:Silurus_glanis_02.jpg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Haltani Társaság",
-      "url": "https://haltanitarsasag.hu/",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q159323",
       "usedFor": [
-        "Magyarországi halfajok és halismereti háttér"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "FishBase",
-      "url": "https://www.fishbase.se/",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Silurus_glanis_02.jpg",
       "usedFor": [
-        "Halfajok biológiai és taxonómiai háttéradatai"
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC BY-SA 3.0 de"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

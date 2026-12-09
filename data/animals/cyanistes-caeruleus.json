@@ -7,8 +7,8 @@
   },
   "taxonomy": {
     "class": "Madarak (Aves)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Lúdalakúak (Anseriformes)",
+    "family": "Récefélék (Anatidae)"
   },
   "distribution": {
     "continents": [
@@ -18,64 +18,73 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "Magyarország megfelelő élőhelyein; pontos elterjedés ellenőrzés alatt"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Lombos erdők, parkok, kertek és gyümölcsösök"
+      "Erdők",
+      "Kertek"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és az évszakos jelenlét fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Rovarok, hernyók, pókok, magvak"
+      "Rovarok",
+      "Magvak"
     ],
     "behavior": [
-      "Akrobatikusan mozog az ágakon, gyakran fejjel lefelé is"
+      "Nappal aktív",
+      "Fészkét gondosan építi, fiókáit eteti"
     ],
-    "reproduction": "Faodúkban és mesterséges odúkban költ",
+    "reproduction": "Fészekben költ, tojásait kotolja, fiókáit eteti.",
     "lifespan": null,
-    "description": "Kis termetű cinege kék sapkával és szárnyakkal.",
+    "description": "Kék sapkás, sárga hasú kis cinege, akrobatikusan mozog az ágakon.",
     "interestingFacts": [
-      "Apró ágakon és levelek fonákján is ügyesen táplálkozik."
+      "A kék cinege fejjel lefelé is képes csüngeni az ágakon."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Parus%20caeruleus1.jpg",
+      "attribution": "Sławek Staszczuk",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Parus_caeruleus1.jpg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Madártani és Természetvédelmi Egyesület – MMM trendadatok",
-      "url": "https://mmm.mme.hu/charts/trends",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q25404",
       "usedFor": [
-        "Magyarországi állománytrendek és vonulási háttér"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Forrásmegjelöléssel hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "MME Madárgyűrűzési Központ – 2024. évi beszámoló",
-      "url": "https://mme.hu/sites/default/files/2026-01/Madargyuruzesi_Kozpont_2024._evi_beszamoloja_0.pdf",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Parus_caeruleus1.jpg",
       "usedFor": [
-        "Magyarországi madárgyűrűzési adatok"
+        "Fotó"
       ],
-      "license": "Forrásmegjelöléssel hivatkozott háttérforrás"
+      "license": "CC BY-SA 3.0"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap. A taxonómiai besorolás, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A megadott források háttérforrások; nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

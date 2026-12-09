@@ -1,0 +1,89 @@
+{
+  "id": "bombycilla-garrulus",
+  "names": {
+    "hu": "Csonttollú",
+    "scientific": "Bombycilla garrulus",
+    "en": "Bohemian waxwing"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Lúdalakúak (Anseriformes)",
+    "family": "Récefélék (Anatidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Parkok",
+      "Kertek"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Bogyók"
+    ],
+    "behavior": [
+      "Nappal aktív",
+      "Fészkét gondosan építi, fiókáit eteti"
+    ],
+    "reproduction": "Fészekben költ, tojásait kotolja, fiókáit eteti.",
+    "lifespan": null,
+    "description": "Rózsaszínesbarna madár, bóbitával és sárga farokvéggel; télen érkezik.",
+    "interestingFacts": [
+      "A csonttollú télen csapatokban érkezik, és bogyókat eszik."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bohemian%20waxwing%20%28Bombycilla%20garrulus%29%2C%20Uitkerke%2C%20Belgium%20%2816366736689%29.jpg",
+      "attribution": "Frank Vassen from Brussels, Belgium",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bohemian_waxwing_%28Bombycilla_garrulus%29%2C_Uitkerke%2C_Belgium_%2816366736689%29.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q26135",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Bohemian_waxwing_%28Bombycilla_garrulus%29%2C_Uitkerke%2C_Belgium_%2816366736689%29.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY 2.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

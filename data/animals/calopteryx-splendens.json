@@ -1,0 +1,87 @@
+{
+  "id": "calopteryx-splendens",
+  "names": {
+    "hu": "Sávos szitakötő",
+    "scientific": "Calopteryx splendens",
+    "en": "Banded demoiselle"
+  },
+  "taxonomy": {
+    "class": "Rovarok (Insecta)",
+    "order": "Szitakötők (Odonata)",
+    "family": "Színesszárnyú szitakötők (Calopterygidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Patakok"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Rovarok"
+    ],
+    "behavior": [
+      "Nappal vagy éjszaka aktív, élőhelyéhez alkalmazkodott"
+    ],
+    "reproduction": "Petékkel szaporodik, lárvái az élőhelyen fejlődnek.",
+    "lifespan": null,
+    "description": "Kék szárnyú szitakötő, patakok mentén él.",
+    "interestingFacts": [
+      "A sávos szitakötő szárnya olyan kék, mint egy ékszer."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E2%99%82%20Geb%C3%A4nderte%20Prachtlibelle%20Calopteryx%20splendens%205.JPG",
+      "attribution": "Feel free to use my photos, but please mention me as the author and if you want send me a  message. or (rufre@lenz-nenning.at)",
+      "license": "CC BY-SA 3.0 at",
+      "source": "https://commons.wikimedia.org/wiki/File:%E2%99%82_Geb%C3%A4nderte_Prachtlibelle_Calopteryx_splendens_5.JPG"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q909597",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:%E2%99%82_Geb%C3%A4nderte_Prachtlibelle_Calopteryx_splendens_5.JPG",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY-SA 3.0 at"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

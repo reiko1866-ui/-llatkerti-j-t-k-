@@ -1,0 +1,87 @@
+{
+  "id": "rosalia-alpina",
+  "names": {
+    "hu": "Havasi cincér",
+    "scientific": "Rosalia alpina",
+    "en": "Rosalia longicorn"
+  },
+  "taxonomy": {
+    "class": "Rovarok (Insecta)",
+    "order": "Bogarak (Coleoptera)",
+    "family": "Cincérfélék (Cerambycidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Bükkösök"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Fanedv"
+    ],
+    "behavior": [
+      "Nappal vagy éjszaka aktív, élőhelyéhez alkalmazkodott"
+    ],
+    "reproduction": "Petékkel szaporodik, lárvái az élőhelyen fejlődnek.",
+    "lifespan": null,
+    "description": "Kék-szürke, foltos cincér, hazánk egyik legszebb bogara.",
+    "interestingFacts": [
+      "A havasi cincér olyan szép, hogy a természetvédelem jelképe lett."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rosalia%20Alpina%20%28Alpenbock%29.jpg",
+      "attribution": "Peter Krimbacher",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rosalia_Alpina_%28Alpenbock%29.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q839571",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Rosalia_Alpina_%28Alpenbock%29.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY 3.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "vanessa-cardui",
+  "names": {
+    "hu": "Bogáncslepke",
+    "scientific": "Vanessa cardui",
+    "en": "Painted lady"
+  },
+  "taxonomy": {
+    "class": "Rovarok (Insecta)",
+    "order": "Lepkék (Lepidoptera)",
+    "family": "Tarkalepkefélék (Nymphalidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Rétek",
+      "Kertek"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Nektár"
+    ],
+    "behavior": [
+      "Nappal vagy éjszaka aktív, élőhelyéhez alkalmazkodott"
+    ],
+    "reproduction": "Petékkel szaporodik, lárvái az élőhelyen fejlődnek.",
+    "lifespan": null,
+    "description": "Narancssárga-fekete lepke, nagy távolságokat vándorol.",
+    "interestingFacts": [
+      "A bogáncslepke Afrikából vándorol Európába, több ezer kilométert."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Close%20wing%20position%20of%20Vanessa%20cardui%2C%20Linnaeus%2C%201758%20%E2%80%93%20Painted%20Lady%20WLB.jpg",
+      "attribution": "Sayan Sanyal",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Close_wing_position_of_Vanessa_cardui%2C_Linnaeus%2C_1758_%E2%80%93_Painted_Lady_WLB.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q158603",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Close_wing_position_of_Vanessa_cardui%2C_Linnaeus%2C_1758_%E2%80%93_Painted_Lady_WLB.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

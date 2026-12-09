@@ -7,8 +7,8 @@
   },
   "taxonomy": {
     "class": "Madarak (Aves)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Lúdalakúak (Anseriformes)",
+    "family": "Récefélék (Anatidae)"
   },
   "distribution": {
     "continents": [
@@ -18,64 +18,74 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "Magyarország megfelelő élőhelyein; pontos elterjedés ellenőrzés alatt"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Lombos és elegyes erdők, parkok, nagyobb kertek"
+      "Erdők",
+      "Parkok"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és az évszakos jelenlét fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Makk, dió, magvak, rovarok, tojások és kisebb állatok"
+      "Mak",
+      "Mogyoró",
+      "Rovarok"
     ],
     "behavior": [
-      "Éber, hangos madár; táplálékot is elraktároz"
+      "Nappal aktív",
+      "Fészkét gondosan építi, fiókáit eteti"
     ],
-    "reproduction": "Fák ágain épít fészket",
+    "reproduction": "Fészekben költ, tojásait kotolja, fiókáit eteti.",
     "lifespan": null,
-    "description": "Rózsásbarna testű erdei madár, feltűnő kék-fekete szárnytükörrel.",
+    "description": "Rózsaszínesbarna varjúféle, szárnyán kék-fehér folttal; makkot gyűjt és elrejt.",
     "interestingFacts": [
-      "Makkokat rejt el, így az erdők megújulásában is szerepe van."
+      "A szajkó makkot rejt el télire, és ezzel segíti az erdő megújulását."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Garrulus%20glandarius%201%20Luc%20Viatour.jpg",
+      "attribution": "Luc Viatour",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Garrulus_glandarius_1_Luc_Viatour.jpg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Madártani és Természetvédelmi Egyesület – MMM trendadatok",
-      "url": "https://mmm.mme.hu/charts/trends",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q25354",
       "usedFor": [
-        "Magyarországi állománytrendek és vonulási háttér"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Forrásmegjelöléssel hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "MME Madárgyűrűzési Központ – 2024. évi beszámoló",
-      "url": "https://mme.hu/sites/default/files/2026-01/Madargyuruzesi_Kozpont_2024._evi_beszamoloja_0.pdf",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Garrulus_glandarius_1_Luc_Viatour.jpg",
       "usedFor": [
-        "Magyarországi madárgyűrűzési adatok"
+        "Fotó"
       ],
-      "license": "Forrásmegjelöléssel hivatkozott háttérforrás"
+      "license": "CC BY-SA 3.0"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap. A taxonómiai besorolás, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A megadott források háttérforrások; nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

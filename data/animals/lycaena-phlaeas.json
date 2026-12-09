@@ -1,0 +1,87 @@
+{
+  "id": "lycaena-phlaeas",
+  "names": {
+    "hu": "Tűzlepke",
+    "scientific": "Lycaena phlaeas",
+    "en": "Small copper"
+  },
+  "taxonomy": {
+    "class": "Rovarok (Insecta)",
+    "order": "Lepkék (Lepidoptera)",
+    "family": "Boglárkalepkefélék (Lycaenidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Rétek"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Nektár"
+    ],
+    "behavior": [
+      "Nappal vagy éjszaka aktív, élőhelyéhez alkalmazkodott"
+    ],
+    "reproduction": "Petékkel szaporodik, lárvái az élőhelyen fejlődnek.",
+    "lifespan": null,
+    "description": "Kis, rézvörös lepke, szárnyán fekete foltokkal.",
+    "interestingFacts": [
+      "A tűzlepke szárnya olyan vörös, mint a tűz."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/American%20Copper%20-%20Lycaena%20phlaeas%2C%20Idylwild%20State%20Wildlife%20Management%20Area%2C%20Federalsburg%2C%20Maryland%20%2835150270616%29.jpg",
+      "attribution": "Judy Gallagher",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:American_Copper_-_Lycaena_phlaeas%2C_Idylwild_State_Wildlife_Management_Area%2C_Federalsburg%2C_Maryland_%2835150270616%29.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q740169",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:American_Copper_-_Lycaena_phlaeas%2C_Idylwild_State_Wildlife_Management_Area%2C_Federalsburg%2C_Maryland_%2835150270616%29.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY 2.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

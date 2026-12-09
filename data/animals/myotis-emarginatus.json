@@ -1,0 +1,91 @@
+{
+  "id": "myotis-emarginatus",
+  "names": {
+    "hu": "Csonkafülű denevér",
+    "scientific": "Myotis emarginatus",
+    "en": "Geoffroy's bat"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Denevérek (Chiroptera)",
+    "family": "Simaorrú denevérek (Vespertilionidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Meleg barlangok",
+      "Padlások",
+      "Erdők"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Éjszakai rovarok",
+      "Pókok"
+    ],
+    "behavior": [
+      "Többnyire hajnalban és alkonyatkor aktív",
+      "Rejtőzködő életmódot folytat"
+    ],
+    "reproduction": "A nőstény évente általában egy almot nevel.",
+    "lifespan": null,
+    "description": "Déli elterjedésű denevér, hazánkban főként barlangokban telel.",
+    "interestingFacts": [
+      "A csonkafülű denevér fülének szélén kis bemetszés látható."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D0%B5%D1%82%D1%83%D1%87%D0%B0%D1%8F%20%D0%BC%D1%8B%D1%88%D1%8C%20%D0%B2%20%D1%81%D1%82%D0%B5%D0%BD%D0%B5%20%D1%83%D1%89%D0%B5%D0%BB%D1%8C%D1%8F.jpg",
+      "attribution": "Ezra Sheyner",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D1%82%D1%83%D1%87%D0%B0%D1%8F_%D0%BC%D1%8B%D1%88%D1%8C_%D0%B2_%D1%81%D1%82%D0%B5%D0%BD%D0%B5_%D1%83%D1%89%D0%B5%D0%BB%D1%8C%D1%8F.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q283403",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D1%82%D1%83%D1%87%D0%B0%D1%8F_%D0%BC%D1%8B%D1%88%D1%8C_%D0%B2_%D1%81%D1%82%D0%B5%D0%BD%D0%B5_%D1%83%D1%89%D0%B5%D0%BB%D1%8C%D1%8F.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

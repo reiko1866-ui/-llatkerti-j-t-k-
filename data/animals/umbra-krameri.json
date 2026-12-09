@@ -1,0 +1,88 @@
+{
+  "id": "umbra-krameri",
+  "names": {
+    "hu": "Lápi póc",
+    "scientific": "Umbra krameri",
+    "en": "European mudminnow"
+  },
+  "taxonomy": {
+    "class": "Halak (Actinopterygii)",
+    "order": "Csukaalakúak (Esociformes)",
+    "family": "Pócfélék (Umbridae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Mocsarak",
+      "Lápok"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Rovarok"
+    ],
+    "behavior": [
+      "Vízben él, csapatban vagy magányosan úszik"
+    ],
+    "reproduction": "Petéit vízbe rakja, az ivadékok vízben fejlődnek.",
+    "lifespan": null,
+    "description": "Kis, védett hal, mocsarakban él; hazánkban fokozottan védett.",
+    "interestingFacts": [
+      "A lápi póc csak a Kárpát-medence mocsaraiban él."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Umbra%20krameri.jpg",
+      "attribution": "Akos Harka",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Umbra_krameri.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q752178",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Umbra_krameri.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY 3.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

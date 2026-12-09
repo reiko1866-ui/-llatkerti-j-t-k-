@@ -1,14 +1,14 @@
 {
   "id": "lucanus-cervus",
   "names": {
-    "hu": "Nagy szarvasbogár",
+    "hu": "Szarvasbogár",
     "scientific": "Lucanus cervus",
     "en": "European stag beetle"
   },
   "taxonomy": {
     "class": "Rovarok (Insecta)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Bogarak (Coleoptera)",
+    "family": "Szarvasbogárfélék (Lucanidae)"
   },
   "distribution": {
     "continents": [
@@ -18,72 +18,71 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "A hazai elterjedés pontosítása ellenőrzést igényel"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Idős tölgyesek, lombos erdők, parkok és fás területek"
+      "Tölgyesek",
+      "Parkok"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "A lárvák korhadó faanyaggal táplálkoznak; a kifejlett bogarak fa kifolyó nedveit is fogyaszthatják"
+      "Fanedv"
     ],
     "behavior": [
-      "A hímek nagy, agancsszerű rágóikról ismerhetők fel"
+      "Nappal vagy éjszaka aktív, élőhelyéhez alkalmazkodott"
     ],
-    "reproduction": "Lárvája több évig fejlődik korhadó fában, majd bebábozódik",
+    "reproduction": "Petékkel szaporodik, lárvái az élőhelyen fejlődnek.",
     "lifespan": null,
-    "description": "Európa egyik legnagyobb bogara; a hímek rágói feltűnően nagyok.",
+    "description": "Hazánk legnagyobb bogara; a hím agancsszerű rágóval rendelkezik.",
     "interestingFacts": [
-      "A lárvák fejlődése akár több évig is eltarthat."
+      "A szarvasbogár hímjének rágója olyan, mint egy szarvas agancsa."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Escanyapolls.JPG",
+      "attribution": "No machine-readable author provided. Esv assumed (based on copyright claims).",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Escanyapolls.JPG"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Madártani és Természetvédelmi Egyesület",
-      "url": "https://mme.hu/",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q190491",
       "usedFor": [
-        "Természetvédelmi háttér és fajismeret"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "European Red List of Butterflies",
-      "url": "https://www.iucn.org/",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Escanyapolls.JPG",
       "usedFor": [
-        "Lepkék természetvédelmi háttere"
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
-    },
-    {
-      "name": "Magyar Állami Természetvédelem",
-      "url": "https://termeszetvedelem.hu/",
-      "usedFor": [
-        "Magyarországi természetvédelmi háttér"
-      ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "Public domain"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

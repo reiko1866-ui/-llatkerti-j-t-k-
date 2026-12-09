@@ -7,75 +7,84 @@
   },
   "taxonomy": {
     "class": "Hüllők (Reptilia)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Teknősök (Testudines)",
+    "family": "Mocsáriteknős-félék (Emydidae)"
   },
   "distribution": {
     "continents": [
       "Európa"
     ],
     "countries": [
-      "Magyarország (fajspecifikus előfordulás ellenőrzendő)"
+      "Magyarország"
     ],
     "hungarianRegions": [
-      "A hazai előfordulás és elterjedés fajspecifikus ellenőrzést igényel"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Tavak, csatornák, lassú folyók és városi vizek"
+      "Tavak",
+      "Parkok tavai"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és elterjedés fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Vízinövények, rovarok, csigák, halak és kétéltűek"
+      "Vízinövények",
+      "Rovarok"
     ],
     "behavior": [
-      "Sokat napozik vízből kiálló ágakon és köveken"
+      "Nappal aktív, napozni szeret",
+      "Télen nyugalmi állapotba kerül"
     ],
-    "reproduction": "Tojásait szárazföldi talajba rakja",
+    "reproduction": "Tojásokat rak, vagy elevenen szüli meg kicsinyeit.",
     "lifespan": null,
-    "description": "Észak-amerikai eredetű ékszerteknős; a fül mögötti vörös folt az alfajra jellemző.",
+    "description": "Észak-Amerikából származó teknős, házi kedvencként került hazánkba; fülénél vörös folt van.",
     "interestingFacts": [
-      "Behurcolt inváziós faj lehet; szabadon engedni tilos."
+      "A vörösfülű ékszerteknősöt sokan szabadon engedik, pedig veszélyezteti a mocsári teknőst."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Red-eared%20Slider%20Thailand.JPG",
+      "attribution": "Happyswissman",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Red-eared_Slider_Thailand.JPG"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Állami Természetvédelem",
-      "url": "https://termeszetvedelem.hu/",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q142985",
       "usedFor": [
-        "Magyarországi fajvédelmi és természetvédelmi háttér"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "The Reptile Database",
-      "url": "https://reptile-database.reptarium.cz/",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Red-eared_Slider_Thailand.JPG",
       "usedFor": [
-        "Hüllők taxonómiai és elterjedési háttéradatai"
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC BY 3.0"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A források háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

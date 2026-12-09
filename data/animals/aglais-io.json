@@ -7,8 +7,8 @@
   },
   "taxonomy": {
     "class": "Rovarok (Insecta)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Lepkék (Lepidoptera)",
+    "family": "Tarkalepkefélék (Nymphalidae)"
   },
   "distribution": {
     "continents": [
@@ -18,72 +18,72 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "A hazai elterjedés pontosítása ellenőrzést igényel"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Kertek, rétek, erdőszélek, parkok és csalános területek"
+      "Kertek",
+      "Rétek",
+      "Erdőszélek"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Hernyója főként nagy csalánon fejlődik; a kifejlett lepke virágok nektárját fogyasztja"
+      "Nektár"
     ],
     "behavior": [
-      "Nappal aktív; szárnyán nagy szemfoltokkal riaszthatja el a ragadozókat"
+      "Nappal vagy éjszaka aktív, élőhelyéhez alkalmazkodott"
     ],
-    "reproduction": "Petéit csalánlevelekre rakja; hernyói gyakran csoportosan élnek",
+    "reproduction": "Petékkel szaporodik, lárvái az élőhelyen fejlődnek.",
     "lifespan": null,
-    "description": "Vörösesbarna szárnyain négy nagy, pávaszemre emlékeztető folt látható.",
+    "description": "Vörösesbarna lepke, szárnyán négy nagy szemfolttal.",
     "interestingFacts": [
-      "A szárnyak hirtelen felvillantott szemfoltjai megijeszthetik a ragadozókat."
+      "A nappali pávaszem szárnyán lévő szemfoltok megijesztik a ragadozókat."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Inachis%20io%20Lill-Jansskogen.JPG",
+      "attribution": "Korall",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Inachis_io_Lill-Jansskogen.JPG"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Madártani és Természetvédelmi Egyesület",
-      "url": "https://mme.hu/",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q158699",
       "usedFor": [
-        "Természetvédelmi háttér és fajismeret"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "European Red List of Butterflies",
-      "url": "https://www.iucn.org/",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Inachis_io_Lill-Jansskogen.JPG",
       "usedFor": [
-        "Lepkék természetvédelmi háttere"
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
-    },
-    {
-      "name": "Magyar Állami Természetvédelem",
-      "url": "https://termeszetvedelem.hu/",
-      "usedFor": [
-        "Magyarországi természetvédelmi háttér"
-      ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC BY-SA 3.0"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

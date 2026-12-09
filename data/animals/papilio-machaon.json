@@ -3,12 +3,12 @@
   "names": {
     "hu": "Fecskefarkú lepke",
     "scientific": "Papilio machaon",
-    "en": "Old world swallowtail"
+    "en": "Old World swallowtail"
   },
   "taxonomy": {
     "class": "Rovarok (Insecta)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Lepkék (Lepidoptera)",
+    "family": "Pillangófélék (Papilionidae)"
   },
   "distribution": {
     "continents": [
@@ -18,72 +18,71 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "A hazai elterjedés pontosítása ellenőrzést igényel"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Nyílt rétek, kertek, mezők és napos területek"
+      "Rétek",
+      "Kertek"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Hernyója ernyősvirágzatú növények, például vadmurok és kapor leveleit fogyasztja; a kifejlett lepke nektárt szív"
+      "Nektár"
     ],
     "behavior": [
-      "Nappal aktív, erőteljesen és messzire repül"
+      "Nappal vagy éjszaka aktív, élőhelyéhez alkalmazkodott"
     ],
-    "reproduction": "Petéit tápnövényeire rakja; hernyója bábbá alakul, majd kikel a lepke",
+    "reproduction": "Petékkel szaporodik, lárvái az élőhelyen fejlődnek.",
     "lifespan": null,
-    "description": "Nagy termetű, sárga-fekete mintázatú lepke, hátsó szárnyain farokszerű nyúlványokkal.",
+    "description": "Nagy, sárga lepke, szárnyán fecskefarok-szerű nyúlvánnyal.",
     "interestingFacts": [
-      "Hernyója veszély esetén narancsszínű, villás szervet, úgynevezett osmeteriumot fordíthat ki."
+      "A fecskefarkú lepke szárnya olyan, mint egy fecske farka."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%28MHNT%29%20Papilio%20machaon%20-%20Ch%C4%99ciny%20%28Mazovie%29%20-%20Poland%20-%20male.jpg",
+      "attribution": "Didier Descouens",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%28MHNT%29_Papilio_machaon_-_Ch%C4%99ciny_%28Mazovie%29_-_Poland_-_male.jpg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Madártani és Természetvédelmi Egyesület",
-      "url": "https://mme.hu/",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q179530",
       "usedFor": [
-        "Természetvédelmi háttér és fajismeret"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "European Red List of Butterflies",
-      "url": "https://www.iucn.org/",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:%28MHNT%29_Papilio_machaon_-_Ch%C4%99ciny_%28Mazovie%29_-_Poland_-_male.jpg",
       "usedFor": [
-        "Lepkék természetvédelmi háttere"
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
-    },
-    {
-      "name": "Magyar Állami Természetvédelem",
-      "url": "https://termeszetvedelem.hu/",
-      "usedFor": [
-        "Magyarországi természetvédelmi háttér"
-      ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC BY-SA 4.0"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

@@ -1,0 +1,88 @@
+{
+  "id": "hirudo-medicinalis",
+  "names": {
+    "hu": "Orvosi pióca",
+    "scientific": "Hirudo medicinalis",
+    "en": "Medicinal leech"
+  },
+  "taxonomy": {
+    "class": "Gyűrűsférgek (Clitellata)",
+    "order": "Piócák (Hirudinida)",
+    "family": "Piócafélék (Hirudinidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Mocsarak",
+      "Tavak"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Vér"
+    ],
+    "behavior": [
+      "Nappal vagy éjszaka aktív, élőhelyéhez alkalmazkodott"
+    ],
+    "reproduction": "Petékkel szaporodik, lárvái az élőhelyen fejlődnek.",
+    "lifespan": null,
+    "description": "Vízi féreg, régen gyógyításra használták.",
+    "interestingFacts": [
+      "Az orvosi piócát ma is használják a gyógyászatban."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sv%C3%B8mmende%20blodigle.JPG",
+      "attribution": "Karl Ragnar Gjertsen Please credit Karl Ragnar Gjertsen\n\n\n\n\n\nThis photo was taken by Karl Ragnar Gjertsen.\nPlease credit this photo Karl Ragnar Gjertsen in the immediate vicinity of the image.",
+      "license": "CC BY 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Sv%C3%B8mmende_blodigle.JPG"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q30041",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Sv%C3%B8mmende_blodigle.JPG",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY 2.5"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}

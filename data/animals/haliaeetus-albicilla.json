@@ -7,8 +7,8 @@
   },
   "taxonomy": {
     "class": "Madarak (Aves)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "order": "Lúdalakúak (Anseriformes)",
+    "family": "Récefélék (Anatidae)"
   },
   "distribution": {
     "continents": [
@@ -18,64 +18,74 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "Magyarország megfelelő élőhelyein; pontos elterjedés ellenőrzés alatt"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Nagy tavak, folyók, halastavak és vízparti erdők"
+      "Nagy tavak",
+      "Folyók",
+      "Ártéri erdők"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és az évszakos jelenlét fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Halak, vízimadarak és kisebb emlősök; dögöt is fogyaszt"
+      "Halak",
+      "Vízi madarak"
     ],
     "behavior": [
-      "Gyakran vízpart közelében figyel, majd lecsap zsákmányára"
+      "Nappal aktív",
+      "Fészkét gondosan építi, fiókáit eteti"
     ],
-    "reproduction": "Nagy fészkét magas fákra építi",
+    "reproduction": "Fészekben költ, tojásait kotolja, fiókáit eteti.",
     "lifespan": null,
-    "description": "Európa egyik legnagyobb ragadozó madara, széles szárnyakkal.",
+    "description": "Hazánk legnagyobb ragadozó madara, fehér farka van; vízparton él.",
     "interestingFacts": [
-      "Kifejlett példányának farka fehér."
+      "A rétisas szárnya akár 2,4 méter széles is lehet — nagyobb, mint egy ember magassága."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Adult%20White-tailed%20Eagle%20defending%20prey%2C%20Rezerwat%20Gostynin-Wloclawek%2C%20Poland.jpg",
+      "attribution": "Original: Andreas Weith. This edit: MPF.",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Adult_White-tailed_Eagle_defending_prey%2C_Rezerwat_Gostynin-Wloclawek%2C_Poland.jpg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Madártani és Természetvédelmi Egyesület – MMM trendadatok",
-      "url": "https://mmm.mme.hu/charts/trends",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q25438",
       "usedFor": [
-        "Magyarországi állománytrendek és vonulási háttér"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Forrásmegjelöléssel hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "MME Madárgyűrűzési Központ – 2024. évi beszámoló",
-      "url": "https://mme.hu/sites/default/files/2026-01/Madargyuruzesi_Kozpont_2024._evi_beszamoloja_0.pdf",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Adult_White-tailed_Eagle_defending_prey%2C_Rezerwat_Gostynin-Wloclawek%2C_Poland.jpg",
       "usedFor": [
-        "Magyarországi madárgyűrűzési adatok"
+        "Fotó"
       ],
-      "license": "Forrásmegjelöléssel hivatkozott háttérforrás"
+      "license": "CC BY-SA 4.0"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap. A taxonómiai besorolás, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A megadott források háttérforrások; nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

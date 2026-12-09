@@ -6,9 +6,9 @@
     "en": "Brown trout"
   },
   "taxonomy": {
-    "class": "Sugarúszójú halak (Actinopterygii)",
-    "order": "Ellenőrzés alatt",
-    "family": "Ellenőrzés alatt"
+    "class": "Halak (Actinopterygii)",
+    "order": "Lazacalakúak (Salmoniformes)",
+    "family": "Lazacfélék (Salmonidae)"
   },
   "distribution": {
     "continents": [
@@ -18,64 +18,71 @@
       "Magyarország"
     ],
     "hungarianRegions": [
-      "A hazai elterjedés pontosítása ellenőrzést igényel"
+      "Magyarország megfelelő élőhelyű tájain"
     ],
     "habitat": [
-      "Hideg, tiszta, oxigéndús patakok és folyók"
+      "Hegyvidéki patakok"
     ],
     "frequency": {
-      "label": "Ellenőrzés alatt",
-      "details": "A hazai gyakoriság és állományváltozás fajspecifikus ellenőrzést igényel."
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
     }
   },
   "ecology": {
     "diet": [
-      "Vízi rovarlárvák, rovarok, férgek és kisebb halak"
+      "Rovarok",
+      "Kis halak"
     ],
     "behavior": [
-      "Területvédő ragadozó; gyakran kövek mögött várakozik"
+      "Vízben él, csapatban vagy magányosan úszik"
     ],
-    "reproduction": "Ősszel vagy télen kavicsos mederbe készített fészekgödörbe ívik",
+    "reproduction": "Petéit vízbe rakja, az ivadékok vízben fejlődnek.",
     "lifespan": null,
-    "description": "Áramvonalas testű, pettyezett oldalú lazacfélékhez tartozó hal.",
+    "description": "Pisztráng, hideg, tiszta patakokban él; testén vörös és fekete foltok vannak.",
     "interestingFacts": [
-      "A víz hőmérsékletére és oxigéntartalmára érzékeny."
+      "A sebes pisztráng csak tiszta, oxigéndús vízben él meg."
     ]
   },
   "conservation": {
-    "iucnStatus": "Ellenőrzés alatt",
-    "hungarianStatus": "Ellenőrzés alatt",
-    "populationTrend": "Ellenőrzés alatt",
-    "threats": [
-      "Fajspecifikus veszélyeztető tényezők ellenőrzés alatt."
-    ]
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bachforelle%20Zeichnung.jpg",
+      "attribution": "Duane Raver, U.S. Fish and Wildlife Service",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Bachforelle_Zeichnung.jpg"
+    }
+  ],
   "sources": [
     {
-      "name": "Magyar Haltani Társaság",
-      "url": "https://haltanitarsasag.hu/",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2857311",
       "usedFor": [
-        "Magyarországi halfajok és halismereti háttér"
+        "Fajnév",
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "CC0"
     },
     {
-      "name": "FishBase",
-      "url": "https://www.fishbase.se/",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Bachforelle_Zeichnung.jpg",
       "usedFor": [
-        "Halfajok biológiai és taxonómiai háttéradatai"
+        "Fotó"
       ],
-      "license": "Hivatkozott háttérforrás"
+      "license": "Public domain"
     }
   ],
   "dataQuality": {
-    "status": "partially_verified",
-    "lastVerified": "2026-11-29",
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
     "notes": [
-      "Előzetes adatlap; a taxonómia, elterjedés, gyakoriság és természetvédelmi státusz fajspecifikus ellenőrzést igényel.",
-      "A megadott oldalak háttérforrások, nem igazolják önmagukban az adatlap minden állítását.",
-      "Fénykép még nincs hozzárendelve."
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
   }
 }

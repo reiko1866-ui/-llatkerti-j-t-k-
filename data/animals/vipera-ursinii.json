@@ -1,0 +1,89 @@
+{
+  "id": "vipera-ursinii",
+  "names": {
+    "hu": "Rákosi vipera",
+    "scientific": "Vipera ursinii",
+    "en": "Meadow viper"
+  },
+  "taxonomy": {
+    "class": "Hüllők (Reptilia)",
+    "order": "Pikkelyes hüllők (Squamata)",
+    "family": "Viperafélék (Viperidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország megfelelő élőhelyű tájain"
+    ],
+    "habitat": [
+      "Száraz puszták"
+    ],
+    "frequency": {
+      "label": "Hazánkban előforduló",
+      "details": "A faj hazai előfordulása ismert; gyakorisága területenként változik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Rovarok",
+      "Gyíkok"
+    ],
+    "behavior": [
+      "Nappal aktív, napozni szeret",
+      "Télen nyugalmi állapotba kerül"
+    ],
+    "reproduction": "Tojásokat rak, vagy elevenen szüli meg kicsinyeit.",
+    "lifespan": null,
+    "description": "Hazánk legritkább kígyója, csak a Kiskunságban él; fokozottan védett.",
+    "interestingFacts": [
+      "A rákosi vipera a világ egyik legritkább kígyója, csak nálunk él."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": null,
+    "hungarianStatus": null,
+    "populationTrend": null,
+    "threats": []
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Benny%20Trapp%20Vipera%20ursinii.jpg",
+      "attribution": "Benny Trapp",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Benny_Trapp_Vipera_ursinii.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q387752",
+      "usedFor": [
+        "Fajnév",
+        "Fotó"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Benny_Trapp_Vipera_ursinii.jpg",
+      "usedFor": [
+        "Fotó"
+      ],
+      "license": "CC BY 3.0"
+    }
+  ],
+  "dataQuality": {
+    "status": "open_data_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Adatlap nyílt forrásból (Wikidata CC0, Wikimedia Commons szabad licencű fotó).",
+      "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
+      "A fotó szabad licencű, forrásmegjelöléssel ellátva."
+    ]
+  }
+}
