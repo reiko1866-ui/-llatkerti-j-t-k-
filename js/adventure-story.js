@@ -149,6 +149,38 @@
     }
   }
 
+  // JAVÍTÁS (2026-12-08): a kaland állapota localStorage-be mentődik,
+  // hogy oldalfrissítés után folytatható legyen, ne kezdődjön elölről.
+  // Csak a hely azonosítóját és a lépés számát mentjük (nincs személyes adat).
+  var SAVE_KEY = "vadlesoAdventureState";
+
+  function saveState() {
+    try {
+      if (!state.place) { localStorage.removeItem(SAVE_KEY); return; }
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        placeId: state.place.id,
+        step: state.step,
+        savedAt: Date.now()
+      }));
+    } catch (e) { /* a mentés hiánya nem blokkolja a játékot */ }
+  }
+
+  function clearState() {
+    try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* nem blokkol */ }
+  }
+
+  function loadSavedState() {
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || !data.placeId || !data.step) return null;
+      // 24 óránál régebbi félbehagyott kalandot nem folytatunk.
+      if (Date.now() - Number(data.savedAt || 0) > 24 * 3600 * 1000) return null;
+      return data;
+    } catch (e) { return null; }
+  }
+
   function setStep(n) {
     state.step = n;
     document.querySelectorAll("#adventure-step-list li").forEach(function (li) {
@@ -156,6 +188,7 @@
       li.classList.toggle("done", s < n);
       li.classList.toggle("current", s === n);
     });
+    saveState();
   }
 
   /* ---------- 1. Nevezetességek ---------- */
@@ -188,13 +221,9 @@
             : place;
         })
         .filter(function (place) { return place && place.journeyReady; });
-      // JAVÍTÁS (2026-12-08, este): ha az élő oldalon a
-      // data/discovery-spots.json még üres (a 1. fázis javítás
-      // nem került fel GitHubra), a kaland ne maradjon üres.
-      // Ilyenkor a 2 legismertebb hely beépített másolata
-      // jelenik meg, ugyanazokkal a koordinátákkal és
-      // GPS-állomásokkal, mint az 1. fázis fájljában.
-      // Amint a valódi fájl felkerül, az veszi át a helyét.
+      // Tartalék, ha a data/discovery-spots.json még üres az élő oldalon:
+      // a 2 legismertebb hely beépített másolata (ugyanazokkal a
+      // koordinátákkal és GPS-állomásokkal, mint az 1. fázis fájljában).
       if (!state.places.length) {
         var fallback = [
           { id: "normafa-budapest", name: "Normafa, Budapest", latitude: 47.50328, longitude: 18.96589, type: "meadow", habitat: "forest", speciesId: "red-squirrel", description: "Nyilvános kirándulóhely a Budai-hegységben: rét, erdőszél és jelölt turistaösvények. Mókusokat gyakran látni a fák között.", safetyNote: "Csak jelölt ösvényeken közlekedj, és gyerekként mindig felnőttel menj kirándulni!", stages: [{ latitude: 47.50328, longitude: 18.96589, name: "Normafa rét – első nyomállomás" }, { latitude: 47.50438, longitude: 18.96649, name: "Normafa erdőszél – második nyomállomás" }] },
@@ -216,30 +245,179 @@
     renderPlaces();
   }
 
+  function formatDistance(m) {
+    if (m < 1000) return Math.round(m) + " m";
+    // Magyar tizedesvessző: "1,2 km".
+    return (Math.round(m / 100) / 10).toString().replace(".", ",") + " km";
+  }
+
+  function placeCard(place, distanceText) {
+    var sp = speciesInfo(place.speciesId);
+    var card = document.createElement("button");
+    card.type = "button";
+    card.className = "adventure-place-card";
+    card.dataset.placeId = place.id;
+    card.innerHTML =
+      (sp.photo
+        ? '<img class="adventure-place-photo" src="' + sp.photo + '" alt="' + sp.name + '">'
+        : "") +
+      "<strong>" + place.name + "</strong>" +
+      "<small>" + sp.icon + " " + sp.name + " · " +
+      (VIEWPOINTS[place.type] || "Megfigyelőpont") +
+      (distanceText ? " · 📍 " + distanceText : "") + "</small>";
+    card.addEventListener("click", function () { choosePlace(place.id); });
+    return card;
+  }
+
+  function renderPlaceCards(list, places, noteHtml) {
+    list.replaceChildren();
+    if (noteHtml) {
+      var note = document.createElement("p");
+      note.className = "adventure-places-note";
+      note.innerHTML = noteHtml;
+      list.appendChild(note);
+    }
+    places.forEach(function (place) {
+      list.appendChild(placeCard(place, place._distanceText || ""));
+    });
+  }
+
+  function withDistances(pos) {
+    return state.places.map(function (place) {
+      var m = distanceMeters(Number(pos.latitude), Number(pos.longitude),
+        Number(place.latitude), Number(place.longitude));
+      var copy = Object.assign({}, place);
+      copy._distance = m;
+      copy._distanceText = formatDistance(m);
+      return copy;
+    }).sort(function (a, b) { return a._distance - b._distance; });
+  }
+
+  function renderNearest(pos) {
+    var list = $("adventure-place-list");
+    if (!list) return;
+    var near = withDistances(pos).filter(function (p) { return p._distance <= 20000; });
+    if (near.length) {
+      renderPlaceCards(list, near.slice(0, 5),
+        "📍 A legközelebbi " + Math.min(5, near.length) +
+        " hely 20 km-en belül — válassz egyet, és indul a kaland!");
+    } else {
+      var closest = withDistances(pos).slice(0, 3);
+      renderPlaceCards(list, closest,
+        "📍 20 km-en belül most nincs kalandhely — ezek vannak a legközelebb. " +
+        "Ha odamész, a lista frissül. Addig kereshetsz is:");
+      addSearchBox(list);
+    }
+  }
+
+  function renderTrialAndSearch() {
+    var list = $("adventure-place-list");
+    if (!list) return;
+    // GPS nélkül: csak a 2 próbamód-hely + kereső. A többi 636 hely
+    // nem kerül listába — csak akkor jelenik meg, ha a játékos
+    // GPS szerint a közelébe ér (lásd renderNearest).
+    var trial = [];
+    ["normafa-budapest", "varosliget-budapest"].forEach(function (id) {
+      state.places.forEach(function (p) { if (p.id === id) trial.push(p); });
+    });
+    if (!trial.length) trial = state.places.slice(0, 2);
+    renderPlaceCards(list, trial,
+      "🏠 GPS-helyzet most nincs, ezért próbamódban játszhatsz: " +
+      "válassz a 2 hely közül, vagy keress név szerint!");
+    var gpsBtn = document.createElement("button");
+    gpsBtn.type = "button";
+    gpsBtn.className = "action-button adventure-secondary";
+    gpsBtn.textContent = "📍 GPS-helyzet lekérése — közeli helyek";
+    gpsBtn.addEventListener("click", function () { renderPlaces(); });
+    list.appendChild(gpsBtn);
+    addSearchBox(list);
+  }
+
+  // Ékezet-érzéketlen keresés: "gyomro" megtalálja "Gyömrő"-t is.
+  function foldText(text) {
+    return String(text || "").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function addSearchBox(list) {
+    var wrap = document.createElement("div");
+    wrap.className = "adventure-search";
+    wrap.innerHTML =
+      '<label for="adventure-place-search">🔎 Hely keresése név szerint:</label>' +
+      '<input id="adventure-place-search" type="search" autocomplete="off" ' +
+      'placeholder="pl. Gyömrő, Normafa, Eger…">';
+    var results = document.createElement("div");
+    results.className = "adventure-search-results";
+    wrap.appendChild(results);
+    list.appendChild(wrap);
+    var input = wrap.querySelector("#adventure-place-search");
+    input.addEventListener("input", function () {
+      var q = foldText(input.value.trim());
+      results.replaceChildren();
+      if (q.length < 2) return;
+      var found = state.places.filter(function (p) {
+        return foldText(p.name).indexOf(q) !== -1;
+      }).slice(0, 10);
+      if (!found.length) {
+        results.innerHTML = "<p>Nincs ilyen nevű hely a listában.</p>";
+        return;
+      }
+      found.forEach(function (place) {
+        results.appendChild(placeCard(place, ""));
+      });
+    });
+  }
+
   function renderPlaces() {
     var list = $("adventure-place-list");
     if (!list) return;
-    list.replaceChildren();
     if (!state.places.length) {
       list.innerHTML = "<p>Most nincs kalandra kész hely. Próbáld újra később!</p>";
       return;
     }
-    state.places.forEach(function (place) {
-      var sp = speciesInfo(place.speciesId);
-      var card = document.createElement("button");
-      card.type = "button";
-      card.className = "adventure-place-card";
-      card.dataset.placeId = place.id;
-      card.innerHTML =
-        (sp.photo
-          ? '<img class="adventure-place-photo" src="' + sp.photo + '" alt="' + sp.name + '">'
-          : "") +
-        "<strong>" + place.name + "</strong>" +
-        "<small>" + sp.icon + " " + sp.name + " · " +
-        (VIEWPOINTS[place.type] || "Megfigyelőpont") + "</small>";
-      card.addEventListener("click", function () { choosePlace(place.id); });
-      list.appendChild(card);
-    });
+    // 1) Ha a játék már ismeri a friss GPS-helyzetet, abból dolgozunk.
+    var pos = usablePosition();
+    if (pos) {
+      renderNearest(pos);
+      var savedPos = loadSavedState();
+      if (savedPos) restoreAdventure(savedPos);
+      return;
+    }
+    // 2) Egy lövésnyi GPS-lekérés (nem folyamatos követés).
+    list.innerHTML = "<p>Közeli helyek keresése…</p>";
+    if (navigator.geolocation && typeof navigator.geolocation.getCurrentPosition === "function") {
+      var done = false;
+      var timer = setTimeout(function () {
+        if (!done) { done = true; renderTrialAndSearch(); }
+      }, 8000);
+      try {
+        navigator.geolocation.getCurrentPosition(
+          function (p) {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            renderNearest(p.coords);
+          },
+          function () {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            renderTrialAndSearch();
+          },
+          { enableHighAccuracy: false, timeout: 7000, maximumAge: 60000 }
+        );
+      } catch (e) {
+        done = true;
+        clearTimeout(timer);
+        renderTrialAndSearch();
+      }
+    } else {
+      renderTrialAndSearch();
+    }
+    // 3) Ha közben frissítés érkezik (pl. a kaland folytatása),
+    // a helyreállítás a mentett állapotból történik (lásd init).
+    var saved = loadSavedState();
+    if (saved) restoreAdventure(saved);
   }
 
   function choosePlace(placeId) {
@@ -419,39 +597,83 @@
     setStep(4);
     var el = gameEl();
     el.replaceChildren();
+    // JAVÍTÁS (2026-12-08): a nyomfelismerő a KALAND ÁLLATÁRÓL szól.
+    // A discovery-journey.js tasks táblája fajonként tartalmaz
+    // nyomfelismerő kérdéseket (róka / őz / mókus / béka) — azt
+    // használjuk. A régi hód-trükk (castor-fiber, mert annál jött ki
+    // a "tracks" típus a hash-ből) megszűnt: a kérdés eddig a
+    // hódról szólt, miközben a kaland állata mókus vagy róka volt.
+    var tasks = window.VadlesoJourney && window.VadlesoJourney.tasks &&
+      window.VadlesoJourney.tasks[state.place.speciesId];
+    var task = tasks && tasks[0];
+    if (task) {
+      var box = document.createElement("div");
+      box.className = "adventure-game-box";
+      box.innerHTML =
+        "<h3>🔎 Nyomfelismerés — " + state.species.name + "</h3>" +
+        "<p>" + task.question + "</p>" +
+        '<p class="adventure-tracks-feedback" aria-live="polite"></p>';
+      var feedback = box.querySelector(".adventure-tracks-feedback");
+      var answers = task.answers.slice();
+      for (var i = answers.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = answers[i]; answers[i] = answers[j]; answers[j] = tmp;
+      }
+      var done = false;
+      answers.forEach(function (answer, idx) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "action-button adventure-answer";
+        btn.textContent = answer;
+        btn.addEventListener("click", function () {
+          if (done) return;
+          if (idx !== answers.indexOf(task.answers[task.correct])) {
+            // Hibás válasz: visszajelzés, újra lehet próbálni —
+            // a gombok nem tiltódnak le, a kaland nem akad el.
+            feedback.textContent = "🌱 Nem egészen! Nézd meg újra a nyomokat, és próbáld meg még egyszer.";
+            return;
+          }
+          done = true;
+          box.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+          feedback.textContent = "🌟 Sikeres megfigyelési kihívás! " +
+            (task.explanation || "") + " +25 XP.";
+          award(25, "nyomfelismeres");
+          var next = document.createElement("button");
+          next.type = "button";
+          next.className = "action-button";
+          next.textContent = "➡️ Tovább a következő játékhoz";
+          next.addEventListener("click", offerStep5);
+          box.appendChild(next);
+          setTimeout(function () { if (state.step === 4) offerStep5(); }, 1500);
+        });
+        box.appendChild(btn);
+      });
+      el.appendChild(box);
+      show(el);
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    // Tartalék: ha a faj feladatai nem érhetők el, általános
+    // nyomfelismerő — de a szövege egyértelműen jelzi, hogy ez NEM
+    // a kaland állatáról szól.
     if (window.VadlesoAnimalGames &&
         typeof window.VadlesoAnimalGames.start === "function") {
-      // A meglévő nyomfelismerő feladat (eurázsiai hód: ennél az
-      // azonosítónál jön ki a "tracks" típus). Jutalom: +25 XP.
+      var note = document.createElement("p");
+      note.textContent = "Ez most egy általános nyomfelismerő játék " +
+        "(az eurázsiai hód nyomairól) — nem a kaland állatáról szól, " +
+        "mert ahhoz most nem érhető el feladat.";
+      el.appendChild(note);
       window.VadlesoAnimalGames.start(
         { id: "castor-fiber", names: { hu: "Eurázsiai hód" }, taxonomy: { class: "Emlősök" } },
         el,
         function () { award(25, "nyomfelismeres"); }
       );
       show(el);
-      // A játék saját "Sikeres megfigyelési kihívás!" visszajelzése után
-      // egy kis késéssel lépünk tovább — a játékos lássa a sikert.
       var check = setInterval(function () {
-        var done = el.querySelector(".care-game-panel p") &&
+        var ok = el.querySelector(".care-game-panel p") &&
           /Sikeres megfigyelési kihívás/.test(el.textContent);
-        if (done) {
-          clearInterval(check);
-          setTimeout(offerStep5, 1200);
-        }
+        if (ok) { clearInterval(check); setTimeout(offerStep5, 1200); }
       }, 500);
-      // Biztonsági korlát: ha valamiért nem érzékeljük a sikert,
-      // a játékos kézzel is továbbléphet.
-      setTimeout(function () {
-        if (state.step === 4 && !el.querySelector("[data-adventure-continue]")) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "action-button";
-          btn.dataset.adventureContinue = "1";
-          btn.textContent = "➡️ Tovább a következő játékhoz";
-          btn.addEventListener("click", offerStep5);
-          el.appendChild(btn);
-        }
-      }, 1000);
     } else {
       showGame("<h3>🔎 Nyomfelismerés</h3><p>A nyomfelismerő játék most nem érhető el. Frissítsd az oldalt!</p>");
     }
@@ -588,31 +810,193 @@
     });
   }
 
+  function puzzleError(message) {
+    var box = showGame(
+      "<h3>🧩 Kirakó</h3><p>" + message + "</p>" +
+      '<button type="button" id="adventure-puzzle-retry" class="action-button">🔄 Újrapróbálom a kirakót</button>'
+    );
+    box.querySelector("#adventure-puzzle-retry").addEventListener("click", function () {
+      startPuzzle();
+    });
+  }
+
+  // A mentés + jutalom csak sikeres kirakás után futhat, és csak
+  // akkor lépünk tovább az AR-lépésre, ha a mentés tényleg sikerült.
+  // A finishDiscovery a siker végén this.active = null-t állít be,
+  // mentési hibánál viszont az active a kalandon marad — ezt
+  // ellenőrizzük, mielőtt továbbmennénk.
+  function finishAfterPuzzle() {
+    var journey = { place: state.place, speciesId: state.place.speciesId };
+    function afterSave() {
+      var ok = !window.VadlesoJourney || window.VadlesoJourney.active !== journey;
+      if (ok) { openAR(); return; }
+      puzzleError("A mentés nem sikerült — a kirakó megvan, " +
+        "de a felfedezés nem mentődött el. Próbáld újra a mentést!");
+    }
+    try {
+      if (window.VadlesoJourney &&
+          typeof window.VadlesoJourney.finishDiscovery === "function") {
+        var done = window.VadlesoJourney.finishDiscovery(journey);
+        Promise.resolve(done).then(afterSave).catch(function () {
+          puzzleError("A mentés közben hiba történt. Próbáld újra a kirakót!");
+        });
+      } else if (window.VadlesoNotice &&
+          typeof window.VadlesoNotice.saveDiscoveredAnimal === "function") {
+        Promise.resolve(window.VadlesoNotice.saveDiscoveredAnimal(
+          journey.speciesId, journey.place)).then(function () { openAR(); });
+      } else {
+        openAR();
+      }
+    } catch (e) {
+      puzzleError("A mentés közben hiba történt. Próbáld újra a kirakót!");
+    }
+  }
+
+  // Beépített tartalék-kirakó: akkor indul, ha a discovery-journey.js
+  // kirakója nem érhető el (pl. az élő oldalon még a kirakó előtti,
+  // régi discovery-journey.js van fent — ez volt a 2026-12-08-i élő
+  // hiba oka: a régi fájlban nincs showPuzzleStep, ezért a
+  // "Kirakó indítása" gombra csak a hibaüzenet jelent meg, és nem
+  // volt újrapróbálkozási lehetőség). Ugyanaz a 3×3-as csereberés
+  // kirakó, a hely állatának valódi fotójából; ha a fotó nem
+  // tölthető be, emoji-darabokkal játszik.
+  function startFallbackPuzzle() {
+    var host = $("adventure-puzzle-host");
+    show(host);
+    host.replaceChildren();
+    var speciesId = state.place.speciesId;
+    var photoUrl = SPECIES[speciesId] ? SPECIES[speciesId].photo : "";
+    var speciesName = state.species ? state.species.name : "az állat";
+    var panel = document.createElement("div");
+    panel.className = "adventure-puzzle-panel";
+    panel.innerHTML =
+      "<h3>🧩 Állatkirakó — " + speciesName + "</h3>" +
+      "<p>Rakd össze a képet! Koppints két darabra, hogy felcseréld őket. " +
+      "Csak a kész kirakó után kerül be az állat a gyűjteményedbe.</p>" +
+      '<p class="adventure-puzzle-feedback" aria-live="polite"></p>' +
+      '<div class="adventure-puzzle-grid"></div>' +
+      '<button type="button" class="action-button adventure-puzzle-reshuffle">🔀 Újrakeverés</button>';
+    host.appendChild(panel);
+    var feedback = panel.querySelector(".adventure-puzzle-feedback");
+    var grid = panel.querySelector(".adventure-puzzle-grid");
+    var emojis = ["🌲", "🍂", "🐾", "🌿", "🍄", "🌼", "🪵", "🍃", "🌰"];
+    var order = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    var selected = null;
+    var solved = false;
+    var usePhoto = false;
+
+    function shuffle(source) {
+      var arr = source.slice();
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+      }
+      if (arr.every(function (v, idx) { return v === idx; })) {
+        var t2 = arr[0]; arr[0] = arr[1]; arr[1] = t2;
+      }
+      return arr;
+    }
+
+    function render() {
+      grid.replaceChildren();
+      selected = null;
+      order.forEach(function (value, position) {
+        var tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "adventure-puzzle-tile";
+        tile.setAttribute("aria-label", "Kirakódarab " + (position + 1));
+        if (usePhoto) {
+          tile.style.backgroundImage = "url(" + photoUrl + ")";
+          tile.style.backgroundSize = "300% 300%";
+          tile.style.backgroundPosition =
+            (value % 3) * 50 + "% " + Math.floor(value / 3) * 50 + "%";
+        } else {
+          tile.textContent = emojis[value];
+        }
+        tile.addEventListener("click", function () {
+          if (solved) return;
+          if (selected === null) {
+            selected = position;
+            tile.classList.add("selected");
+            return;
+          }
+          if (selected === position) { selected = null; render(); return; }
+          var t = order[selected]; order[selected] = order[position]; order[position] = t;
+          render();
+          if (order.every(function (v, idx) { return v === idx; })) {
+            solved = true;
+            feedback.textContent = "🎉 Kész a kirakó! Mentjük a felfedezést...";
+            grid.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+            setTimeout(finishAfterPuzzle, 700);
+          }
+        });
+        grid.appendChild(tile);
+      });
+    }
+
+    panel.querySelector(".adventure-puzzle-reshuffle").addEventListener("click", function () {
+      if (solved) return;
+      order = shuffle(order);
+      render();
+    });
+    order = shuffle(order);
+    if (!photoUrl) { render(); return; }
+    var probe = new Image();
+    var decided = false;
+    var decide = function (ok) {
+      if (decided) return;
+      decided = true;
+      usePhoto = ok;
+      if (!ok) {
+        feedback.textContent = "A fotó most nem tölthető be — emoji kirakóval játszol. " +
+          "Helyes sorrend: " + emojis.join(" ");
+      }
+      render();
+    };
+    probe.onload = function () { decide(true); };
+    probe.onerror = function () { decide(false); };
+    probe.src = photoUrl;
+    setTimeout(function () { decide(false); }, 4000);
+    host.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function startPuzzle() {
-    if (!state.place || !window.VadlesoJourney ||
-        typeof window.VadlesoJourney.showPuzzleStep !== "function") {
-      showGame("<h3>🧩 Kirakó</h3><p>A kirakó most nem érhető el. Frissítsd az oldalt!</p>");
+    if (!state.place) {
+      puzzleError("Nincs kiválasztott hely — válassz egy helyet, és kezdd elölről a kalandot!");
       return;
     }
+    // HIBA OKA (élő, 2026-12-08): az élő oldalon a
+    // discovery-journey.js RÉGI változata van fent (22 KB, nincs benne
+    // showPuzzleStep), mert azt a fájlt sosem töltötték fel a
+    // Termuxból — az 1. fázis javítás óta csak az adventure-story.js
+    // és a discovery-spots.json került fel. Ezért a régi őrfeltétel
+    // mindig elbukott, és csak a "frissítsd az oldalt" üzenet
+    // jelent meg, újrapróbálkozás nélkül. Most: (a) a javító zip
+    // tartalmazza a discovery-journey.js-t is, és (b) ha a kirakó
+    // mégsem érhető el, beépített tartalék-kirakó indul helyette —
+    // a kaland már nem akad el ezen a ponton.
+    var hasPuzzle = window.VadlesoJourney &&
+      typeof window.VadlesoJourney.showPuzzleStep === "function";
+    if (!hasPuzzle) { startFallbackPuzzle(); return; }
     var host = $("adventure-puzzle-host");
     show(host);
     // A kirakó a #discovery-notice panelbe rajzolódik — azt ide
     // költöztetjük, hogy a kalandképernyőn látszódjon, ne a zárt
     // térképfiókban. Előbb létrehozzuk (ha még nincs), aztán
     // áthelyezzük; a panelt nem módosítjuk, csak a helyét.
-    var panel = document.getElementById("discovery-notice");
-    if (!panel && typeof window.VadlesoJourney.getPanel === "function") {
-      panel = window.VadlesoJourney.getPanel();
+    try {
+      var panel = document.getElementById("discovery-notice");
+      if (!panel && typeof window.VadlesoJourney.getPanel === "function") {
+        panel = window.VadlesoJourney.getPanel();
+      }
+      if (panel) host.appendChild(panel);
+      var journey = { place: state.place, speciesId: state.place.speciesId };
+      window.VadlesoJourney.active = journey;
+      window.VadlesoJourney.showPuzzleStep(journey, finishAfterPuzzle);
+      host.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) {
+      startFallbackPuzzle();
     }
-    if (panel) host.appendChild(panel);
-    var journey = { place: state.place, speciesId: state.place.speciesId };
-    window.VadlesoJourney.active = journey;
-    window.VadlesoJourney.showPuzzleStep(journey, function () {
-      // Csak sikeres kirakás után: mentés + jutalom (ahogy eddig).
-      var done = window.VadlesoJourney.finishDiscovery(journey);
-      Promise.resolve(done).then(function () { openAR(); });
-    });
-    host.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   /* ---------- 8. Szívdobogás (Web Audio, szintetizált) ---------- */
@@ -815,6 +1199,7 @@
     }
     stopHeartbeat();
     stopARCamera();
+    clearState();
     renderMyStories();
     show($("adventure-view-stories-button"));
     var note = $("adventure-ar-note");
@@ -849,6 +1234,58 @@
 
   /* ---------- Vezérlés ---------- */
 
+  // Frissítés utáni folytatás: a mentett helyet és lépést
+  // visszaállítjuk, és a kaland onnan folytatható, ahol abbamaradt.
+  function restoreAdventure(saved) {
+    if (state.place || state.restored) return;
+    var place = null;
+    state.places.forEach(function (p) { if (p.id === saved.placeId) place = p; });
+    if (!place) return;
+    state.restored = true;
+    state.place = place;
+    state.species = speciesInfo(place.speciesId);
+    show($("adventure-steps"));
+    $("adventure-story-title").textContent = "📖 " + place.name + " — a történet";
+    var photo = $("adventure-story-photo");
+    if (state.species.photo) {
+      photo.src = state.species.photo;
+      photo.alt = state.species.name;
+      photo.classList.remove("hidden");
+    } else {
+      photo.classList.add("hidden");
+    }
+    var storyText = STORIES[place.id];
+    $("adventure-story-text").textContent =
+      storyText || (place.description ? place.description + " Vajon merre ment?" : "");
+    $("adventure-story-type").textContent =
+      "🔭 Megfigyelőpont: " + (VIEWPOINTS[place.type] || "megfigyelőpont") +
+      " — a les nem mindig les: lehet kilátó, tanösvény, vagy bármi, amit kiránduláskor használnak.";
+    $("adventure-story-safety").textContent =
+      "🛡️ " + (place.safetyNote || "Csak jelölt ösvényeken, felnőttel menj!");
+    show($("adventure-story"));
+    setStep(Math.min(saved.step || 1, 7));
+    if (saved.step >= 2) {
+      show($("adventure-compass-panel"));
+      wireHeading();
+      startCompassUpdates();
+      updateCompass();
+    }
+    if (saved.step >= 4) {
+      var box = showGame(
+        "<h3>↩ Folytatás</h3><p>Frissítés előtt a " + saved.step +
+        ". lépésnél tartottál (" + place.name + "). Innen folytathatod!</p>" +
+        '<button type="button" id="adventure-resume-button" class="action-button">▶ Folytatás a ' +
+        saved.step + ". lépéstől</button>"
+      );
+      box.querySelector("#adventure-resume-button").addEventListener("click", function () {
+        if (saved.step >= 7) openAR();
+        else if (saved.step === 6) offerPuzzle();
+        else if (saved.step === 5) offerStep5();
+        else startTracksGame();
+      });
+    }
+  }
+
   function resetAdventure() {
     stopHeartbeat();
     stopCompassUpdates();
@@ -856,6 +1293,8 @@
     state.place = null;
     state.species = null;
     state.step = 0;
+    state.restored = false;
+    clearState();
     setStep(0);
     ["adventure-story", "adventure-compass-panel", "adventure-steps",
      "adventure-game", "adventure-puzzle-host", "adventure-ar"].forEach(function (id) {

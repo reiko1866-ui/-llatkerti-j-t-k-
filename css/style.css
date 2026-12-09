@@ -3283,3 +3283,56 @@ body {
 
 #my-experiences-view .my-story-card strong { display: block; }
 #my-experiences-view .my-story-card small { opacity: .85; }
+
+/* JAVÍTÁS (2026-12-08): tartalék-kirakó, közeli helyek, kereső */
+#explore-view .adventure-places-note {
+  margin: 8px 0 12px;
+  font-weight: bold;
+}
+#explore-view .adventure-search { margin-top: 14px; }
+#explore-view .adventure-search label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+#explore-view .adventure-search input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #d5aa59;
+  border-radius: 12px;
+  font-size: 16px;
+  background: #fff8e6;
+  color: #2c3b24;
+  box-sizing: border-box;
+}
+#explore-view .adventure-search-results { margin-top: 10px; }
+#explore-view .adventure-puzzle-panel { text-align: center; }
+#explore-view .adventure-puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: 100%;
+  max-width: 330px;
+  margin: 14px auto;
+}
+#explore-view .adventure-puzzle-tile {
+  aspect-ratio: 1/1;
+  padding: 0;
+  border: 2px solid #8b9b75;
+  border-radius: 10px;
+  cursor: pointer;
+  overflow: hidden;
+  font-size: 34px;
+  background-color: #e4edda;
+}
+#explore-view .adventure-puzzle-tile.selected {
+  border: 3px solid #e5bd53;
+  outline: 2px solid #fff4d5;
+}
+#explore-view .adventure-answer {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  white-space: normal;
+  text-align: left;
+}

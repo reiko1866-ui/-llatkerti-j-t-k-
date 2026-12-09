@@ -36,6 +36,20 @@ window.VadlesoJourney = {
     }
   },
 
+  // JAVÍTÁS (audit 4. pont): a kötelező állatkirakó képforrásai.
+  // Helyi, ellenőrzött fotók (mind a 4 fájl létezik a repóban) — az
+  // állatok továbbra is valóságos fotók maradnak, nem rajzok.
+  puzzlePhotos: {
+    "red-fox": "assets/images/animals/mammals/vulpes-vulpes.png",
+    "roe-deer": "assets/images/animals/mammals/capreolus-capreolus.jpg",
+    "red-squirrel": "assets/images/animals/mammals/sciurus-vulgaris.jpg",
+    "rana-dalmatina": "assets/images/animals/rana-dalmatina.jpg"
+  },
+
+  // Emoji-fallback: ha a fotó nem tölthető be, vagy a fajnak nincs
+  // fotója, a kirakó természet-emoji darabokkal játszható.
+  puzzleEmojis: ["🌲", "🍂", "🐾", "🌿", "🍄", "🌼", "🪵", "🍃", "🌰"],
+
   tasks: {
     "red-fox": [
       {
@@ -275,7 +289,36 @@ window.VadlesoJourney = {
       Date.now() - Number(current.timestamp) <= 60000;
 
     if (!positionIsUsable) {
-      this.show("📍 Pontos, friss GPS-helyzetre várunk. Indítsd el a sétát, és várj a pontos helymeghatározásra!");
+      // JAVÍTÁS (H13): eddig a várakozó üzenet felülírta a panelt, és
+      // nem volt se kilépés, se újrapróbálkozás — ha a GPS leállt, a
+      // játékos ezen az üzeneten ragadt. Most újrapróbálkozni és
+      // megszakítani is lehet; a következő GPS-frissítés továbbra is
+      // automatikusan továbbléptet (updatePosition).
+      const waitMessage = document.createElement("p");
+      waitMessage.textContent =
+        "📍 Pontos, friss GPS-helyzetre várunk. Indítsd el a sétát, és várj a pontos helymeghatározásra!";
+      panel.appendChild(waitMessage);
+
+      const retryButton = document.createElement("button");
+      retryButton.textContent = "🔄 Újrapróbálom";
+      retryButton.style.cssText =
+        "width:100%;padding:14px;margin-top:12px;" +
+        "border:0;border-radius:10px;background:#dce8c9;" +
+        "color:#263d2d;font-weight:bold;";
+      retryButton.addEventListener("click", () => this.showStage());
+      panel.appendChild(retryButton);
+
+      const cancelButton = document.createElement("button");
+      cancelButton.textContent = "✕ Kaland megszakítása";
+      cancelButton.style.cssText =
+        "width:100%;padding:14px;margin-top:12px;" +
+        "border:0;border-radius:10px;background:#f3d99e;" +
+        "color:#29452d;font-weight:bold;";
+      cancelButton.addEventListener("click", () => {
+        this.active = null;
+        this.show("A kaland megszakadt. Ha újra próbálnád, sétálj vissza a felfedezőhely közelébe!");
+      });
+      panel.appendChild(cancelButton);
       return;
     }
 
@@ -588,6 +631,235 @@ window.VadlesoJourney = {
     });
   },
 
+  /**
+   * JAVÍTÁS (audit 4. pont): kötelező állatkirakó puzzle.
+   * A végső kvíz helyes válasza után, a mentés ELŐTT fut. Csak sikeres
+   * kirakás után hívódik meg az onSolved() — az állat adatlapja
+   * (mentés + jutalom) addig nem jelenhet meg.
+   * 3×3-as csereberés kirakó: két darabra koppintva felcserélődnek.
+   * Fotó módban a faj valós fotójából darabol; ha a fotó nem tölthető
+   * be, emoji módban játszik (a helyes sorrend ilyenkor is látszik).
+   */
+  showPuzzleStep(journey, onSolved) {
+    const panel = this.getPanel();
+    panel.replaceChildren();
+
+    const speciesName =
+      (window.VadlesoNotice && window.VadlesoNotice.species &&
+        window.VadlesoNotice.species[journey.speciesId] &&
+        window.VadlesoNotice.species[journey.speciesId].name) ||
+      "az állat";
+
+    const title = document.createElement("h3");
+    title.textContent = "🧩 Állatkirakó — " + speciesName;
+    panel.appendChild(title);
+
+    const instruction = document.createElement("p");
+    instruction.textContent =
+      "Rakd össze a képet! Koppints két darabra, hogy felcseréld őket. " +
+      "Csak a kész kirakó után kerül be az állat a gyűjteményedbe.";
+    panel.appendChild(instruction);
+
+    const feedback = document.createElement("p");
+    feedback.setAttribute("aria-live", "polite");
+    panel.appendChild(feedback);
+
+    const photoUrl = this.puzzlePhotos[journey.speciesId] || null;
+    let order = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    let selected = null;
+    let solved = false;
+
+    const grid = document.createElement("div");
+    grid.style.cssText =
+      "display:grid;grid-template-columns:repeat(3,1fr);gap:6px;" +
+      "width:100%;max-width:330px;margin:14px auto;";
+    panel.appendChild(grid);
+
+    function shuffle(source) {
+      const shuffled = source.slice();
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      // Ne induljon eleve készen a kirakó.
+      if (shuffled.every((value, index) => value === index)) {
+        [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
+      }
+      return shuffled;
+    }
+
+    const render = (usePhoto) => {
+      grid.replaceChildren();
+      selected = null;
+
+      order.forEach((value, position) => {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.setAttribute("aria-label", "Kirakódarab " + (position + 1));
+        tile.style.cssText =
+          "aspect-ratio:1/1;padding:0;border:2px solid #8b9b75;" +
+          "border-radius:10px;cursor:pointer;overflow:hidden;" +
+          "font-size:34px;background-color:#e4edda;";
+
+        if (usePhoto) {
+          tile.style.backgroundImage = "url(" + photoUrl + ")";
+          tile.style.backgroundSize = "300% 300%";
+          tile.style.backgroundPosition =
+            (value % 3) * 50 + "% " + Math.floor(value / 3) * 50 + "%";
+        } else {
+          tile.textContent = this.puzzleEmojis[value];
+        }
+
+        tile.addEventListener("click", () => {
+          if (solved) return;
+
+          if (selected === null) {
+            selected = position;
+            tile.style.border = "3px solid #e5bd53";
+            tile.style.outline = "2px solid #fff4d5";
+            return;
+          }
+
+          if (selected === position) {
+            selected = null;
+            render(usePhoto);
+            return;
+          }
+
+          [order[selected], order[position]] =
+            [order[position], order[selected]];
+          render(usePhoto);
+
+          if (order.every((value, index) => value === index)) {
+            solved = true;
+            feedback.textContent =
+              "🎉 Kész a kirakó! Mentjük a felfedezést...";
+            grid.querySelectorAll("button").forEach(item => {
+              item.disabled = true;
+            });
+            setTimeout(() => {
+              if (this.active === journey) onSolved();
+            }, 700);
+          }
+        });
+
+        grid.appendChild(tile);
+      });
+    };
+
+    const reshuffleButton = document.createElement("button");
+    reshuffleButton.textContent = "🔀 Újrakeverés";
+    reshuffleButton.style.cssText =
+      "width:100%;padding:13px;margin-top:12px;" +
+      "border:0;border-radius:10px;background:#f3d99e;" +
+      "color:#29452d;font-weight:bold;";
+    reshuffleButton.addEventListener("click", () => {
+      if (solved) return;
+      order = shuffle(order);
+      render(lastUsePhoto);
+    });
+    panel.appendChild(reshuffleButton);
+
+    let lastUsePhoto = false;
+    order = shuffle(order);
+
+    if (!photoUrl) {
+      const reference = document.createElement("p");
+      reference.textContent =
+        "Helyes sorrend: " + this.puzzleEmojis.join(" ");
+      panel.insertBefore(reference, grid);
+      render(false);
+      return;
+    }
+
+    // Fotó-előnézet + betöltés-ellenőrzés: ha a kép nem jön be,
+    // emoji módban indul a kirakó (nem blokkolja a játékot).
+    const preview = document.createElement("img");
+    preview.src = photoUrl;
+    preview.alt = speciesName + " — a kirakó mintaképe";
+    preview.style.cssText =
+      "display:block;width:120px;margin:10px auto;border-radius:10px;";
+    panel.insertBefore(preview, grid);
+
+    const probe = new Image();
+    let decided = false;
+
+    const decide = (usePhoto) => {
+      if (decided) return;
+      decided = true;
+      lastUsePhoto = usePhoto;
+      if (!usePhoto) {
+        preview.remove();
+        const reference = document.createElement("p");
+        reference.textContent =
+          "A fotó most nem tölthető be — emoji kirakóval játszol. " +
+          "Helyes sorrend: " + this.puzzleEmojis.join(" ");
+        panel.insertBefore(reference, grid);
+      }
+      render(usePhoto);
+    };
+
+    probe.onload = () => decide(true);
+    probe.onerror = () => decide(false);
+    probe.src = photoUrl;
+    setTimeout(() => decide(false), 4000);
+  },
+
+  /**
+   * JAVÍTÁS (audit 4. pont): a felfedezés lezárása — mentés + jutalom.
+   * Korábban ez közvetlenül a kvíz helyes válasza után futott; most
+   * csak a kirakó sikeres megoldása után hívódik meg.
+   */
+  async finishDiscovery(journey) {
+    const panel = this.getPanel();
+    panel.replaceChildren();
+
+    const feedback = document.createElement("p");
+    feedback.setAttribute("aria-live", "polite");
+    feedback.textContent = "Mentés...";
+    panel.appendChild(feedback);
+
+    try {
+      const saved = await window.VadlesoNotice.saveDiscoveredAnimal(
+        journey.speciesId,
+        journey.place
+      );
+
+      if (!saved.success) {
+        feedback.textContent = saved.message;
+        const retry = document.createElement("button");
+        retry.textContent = "🔄 Újrapróbálom a mentést";
+        retry.style.cssText =
+          "width:100%;padding:14px;margin-top:12px;" +
+          "border:0;border-radius:10px;background:#dce8c9;" +
+          "color:#263d2d;font-weight:bold;";
+        retry.addEventListener("click", () => this.finishDiscovery(journey));
+        panel.appendChild(retry);
+        return;
+      }
+
+      const reward = await window.VadlesoNotice.giveReward(
+        journey.place,
+        journey.speciesId,
+        !saved.alreadyOwned
+      );
+
+      feedback.textContent = "🎉 " + saved.message + " " + reward;
+      this.active = null;
+    } catch (error) {
+      console.error("Felfedezés mentési hiba:", error);
+      feedback.textContent = "A mentés nem sikerült. Próbáld újra!";
+      const retry = document.createElement("button");
+      retry.textContent = "🔄 Újrapróbálom a mentést";
+      retry.style.cssText =
+        "width:100%;padding:14px;margin-top:12px;" +
+        "border:0;border-radius:10px;background:#dce8c9;" +
+        "color:#263d2d;font-weight:bold;";
+      retry.addEventListener("click", () => this.finishDiscovery(journey));
+      panel.appendChild(retry);
+    }
+  },
+
   showFinalQuiz() {
     const journey = this.active;
     if (!journey) return;
@@ -661,37 +933,11 @@ window.VadlesoJourney = {
         panel.querySelectorAll("button").forEach(item => {
           item.disabled = true;
         });
-        feedback.textContent = "✨ Helyes válasz! Mentés...";
+        feedback.textContent = "✨ Helyes válasz! Most rakd össze az állat képét!";
 
-        try {
-          const saved = await window.VadlesoNotice.saveDiscoveredAnimal(
-            journey.speciesId,
-            journey.place
-          );
-
-          if (!saved.success) {
-            feedback.textContent = saved.message;
-            panel.querySelectorAll("button").forEach(item => {
-              item.disabled = false;
-            });
-            return;
-          }
-
-          const reward = await window.VadlesoNotice.giveReward(
-            journey.place,
-            journey.speciesId,
-            !saved.alreadyOwned
-          );
-
-          feedback.textContent = "🎉 " + saved.message + " " + reward;
-          this.active = null;
-        } catch (error) {
-          console.error("Felfedezés mentési hiba:", error);
-          feedback.textContent = "A mentés nem sikerült. Próbáld újra!";
-          panel.querySelectorAll("button").forEach(item => {
-            item.disabled = false;
-          });
-        }
+        // JAVÍTÁS (audit 4. pont): a mentés és a jutalom csak a
+        // kötelező kirakó sikeres megoldása után futhat.
+        this.showPuzzleStep(journey, () => this.finishDiscovery(journey));
       });
 
       panel.appendChild(button);
