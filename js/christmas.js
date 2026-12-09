@@ -10,15 +10,7 @@
  *   át őket), és a kaland menetéhez sem: a karácsonyi kaland
  *   ugyanaz a 7 lépéses kaland, csak téli történetindítóval.
  * - Semmi jogvédett anyag: a hópehely unicode karakter (❄),
- *   a díszítés CSS, a zene pedig szabad licencű: "Csendes éj"
- *   (Silent Night), Kevin MacLeod előadásában, CC BY 3.0,
- *   Wikimedia Commonsról (assets/audio/christmas-silent-night.ogg).
- * - Zene: csak karácsonyi hangulatban szól, halkan (0,22),
- *   ismétlődve. A kalandban a szívdobogás indulásakor elhallgat
- *   (ott a csend a lényeg), a kaland végén / a nézet
- *   elhagyásakor visszajön. A menü zenéjével nem szól egyszerre:
- *   amíg a karácsonyi zene szól, a VadlesoAudio indításait
- *   (start/explore/home) a modul átmenetileg átengedi üresen.
+ *   a díszítés CSS, zene nincs — a játék meglévő zenéje szól.
  * - Kikapcsolható, és magától elmúlik: decemberben automatikusan
  *   bekapcsol, januárban eltűnik. A Beállításokban bármikor ki-
  *   és bekapcsolható; a választás localStorage-ben megmarad.
@@ -35,13 +27,7 @@
 
   var KEY_ON = "vadlesoChristmasOn";
   var KEY_OFF = "vadlesoChristmasOff";
-  var KEY_MUSIC_OFF = "vadlesoChristmasMusicOff";
   var FLAKE_COUNT = 36;
-
-  /* Zene: "Csendes éj" (Silent Night), Kevin MacLeod, CC BY 3.0,
-     Wikimedia Commons — 2,3 MB, 2:11, hangszeres, nyugodt. */
-  var MUSIC_URL = "assets/audio/christmas-silent-night.ogg";
-  var MUSIC_VOLUME = 0.22; // halkan, háttérben
 
   function isDecember() {
     try { return new Date().getMonth() === 11; } catch (e) { return false; }
@@ -59,109 +45,6 @@
     if (explicitOn()) return true;
     if (explicitOff()) return false;
     return isDecember();
-  }
-
-  /* ---------- Karácsonyi zene ---------- */
-
-  var musicAudio = null;   // a karácsonyi zene Audio-objektuma
-  var musicPlaying = false;
-  var musicPausedByAdventure = false; // a szívdobogás idejére némítva
-  var audioWrapped = false;
-
-  function musicOff() {
-    try { return localStorage.getItem(KEY_MUSIC_OFF) === "1"; } catch (e) { return false; }
-  }
-
-  function soundEnabled() {
-    var toggle = document.getElementById("sound-toggle");
-    return !toggle || toggle.checked;
-  }
-
-  function musicWanted() {
-    return isActive() && !musicOff() && soundEnabled() && !musicPausedByAdventure;
-  }
-
-  function startMusic() {
-    if (musicPlaying) return;
-    if (!musicWanted()) return;
-    if (typeof window.Audio !== "function") return;
-    try {
-      if (!musicAudio) {
-        musicAudio = new Audio(MUSIC_URL);
-        musicAudio.loop = true;
-        musicAudio.volume = MUSIC_VOLUME;
-        musicAudio.preload = "auto";
-        musicAudio.addEventListener("error", function () { musicPlaying = false; });
-      }
-      // A karácsonyi zene nem szólhat együtt a menü/kaland zenéjével.
-      if (window.VadlesoAudio && typeof window.VadlesoAudio.stop === "function") {
-        try { window.VadlesoAudio.stop(); } catch (e) { /* nem blokkol */ }
-      }
-      var p = musicAudio.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(function () {
-          // Automatikus lejátszást a böngésző tiltja az első
-          // koppintásig — az első érintéskor újra próbáljuk.
-          musicPlaying = false;
-        });
-        p.then(function () { musicPlaying = true; });
-      } else {
-        musicPlaying = true;
-      }
-      syncMusicButton();
-    } catch (e) { musicPlaying = false; }
-  }
-
-  function stopMusic() {
-    if (musicAudio) { try { musicAudio.pause(); } catch (e) { /* nem blokkol */ } }
-    musicPlaying = false;
-    syncMusicButton();
-  }
-
-  // A kaland hívja: a szívdobogás indulásakor a zene elhallgat —
-  // ott csak a dobogás és a lassú légzés hallatszik.
-  function pauseMusic() {
-    musicPausedByAdventure = true;
-    stopMusic();
-  }
-
-  // A kaland hívja a kaland végén / a nézet elhagyásakor.
-  function resumeMusic() {
-    musicPausedByAdventure = false;
-    startMusic();
-  }
-
-  function setMusicEnabled(on) {
-    try {
-      if (on) localStorage.removeItem(KEY_MUSIC_OFF);
-      else localStorage.setItem(KEY_MUSIC_OFF, "1");
-    } catch (e) { /* a választás mentése nem blokkolhat */ }
-    if (on) startMusic(); else stopMusic();
-    syncMusicToggle();
-  }
-
-  function syncMusicButton() {
-    var btn = document.getElementById("christmas-music-button");
-    if (!btn) return;
-    btn.textContent = musicPlaying ? "🔊" : "🔇";
-    btn.setAttribute("aria-label", musicPlaying ?
-      "Karácsonyi zene kikapcsolása" : "Karácsonyi zene bekapcsolása");
-    btn.title = musicPlaying ? "Karácsonyi zene: be" : "Karácsonyi zene: ki";
-  }
-
-  // Amíg a karácsonyi zene szól, a játék normál zenéje ne induljon
-  // el nézetváltáskor — különben két dallam szólna egyszerre.
-  function wrapAudio() {
-    if (audioWrapped || !window.VadlesoAudio) return;
-    audioWrapped = true;
-    ["start", "explore", "home"].forEach(function (name) {
-      var original = window.VadlesoAudio[name];
-      if (typeof original !== "function") return;
-      window.VadlesoAudio[name] = function () {
-        if (musicPlaying) return; // karácsonyi zene szól, nem keverjük
-        return original.apply(window.VadlesoAudio, arguments);
-      };
-    });
   }
 
   function reducedMotion() {
@@ -215,17 +98,11 @@
     banner.innerHTML =
       '<span class="christmas-banner-text">🎄 Kellemes karácsonyt, felfedező! ❄️ Havazik, és vár a Karácsonyi kaland.</span>' +
       '<button type="button" id="christmas-banner-start" class="christmas-banner-button">🎄 Karácsonyi kaland</button>' +
-      '<button type="button" id="christmas-music-button" class="christmas-banner-close" aria-label="Karácsonyi zene be- vagy kikapcsolása">🔊</button>' +
       '<button type="button" id="christmas-banner-close" class="christmas-banner-close" aria-label="Karácsonyi hangulat kikapcsolása">✕</button>';
     screen.insertBefore(banner, screen.firstChild);
     bannerEl = banner;
     var start = document.getElementById("christmas-banner-start");
     if (start) start.addEventListener("click", startAdventure);
-    var musicBtn = document.getElementById("christmas-music-button");
-    if (musicBtn) musicBtn.addEventListener("click", function () {
-      setMusicEnabled(musicOff());
-    });
-    syncMusicButton();
     var close = document.getElementById("christmas-banner-close");
     if (close) close.addEventListener("click", function () { setEnabled(false); });
   }
@@ -291,17 +168,11 @@
     if (card && card.parentNode) card.parentNode.removeChild(card);
   }
 
-  /* ---------- Beállítások-kapcsolók ---------- */
+  /* ---------- Beállítások-kapcsoló ---------- */
 
   function syncToggle() {
     var toggle = document.getElementById("christmas-toggle");
     if (toggle) toggle.checked = isActive();
-    syncMusicToggle();
-  }
-
-  function syncMusicToggle() {
-    var toggle = document.getElementById("christmas-music-toggle");
-    if (toggle) toggle.checked = !musicOff();
   }
 
   function wireToggle() {
@@ -310,15 +181,6 @@
     toggle.dataset.wired = "true";
     toggle.checked = isActive();
     toggle.addEventListener("change", function () { setEnabled(toggle.checked); });
-    wireMusicToggle();
-  }
-
-  function wireMusicToggle() {
-    var toggle = document.getElementById("christmas-music-toggle");
-    if (!toggle || toggle.dataset.wired) return;
-    toggle.dataset.wired = "true";
-    toggle.checked = !musicOff();
-    toggle.addEventListener("change", function () { setMusicEnabled(toggle.checked); });
   }
 
   /* ---------- Ki / be ---------- */
@@ -330,10 +192,7 @@
       startSnow();
       showBanner();
       ensureExploreCard();
-      startMusic();
     } else {
-      musicPausedByAdventure = false;
-      stopMusic();
       stopSnow();
       hideBanner();
       removeExploreCard();
@@ -357,23 +216,6 @@
   function init() {
     apply();
     wireToggle();
-    wrapAudio();
-    // A böngésző az első koppintásig tiltja a hangot: akkor
-    // újra megpróbáljuk elindítani a karácsonyi zenét.
-    var gesture = function () {
-      if (musicWanted() && !musicPlaying) startMusic();
-    };
-    document.addEventListener("pointerdown", gesture);
-    document.addEventListener("keydown", gesture);
-    // Ha a játékos a fő Hangok kapcsolót kikapcsolja, a karácsonyi
-    // zene is hallgasson el; visszakapcsoláskor jöjjön vissza.
-    var soundToggle = document.getElementById("sound-toggle");
-    if (soundToggle && !soundToggle.dataset.christmasWired) {
-      soundToggle.dataset.christmasWired = "true";
-      soundToggle.addEventListener("change", function () {
-        if (soundToggle.checked) startMusic(); else stopMusic();
-      });
-    }
     // A Felfedezés-nézet megnyitásakor tegyük ki a karácsonyi
     // kártyát (a helylista újrarajzolása nem bántja: a kártya
     // a szekcióban, a lista ELŐTT él, nem a listában).
@@ -400,11 +242,7 @@
     isDecember: isDecember,
     setEnabled: setEnabled,
     startAdventure: startAdventure,
-    apply: apply,
-    pauseMusic: pauseMusic,
-    resumeMusic: resumeMusic,
-    setMusicEnabled: setMusicEnabled,
-    isMusicPlaying: function () { return musicPlaying; }
+    apply: apply
   };
 
   if (document.readyState === "loading") {
