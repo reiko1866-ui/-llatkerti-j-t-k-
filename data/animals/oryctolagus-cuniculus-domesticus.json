@@ -1,0 +1,117 @@
+{
+  "id": "oryctolagus-cuniculus-domesticus",
+  "names": {
+    "hu": "Házi nyúl",
+    "scientific": "Oryctolagus cuniculus domesticus",
+    "en": "Domestic rabbit"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Nyúlalakúak (Lagomorpha)",
+    "family": "Nyúlfélék (Leporidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország-szerte, háztáji udvarokban, tanyákon és falvakban tartják."
+    ],
+    "habitat": [
+      "Ól",
+      "Kert",
+      "Háztáji udvar"
+    ],
+    "frequency": {
+      "label": "Gyakori háztáji állat",
+      "details": "Ólakban, kertekben és lakásokban is tartják."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Fű",
+      "Széna",
+      "Répa",
+      "Zöldségek",
+      "Levelek"
+    ],
+    "behavior": [
+      "Ugrálva közlekedik, hátsó lábával dobol, ha veszélyt érez",
+      "Szeret ásni és búvóhelyet keresni",
+      "Folyamatosan rágcsál, mert a foga nő"
+    ],
+    "reproduction": "A nyúl vemhessége körülbelül egy hónapig tart, és egyszerre több nyuszit is ellik.",
+    "lifespan": null,
+    "description": "Kis termetű, hosszú fülű háziállat, puha bundával. A házi nyúl az üregi nyúl háziasított leszármazottja; a vadon élő üregi nyúl is megtalálható a lexikonban.",
+    "interestingFacts": [
+      "A nyúl hátsó lábával dobol, ha megijed.",
+      "A nyúl foga egész életében nő, ezért kell rágcsálnia.",
+      "A nyuszi kicsinyeit nyuszikáknak hívják a gyerekek."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Nem értékelhető vadon élő fajként – háziasított állat.",
+    "hungarianStatus": "Háziállat, nem védett, nem vadászható.",
+    "populationTrend": "Háziállat, állományát az ember tartja fenn; vadon élő állomány nincs.",
+    "threats": [
+      "Háziállatként az ember gondoskodik róla; vadon élő veszélyek nem fenyegetik."
+    ]
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Leporidae%20Oryctolagus%20cuniculus%20domesticus%207.2.jpg",
+      "attribution": "NasserHalaweh",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Leporidae_Oryctolagus_cuniculus_domesticus_7.2.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "sounds": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sounds%20of%20a%20rollicking%20House%20Rabbit.flac",
+      "title": "Házi nyúl hangjai",
+      "author": "Fiver, der Hellseher",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sounds_of_a_rollicking_House_Rabbit.flac",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikimedia Commons – Leporidae Oryctolagus cuniculus domesticus 7.2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leporidae_Oryctolagus_cuniculus_domesticus_7.2.jpg",
+      "usedFor": [
+        "Fénykép"
+      ],
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Wikimedia Commons – Sounds of a rollicking House Rabbit.flac",
+      "url": "https://commons.wikimedia.org/wiki/File:Sounds_of_a_rollicking_House_Rabbit.flac",
+      "usedFor": [
+        "Hangfelvétel"
+      ],
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "usedFor": [
+        "Rendszertani besorolás"
+      ],
+      "license": "CC0"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Háztáji állat: az ember tartja, nem vadon élő faj.",
+      "A fénykép és a hangfelvétel szabad licencű, forrásmegjelöléssel ellátott Wikimedia Commons-anyag.",
+      "A pontos élettartam és egyedszám fajtánként változik; ez az adatlap nem állít országos adatot."
+    ]
+  }
+}

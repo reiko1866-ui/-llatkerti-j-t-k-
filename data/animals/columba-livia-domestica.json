@@ -1,0 +1,116 @@
+{
+  "id": "columba-livia-domestica",
+  "names": {
+    "hu": "Házi galamb",
+    "scientific": "Columba livia domestica",
+    "en": "Domestic pigeon"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Galambalakúak (Columbiformes)",
+    "family": "Galambfélék (Columbidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország-szerte, háztáji udvarokban, tanyákon és falvakban tartják."
+    ],
+    "habitat": [
+      "Háztáji udvar",
+      "Baromfiudvar",
+      "Tanya",
+      "Kert"
+    ],
+    "frequency": {
+      "label": "Gyakori háztáji állat",
+      "details": "Udvarokban, padlásokon és városi parkokban is él."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Magvak",
+      "Gabona",
+      "Borsó",
+      "Zöld takarmány"
+    ],
+    "behavior": [
+      "Turbékolva kommunikál",
+      "Jól tájékozódik, messziről is hazatalál",
+      "Párban él, a tojó és a hím együtt nevelik a fiókákat"
+    ],
+    "reproduction": "A galamb évente többször költ, általában két tojást rak, és mindkét szülő kotlik rajtuk.",
+    "lifespan": null,
+    "description": "Közepes termetű madár, szürke tollazattal és a nyakán csillogó zöldes-lilás foltokkal. A házi galamb a szirti galamb leszármazottja; régen leveleket is vitt, ma sok helyen díszállatként tartják.",
+    "interestingFacts": [
+      "A galambok híresek a tájékozódásukról: több száz kilométerről is hazatalálnak.",
+      "A galamb turbékolása nyugtató, lágy hang.",
+      "A postagalambok régen üzeneteket szállítottak."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Nem értékelhető vadon élő fajként – háziasított állat.",
+    "hungarianStatus": "Háziállat, nem védett, nem vadászható.",
+    "populationTrend": "Háziállat, állományát az ember tartja fenn; vadon élő állomány nincs.",
+    "threats": [
+      "Háziállatként az ember gondoskodik róla; vadon élő veszélyek nem fenyegetik."
+    ]
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Columba%20livia%20domestica.602%20-%20La%20Virgen%20del%20Camino%20%28Leon%29.jpg",
+      "attribution": "Fernando Losada Rodríguez",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Columba_livia_domestica.602_-_La_Virgen_del_Camino_%28Leon%29.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "sounds": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dove%20cooing.ogg",
+      "title": "Galamb turbékolása",
+      "author": "mary905",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Dove_cooing.ogg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikimedia Commons – Columba livia domestica.602 - La Virgen del Camino (Leon).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Columba_livia_domestica.602_-_La_Virgen_del_Camino_%28Leon%29.jpg",
+      "usedFor": [
+        "Fénykép"
+      ],
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Wikimedia Commons – Dove cooing.ogg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dove_cooing.ogg",
+      "usedFor": [
+        "Hangfelvétel"
+      ],
+      "license": "Public domain"
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "usedFor": [
+        "Rendszertani besorolás"
+      ],
+      "license": "CC0"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Háztáji állat: az ember tartja, nem vadon élő faj.",
+      "A fénykép és a hangfelvétel szabad licencű, forrásmegjelöléssel ellátott Wikimedia Commons-anyag.",
+      "A pontos élettartam és egyedszám fajtánként változik; ez az adatlap nem állít országos adatot."
+    ]
+  }
+}

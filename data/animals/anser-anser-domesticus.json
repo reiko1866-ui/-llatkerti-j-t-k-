@@ -1,0 +1,116 @@
+{
+  "id": "anser-anser-domesticus",
+  "names": {
+    "hu": "Házi liba",
+    "scientific": "Anser anser domesticus",
+    "en": "Domestic goose"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Lúdalakúak (Anseriformes)",
+    "family": "Récefélék (Anatidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország-szerte, háztáji udvarokban, tanyákon és falvakban tartják."
+    ],
+    "habitat": [
+      "Háztáji udvar",
+      "Baromfiudvar",
+      "Tanya",
+      "Kert"
+    ],
+    "frequency": {
+      "label": "Gyakori háztáji állat",
+      "details": "Tanyákon és falusi udvarokban tartják, víz közelében érzi jól magát."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Fű",
+      "Gabona",
+      "Zöld takarmány",
+      "Vízinövények"
+    ],
+    "behavior": [
+      "Hangosan gágog, ha idegent lát – régen őrizte is az udvart",
+      "Szeret vízben úszkálni és a parton legelészni",
+      "Csapatban él, a libák összetartanak"
+    ],
+    "reproduction": "A liba tavasszal tojásokat rak, és körülbelül egy hónapig kotlik rajtuk, amíg kikelnek a kislibák.",
+    "lifespan": null,
+    "description": "Nagy, fehér vagy szürke vízimadár, hosszú nyakkal és narancssárga csőrrel. A házi liba a szürke lúd háziasított leszármazottja, és már évezredek óta él az ember mellett.",
+    "interestingFacts": [
+      "A liba hangos gágogásával régen a házat is őrizte.",
+      "A libák tudnak úszni, de a szárazföldön is jól érzik magukat.",
+      "Márton-nap környékén a liba a legismertebb háztáji madár."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Nem értékelhető vadon élő fajként – háziasított állat.",
+    "hungarianStatus": "Háziállat, nem védett, nem vadászható.",
+    "populationTrend": "Háziállat, állományát az ember tartja fenn; vadon élő állomány nincs.",
+    "threats": [
+      "Háziállatként az ember gondoskodik róla; vadon élő veszélyek nem fenyegetik."
+    ]
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Anser%20anser%20domesticus%202.jpg",
+      "attribution": "Wilfredo Rodríguez (Wilfredor)",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Anser_anser_domesticus_2.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "sounds": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Geese%20Honking%20%28loud%29.ogg",
+      "title": "Libák gágogása",
+      "author": "U.S. Fish and Wildlife Service",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Geese_Honking_%28loud%29.ogg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikimedia Commons – Anser anser domesticus 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Anser_anser_domesticus_2.jpg",
+      "usedFor": [
+        "Fénykép"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons – Geese Honking (loud).ogg",
+      "url": "https://commons.wikimedia.org/wiki/File:Geese_Honking_%28loud%29.ogg",
+      "usedFor": [
+        "Hangfelvétel"
+      ],
+      "license": "Public domain"
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "usedFor": [
+        "Rendszertani besorolás"
+      ],
+      "license": "CC0"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Háztáji állat: az ember tartja, nem vadon élő faj.",
+      "A fénykép és a hangfelvétel szabad licencű, forrásmegjelöléssel ellátott Wikimedia Commons-anyag.",
+      "A pontos élettartam és egyedszám fajtánként változik; ez az adatlap nem állít országos adatot."
+    ]
+  }
+}

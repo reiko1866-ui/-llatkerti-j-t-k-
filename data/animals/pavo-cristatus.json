@@ -1,0 +1,117 @@
+{
+  "id": "pavo-cristatus",
+  "names": {
+    "hu": "Kék páva",
+    "scientific": "Pavo cristatus",
+    "en": "Indian peafowl"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Tyúkalakúak (Galliformes)",
+    "family": "Fácánfélék (Phasianidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország-szerte, háztáji udvarokban, tanyákon és falvakban tartják."
+    ],
+    "habitat": [
+      "Tanya",
+      "Kastélypark",
+      "Kert",
+      "Állatkert"
+    ],
+    "frequency": {
+      "label": "Háztáji és díszállat",
+      "details": "Tanyákon, kastélyparkokban és állatkertekben tartják."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Magvak",
+      "Gabona",
+      "Rovarok",
+      "Zöld takarmány",
+      "Gyümölcsök"
+    ],
+    "behavior": [
+      "A hím udvarláskor legyezőszerűen szétteríti a hosszú faroktollait",
+      "Hangos, éles kiáltása messzire hallatszik",
+      "Éjszakára fára száll"
+    ],
+    "reproduction": "A páva tavasszal tojásokat rak, és körülbelül 28 napig kotlik rajtuk.",
+    "lifespan": null,
+    "description": "A hím páva a legszebb hazai díszmadarak egyike: kék nyakkal és hatalmas, szemes mintájú faroktollakkal, amelyeket udvarláskor legyezőként terít szét. A tojó barnás, egyszerűbb tollazatú. Indiából származik.",
+    "interestingFacts": [
+      "A páva farktollain lévő minták szemekre emlékeztetnek.",
+      "A hím farktollai akár másfél méter hosszúak is lehetnek.",
+      "A páva hangja meglepően hangos és éles."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Nem értékelhető vadon élő fajként – háziasított állat.",
+    "hungarianStatus": "Háziállat, nem védett, nem vadászható.",
+    "populationTrend": "Háziállat, állományát az ember tartja fenn; vadon élő állomány nincs.",
+    "threats": [
+      "Háziállatként az ember gondoskodik róla; vadon élő veszélyek nem fenyegetik."
+    ]
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paonroue.JPG",
+      "attribution": "Jebulon",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Paonroue.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "sounds": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pavo%20cristatus%20%28call%29.ogg",
+      "title": "Páva hangja",
+      "author": "Ke4roh",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pavo_cristatus_%28call%29.ogg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikimedia Commons – Paonroue.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Paonroue.JPG",
+      "usedFor": [
+        "Fénykép"
+      ],
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "name": "Wikimedia Commons – Pavo cristatus (call).ogg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pavo_cristatus_%28call%29.ogg",
+      "usedFor": [
+        "Hangfelvétel"
+      ],
+      "license": "Public domain"
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "usedFor": [
+        "Rendszertani besorolás"
+      ],
+      "license": "CC0"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Háztáji állat: az ember tartja, nem vadon élő faj.",
+      "A fénykép és a hangfelvétel szabad licencű, forrásmegjelöléssel ellátott Wikimedia Commons-anyag.",
+      "A pontos élettartam és egyedszám fajtánként változik; ez az adatlap nem állít országos adatot."
+    ]
+  }
+}

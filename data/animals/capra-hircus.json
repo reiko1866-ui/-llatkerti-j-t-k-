@@ -1,0 +1,117 @@
+{
+  "id": "capra-hircus",
+  "names": {
+    "hu": "Házi kecske",
+    "scientific": "Capra hircus",
+    "en": "Domestic goat"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Párosujjú patások (Artiodactyla)",
+    "family": "Tülkösszarvúak (Bovidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország-szerte, háztáji udvarokban, tanyákon és falvakban tartják."
+    ],
+    "habitat": [
+      "Legelő",
+      "Rét",
+      "Tanya",
+      "Istálló környéke"
+    ],
+    "frequency": {
+      "label": "Gyakori háztáji állat",
+      "details": "Tanyákon és hegyvidéki legelőkön tartják."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Fű",
+      "Levelek",
+      "Ágak",
+      "Széna",
+      "Gabona"
+    ],
+    "behavior": [
+      "Ügyesen mászik sziklára és kerítésre is",
+      "Mekegve kommunikál",
+      "Kíváncsi és játékos, mindent megkóstol"
+    ],
+    "reproduction": "A kecske vemhessége körülbelül 5 hónapig tart, és általában 1–2 gidát ellik.",
+    "lifespan": null,
+    "description": "Közepes termetű, szarvat viselő háziállat, szakállal és rövid farokkal. A kecske tejet ad, és az egyik legrégebbi háziállat: már több ezer éve él az ember mellett.",
+    "interestingFacts": [
+      "A kecske kiválóan mászik, még meredek sziklára is feljut.",
+      "A gida, a kecske kicsinye, már születése után hamar ugrál.",
+      "A kecske teje sok család asztalára kerül."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Nem értékelhető vadon élő fajként – háziasított állat.",
+    "hungarianStatus": "Háziállat, nem védett, nem vadászható.",
+    "populationTrend": "Háziállat, állományát az ember tartja fenn; vadon élő állomány nincs.",
+    "threats": [
+      "Háziállatként az ember gondoskodik róla; vadon élő veszélyek nem fenyegetik."
+    ]
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Boer%20goat444.jpg",
+      "attribution": "Benjamint444",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Boer_goat444.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "sounds": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Herd%20of%20goats%20bleating.ogg",
+      "title": "Kecskék mekegése",
+      "author": "stephan",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Herd_of_goats_bleating.ogg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikimedia Commons – Boer goat444.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Boer_goat444.jpg",
+      "usedFor": [
+        "Fénykép"
+      ],
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "name": "Wikimedia Commons – Herd of goats bleating.ogg",
+      "url": "https://commons.wikimedia.org/wiki/File:Herd_of_goats_bleating.ogg",
+      "usedFor": [
+        "Hangfelvétel"
+      ],
+      "license": "Public domain"
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "usedFor": [
+        "Rendszertani besorolás"
+      ],
+      "license": "CC0"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Háztáji állat: az ember tartja, nem vadon élő faj.",
+      "A fénykép és a hangfelvétel szabad licencű, forrásmegjelöléssel ellátott Wikimedia Commons-anyag.",
+      "A pontos élettartam és egyedszám fajtánként változik; ez az adatlap nem állít országos adatot."
+    ]
+  }
+}

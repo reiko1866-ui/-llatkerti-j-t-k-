@@ -1,8 +1,8 @@
 {
-  "title": "Vadleső – Magyarország 100 vadon élő állata",
+  "title": "Vadleső – Magyarország állatai",
   "version": 1,
-  "totalSpecies": 358,
-  "note": "Előzetes fajjelölt-lista. Minden faj hazai előfordulását, rendszertani nevét és státuszát ellenőrizni kell. Az idegenhonos fajokat külön jelöljük.",
+  "totalSpecies": 374,
+  "note": "Vadon élő és háztáji állatok. A háztáji állatok külön jelöléssel szerepelnek: az ember tartja őket, nem vadon élnek.",
   "species": [
     {
       "id": "ablepharus-kitaibelii",
@@ -238,6 +238,21 @@
       ]
     },
     {
+      "id": "anas-platyrhynchos-domesticus",
+      "name": {
+        "hu": "Házi kacsa",
+        "scientific": "Anas platyrhynchos domesticus"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "anas-platyrhynchos-domesticus.json",
+      "habitatCategories": [
+        "urban",
+        "wetland"
+      ]
+    },
+    {
       "id": "anax-imperator",
       "name": {
         "hu": "Óriás szitakötő",
@@ -341,6 +356,21 @@
       "habitatCategories": [
         "wetland",
         "field"
+      ]
+    },
+    {
+      "id": "anser-anser-domesticus",
+      "name": {
+        "hu": "Házi liba",
+        "scientific": "Anser anser domesticus"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "anser-anser-domesticus.json",
+      "habitatCategories": [
+        "urban",
+        "wetland"
       ]
     },
     {
@@ -882,6 +912,21 @@
       ]
     },
     {
+      "id": "bos-taurus",
+      "name": {
+        "hu": "Házi szarvasmarha (tehén)",
+        "scientific": "Bos taurus"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "bos-taurus.json",
+      "habitatCategories": [
+        "field",
+        "urban"
+      ]
+    },
+    {
       "id": "botaurus-stellaris",
       "name": {
         "hu": "Bölömbika",
@@ -1044,6 +1089,35 @@
       "habitatCategories": [
         "forest",
         "mountain"
+      ]
+    },
+    {
+      "id": "canis-lupus-familiaris",
+      "name": {
+        "hu": "Házi kutya",
+        "scientific": "Canis lupus familiaris"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "canis-lupus-familiaris.json",
+      "habitatCategories": [
+        "urban"
+      ]
+    },
+    {
+      "id": "capra-hircus",
+      "name": {
+        "hu": "Házi kecske",
+        "scientific": "Capra hircus"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "capra-hircus.json",
+      "habitatCategories": [
+        "field",
+        "urban"
       ]
     },
     {
@@ -1368,6 +1442,20 @@
       "habitatCategories": [
         "urban",
         "mountain"
+      ]
+    },
+    {
+      "id": "columba-livia-domestica",
+      "name": {
+        "hu": "Házi galamb",
+        "scientific": "Columba livia domestica"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "columba-livia-domestica.json",
+      "habitatCategories": [
+        "urban"
       ]
     },
     {
@@ -1857,6 +1945,36 @@
       ]
     },
     {
+      "id": "equus-africanus-asinus",
+      "name": {
+        "hu": "Házi szamár",
+        "scientific": "Equus africanus asinus"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "equus-africanus-asinus.json",
+      "habitatCategories": [
+        "field",
+        "urban"
+      ]
+    },
+    {
+      "id": "equus-ferus-caballus",
+      "name": {
+        "hu": "Házi ló",
+        "scientific": "Equus ferus caballus"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "equus-ferus-caballus.json",
+      "habitatCategories": [
+        "field",
+        "urban"
+      ]
+    },
+    {
       "id": "eresus-kollari",
       "name": {
         "hu": "Bíbormintás pók",
@@ -1989,6 +2107,20 @@
       ]
     },
     {
+      "id": "felis-catus",
+      "name": {
+        "hu": "Házi macska",
+        "scientific": "Felis catus"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "felis-catus.json",
+      "habitatCategories": [
+        "urban"
+      ]
+    },
+    {
       "id": "felis-silvestris",
       "name": {
         "hu": "Vadmacska",
@@ -2085,6 +2217,20 @@
       "profileFile": "gallinula-chloropus.json",
       "habitatCategories": [
         "wetland"
+      ]
+    },
+    {
+      "id": "gallus-gallus-domesticus",
+      "name": {
+        "hu": "Házi tyúk (kakas)",
+        "scientific": "Gallus gallus domesticus"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "gallus-gallus-domesticus.json",
+      "habitatCategories": [
+        "urban"
       ]
     },
     {
@@ -2881,6 +3027,20 @@
       ]
     },
     {
+      "id": "meleagris-gallopavo",
+      "name": {
+        "hu": "Házi pulyka",
+        "scientific": "Meleagris gallopavo"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "meleagris-gallopavo.json",
+      "habitatCategories": [
+        "urban"
+      ]
+    },
+    {
       "id": "meles-meles",
       "name": {
         "hu": "Borz",
@@ -3444,6 +3604,21 @@
       ]
     },
     {
+      "id": "numida-meleagris",
+      "name": {
+        "hu": "Gyöngytyúk",
+        "scientific": "Numida meleagris"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "numida-meleagris.json",
+      "habitatCategories": [
+        "urban",
+        "field"
+      ]
+    },
+    {
       "id": "nyctalus-leisleri",
       "name": {
         "hu": "Szőröskarú koraidenevér",
@@ -3562,6 +3737,20 @@
       ]
     },
     {
+      "id": "oryctolagus-cuniculus-domesticus",
+      "name": {
+        "hu": "Házi nyúl",
+        "scientific": "Oryctolagus cuniculus domesticus"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "oryctolagus-cuniculus-domesticus.json",
+      "habitatCategories": [
+        "urban"
+      ]
+    },
+    {
       "id": "osmia-bicornis",
       "name": {
         "hu": "Kék faliméh",
@@ -3587,6 +3776,21 @@
       "profileFile": "otis-tarda.json",
       "habitatCategories": [
         "field"
+      ]
+    },
+    {
+      "id": "ovis-aries",
+      "name": {
+        "hu": "Házi juh (birka)",
+        "scientific": "Ovis aries"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "ovis-aries.json",
+      "habitatCategories": [
+        "field",
+        "urban"
       ]
     },
     {
@@ -3689,6 +3893,20 @@
       "profileFile": "passer-montanus.json",
       "habitatCategories": [
         "field",
+        "urban"
+      ]
+    },
+    {
+      "id": "pavo-cristatus",
+      "name": {
+        "hu": "Kék páva",
+        "scientific": "Pavo cristatus"
+      },
+      "group": "Madarak",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "pavo-cristatus.json",
+      "habitatCategories": [
         "urban"
       ]
     },
@@ -4747,6 +4965,20 @@
         "forest",
         "field",
         "wetland",
+        "urban"
+      ]
+    },
+    {
+      "id": "sus-scrofa-domesticus",
+      "name": {
+        "hu": "Házi disznó (sertés)",
+        "scientific": "Sus scrofa domesticus"
+      },
+      "group": "Emlősök",
+      "country": "Magyarország",
+      "status": "candidate",
+      "profileFile": "sus-scrofa-domesticus.json",
+      "habitatCategories": [
         "urban"
       ]
     },

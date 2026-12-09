@@ -1,0 +1,117 @@
+{
+  "id": "sus-scrofa-domesticus",
+  "names": {
+    "hu": "Házi disznó (sertés)",
+    "scientific": "Sus scrofa domesticus",
+    "en": "Domestic pig"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Párosujjú patások (Artiodactyla)",
+    "family": "Disznófélék (Suidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország-szerte, háztáji udvarokban, tanyákon és falvakban tartják."
+    ],
+    "habitat": [
+      "Ól",
+      "Tanya",
+      "Háztáji udvar"
+    ],
+    "frequency": {
+      "label": "Gyakori háztáji állat",
+      "details": "Szinte minden tanyán és sok falusi udvarban tartják."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Gabona",
+      "Kukorica",
+      "Zöld takarmány",
+      "Gyökerek",
+      "Makk"
+    ],
+    "behavior": [
+      "Szeret a sárban dagonyázni – a sár hűti és védi a bőrét",
+      "Röfögve kommunikál",
+      "Okos állat, gyorsan tanul és kíváncsi"
+    ],
+    "reproduction": "A koca tavasszal általában 8–12 malacot ellik, és szoptatja őket.",
+    "lifespan": null,
+    "description": "Rózsaszín vagy foltos bőrű, pisze orrú háziállat, göndör farokkal. A házi disznó a vaddisznó háziasított leszármazottja, és már több ezer éve él az ember mellett.",
+    "interestingFacts": [
+      "A disznó nagyon okos: megtanulja a nevét, és felismeri a gondozóját.",
+      "A dagonyázás nem koszoskodás: a sár védi a bőrét a naptól és a rovaroktól.",
+      "A malacok már születésük után hamar járnak."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Nem értékelhető vadon élő fajként – háziasított állat.",
+    "hungarianStatus": "Háziállat, nem védett, nem vadászható.",
+    "populationTrend": "Háziállat, állományát az ember tartja fenn; vadon élő állomány nincs.",
+    "threats": [
+      "Háziállatként az ember gondoskodik róla; vadon élő veszélyek nem fenyegetik."
+    ]
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Domesticated%20farm%20pig%20lying%20in%20the%20mud%20head%20covered%20in%20dry%20earth%20under%20the%20sun%20in%20Don%20Det%20Laos.jpg",
+      "attribution": "Basile Morin",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Domesticated_farm_pig_lying_in_the_mud_head_covered_in_dry_earth_under_the_sun_in_Don_Det_Laos.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "sounds": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pig%20grunt%20-%20Erdie.ogg",
+      "title": "Disznó röfögése",
+      "author": "erdie",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pig_grunt_-_Erdie.ogg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikimedia Commons – Domesticated farm pig lying in the mud head covered in dry earth under the sun in Don Det Laos.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Domesticated_farm_pig_lying_in_the_mud_head_covered_in_dry_earth_under_the_sun_in_Don_Det_Laos.jpg",
+      "usedFor": [
+        "Fénykép"
+      ],
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Wikimedia Commons – Pig grunt - Erdie.ogg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pig_grunt_-_Erdie.ogg",
+      "usedFor": [
+        "Hangfelvétel"
+      ],
+      "license": "CC BY 3.0"
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "usedFor": [
+        "Rendszertani besorolás"
+      ],
+      "license": "CC0"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Háztáji állat: az ember tartja, nem vadon élő faj.",
+      "A fénykép és a hangfelvétel szabad licencű, forrásmegjelöléssel ellátott Wikimedia Commons-anyag.",
+      "A pontos élettartam és egyedszám fajtánként változik; ez az adatlap nem állít országos adatot."
+    ]
+  }
+}

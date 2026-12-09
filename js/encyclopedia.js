@@ -172,6 +172,26 @@ window.VadlesoEncyclopedia = {
         card.appendChild(videoSection);
       }
 
+      if (animal.sounds?.length) {
+        const soundSection = document.createElement("section");
+        soundSection.className = "feature-panel";
+        this.addText(soundSection, "h3", "🔊 Hallgasd meg a hangját");
+        animal.sounds.forEach(soundData => {
+          if (!soundData.url) return;
+          const audio = document.createElement("audio");
+          audio.src = soundData.url;
+          audio.controls = true;
+          audio.preload = "none";
+          audio.style.cssText =
+            "display:block;width:100%;max-width:520px;margin:14px auto;";
+          soundSection.appendChild(audio);
+          const credit = [soundData.title, soundData.author, soundData.license]
+            .filter(Boolean).join(" · ");
+          if (credit) this.addText(soundSection, "p", credit);
+        });
+        card.appendChild(soundSection);
+      }
+
       const taxonomy = animal.taxonomy || {};
       this.addSection(card, "Rendszertani besorolás", [
         taxonomy.class && "Osztály: " + taxonomy.class,

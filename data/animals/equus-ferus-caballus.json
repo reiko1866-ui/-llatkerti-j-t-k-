@@ -1,0 +1,116 @@
+{
+  "id": "equus-ferus-caballus",
+  "names": {
+    "hu": "Házi ló",
+    "scientific": "Equus ferus caballus",
+    "en": "Domestic horse"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Páratlanujjú patások (Perissodactyla)",
+    "family": "Lófélék (Equidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország-szerte, háztáji udvarokban, tanyákon és falvakban tartják."
+    ],
+    "habitat": [
+      "Legelő",
+      "Rét",
+      "Tanya",
+      "Istálló környéke"
+    ],
+    "frequency": {
+      "label": "Gyakori háztáji állat",
+      "details": "Tanyákon, lovardákban és legelőkön tartják."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Fű",
+      "Széna",
+      "Zab",
+      "Gabona"
+    ],
+    "behavior": [
+      "Legelészik és futkározik a legelőn",
+      "Nyerítve üdvözli a társait és a gondozóját",
+      "Okos és hűséges, megismeri az embert"
+    ],
+    "reproduction": "A kanca vemhessége körülbelül 11 hónapig tart, és általában egy csikót ellik.",
+    "lifespan": null,
+    "description": "Nagy testű, elegáns háziállat, hosszú sörénnyel és farokkal, patás lábakkal. A ló évezredek óta az ember társa: segített a munkában, a közlekedésben és a sportban is.",
+    "interestingFacts": [
+      "A ló hallása és szaglása kiváló.",
+      "A csikó már születése után egy órán belül lábra áll.",
+      "A ló a magyar történelemben is fontos szerepet játszott."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Nem értékelhető vadon élő fajként – háziasított állat.",
+    "hungarianStatus": "Háziállat, nem védett, nem vadászható.",
+    "populationTrend": "Háziállat, állományát az ember tartja fenn; vadon élő állomány nincs.",
+    "threats": [
+      "Háziállatként az ember gondoskodik róla; vadon élő veszélyek nem fenyegetik."
+    ]
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Horse%20December%202014-1.jpg",
+      "attribution": "Alvesgaspar",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Horse_December_2014-1.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "sounds": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wiehern.ogg",
+      "title": "Ló nyerítése",
+      "author": "Hü .",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Wiehern.ogg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikimedia Commons – Horse December 2014-1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Horse_December_2014-1.jpg",
+      "usedFor": [
+        "Fénykép"
+      ],
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Wikimedia Commons – Wiehern.ogg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wiehern.ogg",
+      "usedFor": [
+        "Hangfelvétel"
+      ],
+      "license": "Public domain"
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "usedFor": [
+        "Rendszertani besorolás"
+      ],
+      "license": "CC0"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Háztáji állat: az ember tartja, nem vadon élő faj.",
+      "A fénykép és a hangfelvétel szabad licencű, forrásmegjelöléssel ellátott Wikimedia Commons-anyag.",
+      "A pontos élettartam és egyedszám fajtánként változik; ez az adatlap nem állít országos adatot."
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "equus-africanus-asinus",
+  "names": {
+    "hu": "Házi szamár",
+    "scientific": "Equus africanus asinus",
+    "en": "Domestic donkey"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Páratlanujjú patások (Perissodactyla)",
+    "family": "Lófélék (Equidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország-szerte, háztáji udvarokban, tanyákon és falvakban tartják."
+    ],
+    "habitat": [
+      "Legelő",
+      "Rét",
+      "Tanya",
+      "Istálló környéke"
+    ],
+    "frequency": {
+      "label": "Háztáji állat",
+      "details": "Tanyákon és falusi udvarokban tartják."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Fű",
+      "Széna",
+      "Ágak",
+      "Gabona"
+    ],
+    "behavior": [
+      "Nyugodt és kitartó, jól bírja a meleget és a szomjúságot",
+      "Hangos iázással jelzi magát",
+      "Biztos lábú, meredek ösvényen is jól jár"
+    ],
+    "reproduction": "A szamár vemhessége körülbelül egy évig tart, és általában egy csacsit ellik.",
+    "lifespan": null,
+    "description": "A lónál kisebb, hosszú fülű háziállat, szürke vagy barna bundával. A szamár régen teherhordásban segített, és ma is a tanyák kedves, türelmes állata.",
+    "interestingFacts": [
+      "A szamár füle sokkal hosszabb, mint a lóé.",
+      "A szamár nagyon okos: ha veszélyt érez, megáll és nem mozdul.",
+      "A szamár kicsinyét csacsinak hívják."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Nem értékelhető vadon élő fajként – háziasított állat.",
+    "hungarianStatus": "Háziállat, nem védett, nem vadászható.",
+    "populationTrend": "Háziállat, állományát az ember tartja fenn; vadon élő állomány nincs.",
+    "threats": [
+      "Háziállatként az ember gondoskodik róla; vadon élő veszélyek nem fenyegetik."
+    ]
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Donkey%20%28Equus%20africanus%20asinus%29%20at%20Dev%C3%ADn%20Castle%20%28Bratislava%2C%20Slovakia%29%20julesvernex2.jpg",
+      "attribution": "Jules Verne Times Two",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Donkey_%28Equus_africanus_asinus%29_at_Dev%C3%ADn_Castle_%28Bratislava%2C_Slovakia%29_julesvernex2.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "sounds": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/157763%20felix-blume%20a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav",
+      "title": "Szamár iázása",
+      "author": "felix-blume",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:157763_felix-blume_a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikimedia Commons – Donkey (Equus africanus asinus) at Devín Castle (Bratislava, Slovakia) julesvernex2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Donkey_%28Equus_africanus_asinus%29_at_Dev%C3%ADn_Castle_%28Bratislava%2C_Slovakia%29_julesvernex2.jpg",
+      "usedFor": [
+        "Fénykép"
+      ],
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Wikimedia Commons – 157763 felix-blume a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav",
+      "url": "https://commons.wikimedia.org/wiki/File:157763_felix-blume_a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav",
+      "usedFor": [
+        "Hangfelvétel"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "usedFor": [
+        "Rendszertani besorolás"
+      ],
+      "license": "CC0"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Háztáji állat: az ember tartja, nem vadon élő faj.",
+      "A fénykép és a hangfelvétel szabad licencű, forrásmegjelöléssel ellátott Wikimedia Commons-anyag.",
+      "A pontos élettartam és egyedszám fajtánként változik; ez az adatlap nem állít országos adatot."
+    ]
+  }
+}

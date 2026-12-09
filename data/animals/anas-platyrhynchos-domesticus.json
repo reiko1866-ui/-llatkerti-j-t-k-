@@ -1,0 +1,117 @@
+{
+  "id": "anas-platyrhynchos-domesticus",
+  "names": {
+    "hu": "Házi kacsa",
+    "scientific": "Anas platyrhynchos domesticus",
+    "en": "Domestic duck"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Lúdalakúak (Anseriformes)",
+    "family": "Récefélék (Anatidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország-szerte, háztáji udvarokban, tanyákon és falvakban tartják."
+    ],
+    "habitat": [
+      "Háztáji udvar",
+      "Baromfiudvar",
+      "Tanya",
+      "Kert"
+    ],
+    "frequency": {
+      "label": "Gyakori háztáji állat",
+      "details": "Tanyákon, tavak és patakok közelében tartják."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Gabona",
+      "Vízinövények",
+      "Rovarok",
+      "Zöld takarmány"
+    ],
+    "behavior": [
+      "Szeret vízben úszni és a vízben keresgélni",
+      "Hápogva kommunikál a többi kacsával",
+      "A szárazföldön billegve jár, a vízben fürgén úszik"
+    ],
+    "reproduction": "A kacsa tavasszal tojásokat rak, és körülbelül 28 napig kotlik rajtuk.",
+    "lifespan": null,
+    "description": "Közepes termetű vízimadár, lapos csőrrel és úszóhártyás lábbal. A házi kacsa a tőkés réce háziasított leszármazottja, sokféle színben előfordul: fehér, barna vagy tarka.",
+    "interestingFacts": [
+      "A kacsa hápogása messzire elhallatszik.",
+      "A kacsa tolla vízhatlan, ezért nem ázik át úszás közben.",
+      "A kis kacsák anyjukat követve már egy naposan úszni tudnak."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Nem értékelhető vadon élő fajként – háziasított állat.",
+    "hungarianStatus": "Háziállat, nem védett, nem vadászható.",
+    "populationTrend": "Háziállat, állományát az ember tartja fenn; vadon élő állomány nincs.",
+    "threats": [
+      "Háziállatként az ember gondoskodik róla; vadon élő veszélyek nem fenyegetik."
+    ]
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Anas%20platyrhynchos%20domesticus%20Mex2018.jpg",
+      "attribution": "Carlos Valenzuela",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_domesticus_Mex2018.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "sounds": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pekin%20duck%20%26%20mallard.ogg",
+      "title": "Kacsák hápogása",
+      "author": "WaderClub",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pekin_duck_%26_mallard.ogg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikimedia Commons – Anas platyrhynchos domesticus Mex2018.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_domesticus_Mex2018.jpg",
+      "usedFor": [
+        "Fénykép"
+      ],
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Wikimedia Commons – Pekin duck & mallard.ogg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pekin_duck_%26_mallard.ogg",
+      "usedFor": [
+        "Hangfelvétel"
+      ],
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "usedFor": [
+        "Rendszertani besorolás"
+      ],
+      "license": "CC0"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Háztáji állat: az ember tartja, nem vadon élő faj.",
+      "A fénykép és a hangfelvétel szabad licencű, forrásmegjelöléssel ellátott Wikimedia Commons-anyag.",
+      "A pontos élettartam és egyedszám fajtánként változik; ez az adatlap nem állít országos adatot."
+    ]
+  }
+}

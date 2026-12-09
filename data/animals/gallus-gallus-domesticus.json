@@ -1,0 +1,118 @@
+{
+  "id": "gallus-gallus-domesticus",
+  "names": {
+    "hu": "Házi tyúk (kakas)",
+    "scientific": "Gallus gallus domesticus",
+    "en": "Domestic chicken"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Tyúkalakúak (Galliformes)",
+    "family": "Fácánfélék (Phasianidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország-szerte, háztáji udvarokban, tanyákon és falvakban tartják."
+    ],
+    "habitat": [
+      "Háztáji udvar",
+      "Baromfiudvar",
+      "Tanya",
+      "Kert"
+    ],
+    "frequency": {
+      "label": "Gyakori háztáji állat",
+      "details": "Szinte minden falusi udvarban és sok kerti tanyán megtalálható."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Magvak",
+      "Gabona",
+      "Rovarok",
+      "Zöld takarmány",
+      "Konyhai maradék"
+    ],
+    "behavior": [
+      "Kapirgál a földben, magvakat és rovarokat keres",
+      "Porfürdőzik, hogy tisztán tartsa a tollát",
+      "A kakas hajnalban kukorékol, a tyúk kotkodácsol",
+      "Éjszakára a tyúkólba húzódik"
+    ],
+    "reproduction": "A tyúk tojást rak, és ha kotlik, körülbelül 21 nap alatt kelnek ki a csibék.",
+    "lifespan": null,
+    "description": "A tyúk a tojó, a kakas a hím – ugyanannak a háziállatnak a két neme. A kakas színesebb tollazatú, nagyobb taraja és sarkantyúja van, és hajnalban kukorékol. A tyúk tojást rak, és a csibéket vezeti.",
+    "interestingFacts": [
+      "A kakas kukorékolása hajnalban a nap kezdetét jelzi a tanyán.",
+      "A tyúk akár naponta is tojhat tojást.",
+      "A csibék már a kikelés után tudnak járni és maguktól esznek."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Nem értékelhető vadon élő fajként – háziasított állat.",
+    "hungarianStatus": "Háziállat, nem védett, nem vadászható.",
+    "populationTrend": "Háziállat, állományát az ember tartja fenn; vadon élő állomány nincs.",
+    "threats": [
+      "Háziállatként az ember gondoskodik róla; vadon élő veszélyek nem fenyegetik."
+    ]
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken%20February%202009-1.jpg",
+      "attribution": "Alvesgaspar",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chicken_February_2009-1.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "sounds": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Medium%20rooster%20crowing.ogg",
+      "title": "Kakas kukorékolása",
+      "author": "alys",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Medium_rooster_crowing.ogg"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikimedia Commons – Chicken February 2009-1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Chicken_February_2009-1.jpg",
+      "usedFor": [
+        "Fénykép"
+      ],
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "name": "Wikimedia Commons – Medium rooster crowing.ogg",
+      "url": "https://commons.wikimedia.org/wiki/File:Medium_rooster_crowing.ogg",
+      "usedFor": [
+        "Hangfelvétel"
+      ],
+      "license": "Public domain"
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "usedFor": [
+        "Rendszertani besorolás"
+      ],
+      "license": "CC0"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Háztáji állat: az ember tartja, nem vadon élő faj.",
+      "A fénykép és a hangfelvétel szabad licencű, forrásmegjelöléssel ellátott Wikimedia Commons-anyag.",
+      "A pontos élettartam és egyedszám fajtánként változik; ez az adatlap nem állít országos adatot."
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "meleagris-gallopavo",
+  "names": {
+    "hu": "Házi pulyka",
+    "scientific": "Meleagris gallopavo",
+    "en": "Domestic turkey"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Tyúkalakúak (Galliformes)",
+    "family": "Fácánfélék (Phasianidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország-szerte, háztáji udvarokban, tanyákon és falvakban tartják."
+    ],
+    "habitat": [
+      "Háztáji udvar",
+      "Baromfiudvar",
+      "Tanya",
+      "Kert"
+    ],
+    "frequency": {
+      "label": "Gyakori háztáji állat",
+      "details": "Tanyákon és falusi udvarokban tartják."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Gabona",
+      "Magvak",
+      "Rovarok",
+      "Zöld takarmány"
+    ],
+    "behavior": [
+      "A hím pulyka szétteríti a farkát és puffogva udvarol",
+      "Csapatban él, hangosan gágog",
+      "Jól repül rövid távon, de többnyire a földön járkál"
+    ],
+    "reproduction": "A pulyka tavasszal tojásokat rak, és körülbelül 28 napig kotlik rajtuk.",
+    "lifespan": null,
+    "description": "Nagy termetű baromfi, a hím feltűnően díszes: szétteríthető faroktollakkal, vörös fejlebennyel és szakállal. A tojó egyszerűbb, barnás tollazatú. Amerikából származik, onnan terjedt el a világ tanyáin.",
+    "interestingFacts": [
+      "A pulykakakas udvarláskor kerékbe teríti a farktollait.",
+      "A pulyka hangja mély, bugyborékoló gágogás.",
+      "A pulyka Amerikából került Európába, több száz éve."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Nem értékelhető vadon élő fajként – háziasított állat.",
+    "hungarianStatus": "Háziállat, nem védett, nem vadászható.",
+    "populationTrend": "Háziállat, állományát az ember tartja fenn; vadon élő állomány nincs.",
+    "threats": [
+      "Háziállatként az ember gondoskodik róla; vadon élő veszélyek nem fenyegetik."
+    ]
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Meleagris%20gallopavo%20displaying%20at%20Deer%20Island%20Open%20Space%20Preserve.jpg",
+      "attribution": "Frank Schulenburg",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Meleagris_gallopavo_displaying_at_Deer_Island_Open_Space_Preserve.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "sounds": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Meleagris%20gallopavo%20-%20Wild%20Turkey%20XC134155.ogg",
+      "title": "Pulyka hangja",
+      "author": "Jonathon Jongsma",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Meleagris_gallopavo_-_Wild_Turkey_XC134155.ogg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikimedia Commons – Meleagris gallopavo displaying at Deer Island Open Space Preserve.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Meleagris_gallopavo_displaying_at_Deer_Island_Open_Space_Preserve.jpg",
+      "usedFor": [
+        "Fénykép"
+      ],
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Wikimedia Commons – Meleagris gallopavo - Wild Turkey XC134155.ogg",
+      "url": "https://commons.wikimedia.org/wiki/File:Meleagris_gallopavo_-_Wild_Turkey_XC134155.ogg",
+      "usedFor": [
+        "Hangfelvétel"
+      ],
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "usedFor": [
+        "Rendszertani besorolás"
+      ],
+      "license": "CC0"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Háztáji állat: az ember tartja, nem vadon élő faj.",
+      "A fénykép és a hangfelvétel szabad licencű, forrásmegjelöléssel ellátott Wikimedia Commons-anyag.",
+      "A pontos élettartam és egyedszám fajtánként változik; ez az adatlap nem állít országos adatot."
+    ]
+  }
+}

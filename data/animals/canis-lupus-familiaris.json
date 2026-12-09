@@ -1,0 +1,117 @@
+{
+  "id": "canis-lupus-familiaris",
+  "names": {
+    "hu": "Házi kutya",
+    "scientific": "Canis lupus familiaris",
+    "en": "Domestic dog"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Ragadozók (Carnivora)",
+    "family": "Kutyafélék (Canidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország-szerte, háztáji udvarokban, tanyákon és falvakban tartják."
+    ],
+    "habitat": [
+      "Ház",
+      "Udvar",
+      "Kert",
+      "Tanya"
+    ],
+    "frequency": {
+      "label": "Gyakori háztáji állat",
+      "details": "Szinte minden udvarban és lakásban megtalálható."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Kutyatáp",
+      "Hús",
+      "Gabona",
+      "Zöldségek"
+    ],
+    "behavior": [
+      "Ugatásval jelzi, ha idegent lát",
+      "Hűséges társ, megismeri a gazdáját és a családját",
+      "Szeret játszani, futni és sétálni"
+    ],
+    "reproduction": "A kutya vemhessége körülbelül 2 hónapig tart, és általában több kiskutyát ellik.",
+    "lifespan": null,
+    "description": "Az ember legrégebbi társállata, a farkas háziasított leszármazottja. Sokféle fajta létezik: kicsi és nagy, rövid és hosszú szőrű. A kutya őrzi a házat, tereli a nyájat, és a gyerekek legjobb barátja lehet.",
+    "interestingFacts": [
+      "A kutya szaglása az emberénél több ezerszer jobb.",
+      "A kutya a farkas leszármazottja, mégis az ember legjobb barátja lett.",
+      "A kiskutyák sokat alszanak, és gyorsan nőnek."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Nem értékelhető vadon élő fajként – háziasított állat.",
+    "hungarianStatus": "Háziállat, nem védett, nem vadászható.",
+    "populationTrend": "Háziállat, állományát az ember tartja fenn; vadon élő állomány nincs.",
+    "threats": [
+      "Háziállatként az ember gondoskodik róla; vadon élő veszélyek nem fenyegetik."
+    ]
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/German%20Shepherd%20dog.%20%E2%80%9CCanis%20lupus%20familiaris%E2%80%9D.jpg",
+      "attribution": "Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:German_Shepherd_dog._%E2%80%9CCanis_lupus_familiaris%E2%80%9D.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "sounds": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Barking%20of%20a%20dog.ogg",
+      "title": "Kutya ugatása",
+      "author": "Amada44",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikimedia Commons – German Shepherd dog. “Canis lupus familiaris”.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:German_Shepherd_dog._%E2%80%9CCanis_lupus_familiaris%E2%80%9D.jpg",
+      "usedFor": [
+        "Fénykép"
+      ],
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Wikimedia Commons – Barking of a dog.ogg",
+      "url": "https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg",
+      "usedFor": [
+        "Hangfelvétel"
+      ],
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "usedFor": [
+        "Rendszertani besorolás"
+      ],
+      "license": "CC0"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Háztáji állat: az ember tartja, nem vadon élő faj.",
+      "A fénykép és a hangfelvétel szabad licencű, forrásmegjelöléssel ellátott Wikimedia Commons-anyag.",
+      "A pontos élettartam és egyedszám fajtánként változik; ez az adatlap nem állít országos adatot."
+    ]
+  }
+}

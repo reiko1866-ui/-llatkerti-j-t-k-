@@ -1,0 +1,117 @@
+{
+  "id": "ovis-aries",
+  "names": {
+    "hu": "Házi juh (birka)",
+    "scientific": "Ovis aries",
+    "en": "Domestic sheep"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Párosujjú patások (Artiodactyla)",
+    "family": "Tülkösszarvúak (Bovidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország-szerte, háztáji udvarokban, tanyákon és falvakban tartják."
+    ],
+    "habitat": [
+      "Legelő",
+      "Rét",
+      "Tanya",
+      "Istálló környéke"
+    ],
+    "frequency": {
+      "label": "Gyakori háztáji állat",
+      "details": "Legelőkön és tanyákon országszerte tartják."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Fű",
+      "Széna",
+      "Silótakarmány",
+      "Gabona"
+    ],
+    "behavior": [
+      "Nyájban legelészik, a pásztor és a terelőkutya vigyáz rá",
+      "Bégetve hívja a bárányát",
+      "Kérődzik, mint a tehén"
+    ],
+    "reproduction": "A juh vemhessége körülbelül 5 hónapig tart, és általában 1–2 bárányt ellik.",
+    "lifespan": null,
+    "description": "Gyapjas bundájú háziállat, a nőstényt anyajuhnak, a hímet kosnak, a kicsit báránynak hívják. A juh gyapjat és tejet ad, és a magyar legelők legismertebb állata.",
+    "interestingFacts": [
+      "A juh gyapjából készül a gyapjú, amiből pulóver és takaró lesz.",
+      "A bárányok játékosan ugrándoznak a legelőn.",
+      "A nyájat régen pásztor és terelőkutya őrizte."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Nem értékelhető vadon élő fajként – háziasított állat.",
+    "hungarianStatus": "Háziállat, nem védett, nem vadászható.",
+    "populationTrend": "Háziállat, állományát az ember tartja fenn; vadon élő állomány nincs.",
+    "threats": [
+      "Háziállatként az ember gondoskodik róla; vadon élő veszélyek nem fenyegetik."
+    ]
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/01%20Ovis%20orientalis%20aries%20portrait.jpg",
+      "attribution": "Richard Bartz",
+      "license": "CC BY-SA 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:01_Ovis_orientalis_aries_portrait.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
+    }
+  ],
+  "sounds": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sheep%20bleat.ogg",
+      "title": "Juh bégetése",
+      "author": "Eviatar Bach",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sheep_bleat.ogg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikimedia Commons – 01 Ovis orientalis aries portrait.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:01_Ovis_orientalis_aries_portrait.jpg",
+      "usedFor": [
+        "Fénykép"
+      ],
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "name": "Wikimedia Commons – Sheep bleat.ogg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sheep_bleat.ogg",
+      "usedFor": [
+        "Hangfelvétel"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "usedFor": [
+        "Rendszertani besorolás"
+      ],
+      "license": "CC0"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Háztáji állat: az ember tartja, nem vadon élő faj.",
+      "A fénykép és a hangfelvétel szabad licencű, forrásmegjelöléssel ellátott Wikimedia Commons-anyag.",
+      "A pontos élettartam és egyedszám fajtánként változik; ez az adatlap nem állít országos adatot."
+    ]
+  }
+}

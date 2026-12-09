@@ -1,0 +1,117 @@
+{
+  "id": "numida-meleagris",
+  "names": {
+    "hu": "Gyöngytyúk",
+    "scientific": "Numida meleagris",
+    "en": "Helmeted guineafowl"
+  },
+  "taxonomy": {
+    "class": "Madarak (Aves)",
+    "order": "Tyúkalakúak (Galliformes)",
+    "family": "Gyöngytyúkfélék (Numididae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország-szerte, háztáji udvarokban, tanyákon és falvakban tartják."
+    ],
+    "habitat": [
+      "Háztáji udvar",
+      "Baromfiudvar",
+      "Tanya",
+      "Kert"
+    ],
+    "frequency": {
+      "label": "Háztáji állat",
+      "details": "Tanyákon tartják, Afrikából származik."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Magvak",
+      "Rovarok",
+      "Zöld takarmány",
+      "Gabona"
+    ],
+    "behavior": [
+      "Csapatban járkál és hangosan rikoltozik, ha idegent lát",
+      "Jól repül, éjszakára fára száll",
+      "Rovarokat csipeget a földről"
+    ],
+    "reproduction": "A gyöngytyúk tavasszal tojásokat rak, és körülbelül 26 napig kotlik rajtuk.",
+    "lifespan": null,
+    "description": "Szürkés tollazatú, fehér pöttyökkel díszített baromfi, csupasz fején sisakszerű kinövéssel. Afrikából származik, és a magyar tanyákon is meghonosodott, mert a hangjával jelzi, ha idegen közeledik.",
+    "interestingFacts": [
+      "A gyöngytyúk tollazata olyan, mintha gyöngyökkel lenne tele.",
+      "Hangos rikoltásával a tanya őrzője is.",
+      "Afrikából származik, ott vadon is él."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Nem értékelhető vadon élő fajként – háziasított állat.",
+    "hungarianStatus": "Háziállat, nem védett, nem vadászható.",
+    "populationTrend": "Háziállat, állományát az ember tartja fenn; vadon élő állomány nincs.",
+    "threats": [
+      "Háziállatként az ember gondoskodik róla; vadon élő veszélyek nem fenyegetik."
+    ]
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Helmeted%20guineafowl%20%28Numida%20meleagris%29%2C%20Kenya.jpg",
+      "attribution": "Hobbyfotowiki",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Helmeted_guineafowl_%28Numida_meleagris%29%2C_Kenya.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "sounds": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Guineahencall.ogg",
+      "title": "Gyöngytyúk hangja",
+      "author": "Braincricket",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Guineahencall.ogg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikimedia Commons – Helmeted guineafowl (Numida meleagris), Kenya.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Helmeted_guineafowl_%28Numida_meleagris%29%2C_Kenya.jpg",
+      "usedFor": [
+        "Fénykép"
+      ],
+      "license": "CC0"
+    },
+    {
+      "name": "Wikimedia Commons – Guineahencall.ogg",
+      "url": "https://commons.wikimedia.org/wiki/File:Guineahencall.ogg",
+      "usedFor": [
+        "Hangfelvétel"
+      ],
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "usedFor": [
+        "Rendszertani besorolás"
+      ],
+      "license": "CC0"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Háztáji állat: az ember tartja, nem vadon élő faj.",
+      "A fénykép és a hangfelvétel szabad licencű, forrásmegjelöléssel ellátott Wikimedia Commons-anyag.",
+      "A pontos élettartam és egyedszám fajtánként változik; ez az adatlap nem állít országos adatot."
+    ]
+  }
+}

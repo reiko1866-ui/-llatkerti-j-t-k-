@@ -1,0 +1,117 @@
+{
+  "id": "felis-catus",
+  "names": {
+    "hu": "Házi macska",
+    "scientific": "Felis catus",
+    "en": "Domestic cat"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Ragadozók (Carnivora)",
+    "family": "Macskafélék (Felidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország-szerte, háztáji udvarokban, tanyákon és falvakban tartják."
+    ],
+    "habitat": [
+      "Ház",
+      "Udvar",
+      "Kert",
+      "Tanya"
+    ],
+    "frequency": {
+      "label": "Gyakori háztáji állat",
+      "details": "Szinte minden udvarban és lakásban megtalálható."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Macskatáp",
+      "Hús",
+      "Hal",
+      "Tej"
+    ],
+    "behavior": [
+      "Dorombol, ha jól érzi magát",
+      "Egerekre vadászik, és sokat alszik",
+      "Tisztálkodik, nyalogatja a bundáját"
+    ],
+    "reproduction": "A macska vemhessége körülbelül 2 hónapig tart, és általában több kiscicát ellik.",
+    "lifespan": null,
+    "description": "Kis termetű, puha bundájú háziállat, hegyes fülekkel és hosszú farokkal. A macska az afrikai vadmacska leszármazottja; régen az egerek miatt tartották, ma leginkább társállat.",
+    "interestingFacts": [
+      "A macska dorombolása nyugtató hang.",
+      "A macska sötétben is jól lát.",
+      "A kiscicák játék közben tanulnak vadászni."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Nem értékelhető vadon élő fajként – háziasított állat.",
+    "hungarianStatus": "Háziállat, nem védett, nem vadászható.",
+    "populationTrend": "Háziállat, állományát az ember tartja fenn; vadon élő állomány nincs.",
+    "threats": [
+      "Háziállatként az ember gondoskodik róla; vadon élő veszélyek nem fenyegetik."
+    ]
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cat%20November%202010-1a.jpg",
+      "attribution": "Alvesgaspar",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cat_November_2010-1a.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "sounds": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Felis%20silvestris%20catus%20meows.ogg",
+      "title": "Macska nyávogása",
+      "author": "Tobias Puderer",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Felis_silvestris_catus_meows.ogg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikimedia Commons – Cat November 2010-1a.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cat_November_2010-1a.jpg",
+      "usedFor": [
+        "Fénykép"
+      ],
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "name": "Wikimedia Commons – Felis silvestris catus meows.ogg",
+      "url": "https://commons.wikimedia.org/wiki/File:Felis_silvestris_catus_meows.ogg",
+      "usedFor": [
+        "Hangfelvétel"
+      ],
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "usedFor": [
+        "Rendszertani besorolás"
+      ],
+      "license": "CC0"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Háztáji állat: az ember tartja, nem vadon élő faj.",
+      "A fénykép és a hangfelvétel szabad licencű, forrásmegjelöléssel ellátott Wikimedia Commons-anyag.",
+      "A pontos élettartam és egyedszám fajtánként változik; ez az adatlap nem állít országos adatot."
+    ]
+  }
+}

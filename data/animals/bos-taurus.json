@@ -1,0 +1,117 @@
+{
+  "id": "bos-taurus",
+  "names": {
+    "hu": "Házi szarvasmarha (tehén)",
+    "scientific": "Bos taurus",
+    "en": "Domestic cattle"
+  },
+  "taxonomy": {
+    "class": "Emlősök (Mammalia)",
+    "order": "Párosujjú patások (Artiodactyla)",
+    "family": "Tülkösszarvúak (Bovidae)"
+  },
+  "distribution": {
+    "continents": [
+      "Európa"
+    ],
+    "countries": [
+      "Magyarország"
+    ],
+    "hungarianRegions": [
+      "Magyarország-szerte, háztáji udvarokban, tanyákon és falvakban tartják."
+    ],
+    "habitat": [
+      "Legelő",
+      "Rét",
+      "Tanya",
+      "Istálló környéke"
+    ],
+    "frequency": {
+      "label": "Gyakori háztáji állat",
+      "details": "Legelőkön és tanyákon országszerte tartják."
+    }
+  },
+  "ecology": {
+    "diet": [
+      "Fű",
+      "Széna",
+      "Silótakarmány",
+      "Gabona"
+    ],
+    "behavior": [
+      "Legelészik, majd kérődzik – a táplálékot többször is megrágja",
+      "Csordában él, nyugodt természetű",
+      "Bőgve hívja a borját vagy a társait"
+    ],
+    "reproduction": "A tehén vemhessége körülbelül 9 hónapig tart, és általában egy borjat ellik.",
+    "lifespan": null,
+    "description": "Nagy testű, szarvat viselő háziállat. A tehén a nőstény, a bika a hím, a borjú a kicsi. Tejet ad, és a magyar tanyák egyik legismertebb állata.",
+    "interestingFacts": [
+      "A tehén naponta sok liter tejet adhat.",
+      "A tehén kérődzik: a lenyelt füvet később újra megrágja.",
+      "A borjak már születésük után hamar lábra állnak."
+    ]
+  },
+  "conservation": {
+    "iucnStatus": "Nem értékelhető vadon élő fajként – háziasított állat.",
+    "hungarianStatus": "Háziállat, nem védett, nem vadászható.",
+    "populationTrend": "Háziállat, állományát az ember tartja fenn; vadon élő állomány nincs.",
+    "threats": [
+      "Háziállatként az ember gondoskodik róla; vadon élő veszélyek nem fenyegetik."
+    ]
+  },
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cow%20%28Fleckvieh%20breed%29%20Oeschinensee%20Slaunger%202009-07-07.jpg",
+      "attribution": "Kim Hansen",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cow_%28Fleckvieh_breed%29_Oeschinensee_Slaunger_2009-07-07.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "sounds": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Single%20Cow%20Moo.ogg",
+      "title": "Tehén bőgése",
+      "author": "MichaeltheFox8621",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Single_Cow_Moo.ogg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikimedia Commons – Cow (Fleckvieh breed) Oeschinensee Slaunger 2009-07-07.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cow_%28Fleckvieh_breed%29_Oeschinensee_Slaunger_2009-07-07.jpg",
+      "usedFor": [
+        "Fénykép"
+      ],
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "name": "Wikimedia Commons – Single Cow Moo.ogg",
+      "url": "https://commons.wikimedia.org/wiki/File:Single_Cow_Moo.ogg",
+      "usedFor": [
+        "Hangfelvétel"
+      ],
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "usedFor": [
+        "Rendszertani besorolás"
+      ],
+      "license": "CC0"
+    }
+  ],
+  "dataQuality": {
+    "status": "partially_verified",
+    "lastVerified": "2026-12-09",
+    "notes": [
+      "Háztáji állat: az ember tartja, nem vadon élő faj.",
+      "A fénykép és a hangfelvétel szabad licencű, forrásmegjelöléssel ellátott Wikimedia Commons-anyag.",
+      "A pontos élettartam és egyedszám fajtánként változik; ez az adatlap nem állít országos adatot."
+    ]
+  }
+}
