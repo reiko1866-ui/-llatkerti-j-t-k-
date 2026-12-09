@@ -72,6 +72,12 @@ function startGame() {
 startButton.addEventListener("click", startGame);
 
 document.querySelectorAll(".menu-card").forEach(button => {
+  // JAVÍTÁS (2026-12-09): a lexikon "Keresés" gombja is .menu-card
+  // osztályú, de nincs data-view attribútuma — a régi kód ezért
+  // showView(undefined)-et hívott rá, ami az ÖSSZES nézetet elrejtette,
+  // és csak a "Vissza a főmenübe" gomb maradt. A data-view nélküli
+  // gombokat a nézetváltó nem kezelheti.
+  if (!button.dataset.view) return;
   button.addEventListener("click", () => {
     showView(button.dataset.view);
   });

@@ -103,6 +103,34 @@ window.VadlesoEncyclopedia = {
         this.addText(card, "p", "Ehhez a fajhoz még nincs ellenőrzött fénykép rendelve.");
       }
 
+      // JAVÍTÁS (2026-12-09, lexikon-videó): a faj-JSON "videos"
+      // mezőjét eddig senki nem olvasta ki — ezért nem látszott videó
+      // a vaddisznó és a földigiliszta adatlapján sem, pedig az
+      // adatban ott van. Most megjelenik: lejátszható videó
+      // (preload="metadata", hogy ne töltse le előre a nagy fájlt),
+      // alatta a szerző + licenc. Csak lejátszás, nem canvas-fotózás,
+      // ezért itt nem kell crossOrigin.
+      if (animal.videos?.length) {
+        const videoSection = document.createElement("section");
+        videoSection.className = "feature-panel";
+        this.addText(videoSection, "h3", "🎬 Videó");
+        animal.videos.forEach(videoData => {
+          if (!videoData.url) return;
+          const video = document.createElement("video");
+          video.src = videoData.url;
+          video.controls = true;
+          video.playsInline = true;
+          video.preload = "metadata";
+          video.style.cssText =
+            "display:block;width:100%;max-width:520px;height:auto;margin:14px auto;border-radius:14px;background:#000;";
+          videoSection.appendChild(video);
+          const credit = [videoData.title, videoData.author, videoData.license]
+            .filter(Boolean).join(" · ");
+          if (credit) this.addText(videoSection, "p", credit);
+        });
+        card.appendChild(videoSection);
+      }
+
       const taxonomy = animal.taxonomy || {};
       this.addSection(card, "Rendszertani besorolás", [
         taxonomy.class && "Osztály: " + taxonomy.class,

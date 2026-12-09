@@ -1,9 +1,16 @@
 window.VadlesoJourney = {
   active: null,
 
+  // A 4 kaland-faj videója HELYI (assets/video/, 720p, átkódolva az
+  // eredeti Wikimedia Commons felvételből — a szerző, a licenc és a
+  // forrás megmaradt az egyes bejegyzésekben). Helyi videó kell,
+  // mert (a) az 50–109 MB-os eredetik mobilneten akadoztak, és
+  // (b) a távoli videóból canvas-szal nem lehetett fényképet
+  // készíteni (CORS-tainted canvas → toDataURL hiba, 2026-12-09).
+  // A többi 208 faj videója továbbra is távoli Commons-URL.
   media: {
     "red-fox": {
-      url: "https://commons.wikimedia.org/wiki/Special:FilePath/Red_fox_hunting.webm",
+      url: "assets/video/red-fox.webm",
       title: "Red fox hunting",
       author: "Scarabinol",
       source: "https://commons.wikimedia.org/wiki/File:Red_fox_hunting.webm",
@@ -35,7 +42,7 @@ window.VadlesoJourney = {
       licenseUrl: "https://creativecommons.org/licenses/by/2.0/"
     },
     "rana-dalmatina": {
-      url: "https://commons.wikimedia.org/wiki/Special:FilePath/Agile_frog_%28Rana_dalmatina%29_in_Romania.webm",
+      url: "assets/video/rana-dalmatina.webm",
       title: "Agile frog (Rana dalmatina) in Romania",
       author: "Horia Varlan",
       source: "https://commons.wikimedia.org/wiki/File:Agile_frog_%28Rana_dalmatina%29_in_Romania.webm",
@@ -43,7 +50,7 @@ window.VadlesoJourney = {
       licenseUrl: "https://creativecommons.org/licenses/by/2.0/"
     },
     "roe-deer": {
-      url: "https://commons.wikimedia.org/wiki/Special:FilePath/Roe_deer_in_Birmenstorf.webm",
+      url: "assets/video/roe-deer.webm",
       title: "Roe deer in Birmenstorf",
       author: "Scarabinol",
       source: "https://commons.wikimedia.org/wiki/File:Roe_deer_in_Birmenstorf.webm",
@@ -51,7 +58,7 @@ window.VadlesoJourney = {
       licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     "red-squirrel": {
-      url: "https://commons.wikimedia.org/wiki/Special:FilePath/Red_Squirrel_%28Sciurus_vulgaris%29.webm",
+      url: "assets/video/red-squirrel.webm",
       title: "Red Squirrel (Sciurus vulgaris)",
       author: "Gailhampshire",
       source: "https://commons.wikimedia.org/wiki/File:Red_Squirrel_(Sciurus_vulgaris).webm",
@@ -59,7 +66,7 @@ window.VadlesoJourney = {
       licenseUrl: "https://creativecommons.org/licenses/by/2.0/"
     },
     "rana-dalmatina": {
-      url: "https://commons.wikimedia.org/wiki/Special:FilePath/Agile_frog_%28Rana_dalmatina%29_in_Romania.webm",
+      url: "assets/video/rana-dalmatina.webm",
       title: "Agile frog in Romania",
       author: "Horia Varlan",
       source: "https://commons.wikimedia.org/wiki/File:Agile_frog_(Rana_dalmatina)_in_Romania.webm",

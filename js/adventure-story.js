@@ -87,6 +87,15 @@
     "rana-dalmatina": "békával"
   };
 
+  // Tárgyeset a "Láttam egy ..." mondathoz — a név + "t" toldalék
+  // mechanikusan hibás lenne ("rókat", "békat").
+  var SPECIES_ACCUSATIVE = {
+    "red-fox": "rókát",
+    "roe-deer": "őzet",
+    "red-squirrel": "mókust",
+    "rana-dalmatina": "békát"
+  };
+
   // Rövid megfigyelőpont-nevek a "Felmásztál ..." mondathoz —
   // a VIEWPOINTS hosszú alakja ("Erdei tisztás — megfigyelőpont")
   // oda nem illik, és a névelő is hibás lenne ("a erdei tisztás").
@@ -886,6 +895,7 @@
     );
     box.querySelector("#adventure-puzzle-button").addEventListener("click", function () {
       startHeartbeat();
+      preloadAnimalVideo();
       startPuzzle();
     });
   }
@@ -1268,6 +1278,7 @@
     state.videoOk = false;
     state.specialMoment = false;
     state.specialTaken = false;
+    state.specialXpGiven = false;
     state.skippedPhoto = false;
     var input = $("adventure-story-input");
     input.value = "A " + state.place.name + " környékén találkoztam egy " +
@@ -1313,6 +1324,23 @@
     }, delay);
   }
 
+  // A kaland állatának videóját már a kirakó alatt előtöltjük,
+  // hogy az AR-lépésnél ne kelljen nulláról indulnia a letöltésnek
+  // (ez is az akadozás ellen van — a helyi 720p videó így a kirakó
+  // végére már a gyorsítótárban van).
+  function preloadAnimalVideo() {
+    try {
+      var video = $("adventure-animal-video");
+      var info = animalVideo();
+      if (!video || !info.url) return;
+      video.crossOrigin = "anonymous";
+      if (video.getAttribute("src") !== info.url) {
+        video.src = info.url;
+        video.load();
+      }
+    } catch (e) { /* az előtöltés hiánya nem blokkolhat */ }
+  }
+
   function startAnimalVideo() {
     var video = $("adventure-animal-video");
     var overlay = $("adventure-ar-overlay");
@@ -1332,6 +1360,17 @@
       return;
     }
     video.classList.remove("hidden");
+    // JAVÍTÁS (2026-12-09, fotó-hiba oka): a crossOrigin NÉLKÜL
+    // betöltött távoli videó "szennyezi" (taint) a canvas-t, és a
+    // toDataURL() SecurityError-t dob — a fényképező gomb ezért
+    // csendben semmit sem csinált. A Wikimedia ad
+    // access-control-allow-origin: *-ot, így az anonymous CORS
+    // betöltéssel a canvas tiszta marad, és a képkocka menthető.
+    // A 4 kaland-videó most már helyi fájl (same-origin), a többi
+    // faj távoli videójánál pedig ez a crossOrigin védi a fotózást.
+    // A crossOrigin-t a src beállítása ELŐTT kell megadni, különben
+    // a böngésző már CORS nélkül indította a letöltést.
+    video.crossOrigin = "anonymous";
     video.src = info.url;
     video.muted = true;
     video.loop = true;
@@ -1421,27 +1460,41 @@
   function takeARPhoto() {
     var video = $("adventure-animal-video");
     var overlay = $("adventure-ar-overlay");
+    var note = $("adventure-ar-note");
     var canvas = document.createElement("canvas");
     canvas.width = 800;
     canvas.height = 600;
     var ctx = canvas.getContext("2d");
-    var finish = function () {
-      state.photoDataUrl = canvas.toDataURL("image/jpeg", 0.85);
-      var preview = $("adventure-photo-preview");
-      preview.src = state.photoDataUrl;
-      preview.classList.remove("hidden");
-      show($("adventure-save-story-button"));
-      var note = $("adventure-ar-note");
-      if (note) {
-        note.textContent = state.specialTaken
-          ? "✨ Különleges pillanat — sikerült elkapnod! +10 extra XP. Írd meg a saját történeted, és mentsd el."
-          : "Elkészült a fénykép! Írd meg a saját történeted, és mentsd el.";
-      }
+    // JAVÍTÁS (2026-12-09, fotó-hiba): a fénykép készítése most
+    // try/catch-ben van. Régen a canvas.toDataURL() hibája (tainted
+    // canvas, CORS nélküli távoli videó) kivételt dobott, a gomb
+    // csendben semmit sem csinált, nem volt visszajelzés, nem volt
+    // előnézet, és a mentett kártya a kirakó mintaképét kapta.
+    // Most: hibánál őszinte üzenet + újrapróbálkozás, és a
+    // "Különleges pillanat" +10 XP csak SIKERES fénykép után jár
+    // (régen a hiba előtt, a kép elkészülte előtt már megadta).
+    // A történet mentése csak akkor jelenik meg, ha a fotó tényleg elkészült.
+    var photoFailed = function () {
+      state.photoDataUrl = null;
+      if (note) note.textContent = "📷 Nem sikerült lefényképezni — próbáld újra! Ha többször sem megy, használd a „Nem fényképezem le” gombot, a történeted úgy is megmarad.";
     };
-    // Videó módban: az aktuális képkocka a fénykép.
-    if (state.arMode === "video" && video && video.videoWidth) {
-      state.specialTaken = state.specialMoment;
-      if (state.specialTaken) {
+    var finish = function () {
+      var dataUrl = "";
+      try {
+        dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+      } catch (e) {
+        photoFailed();
+        return;
+      }
+      if (!dataUrl || dataUrl.indexOf("data:image/jpeg") !== 0) {
+        photoFailed();
+        return;
+      }
+      // Csak most, a sikeres fénykép után jár a különleges pillanat XP.
+      // (A "Különleges pillanat" felirat a fotóra már a rajzoláskor
+      // rákerült — az XP-t viszont csak a sikeres menthető kép után adjuk.)
+      if (state.arMode === "video" && state.specialTaken && !state.specialXpGiven) {
+        state.specialXpGiven = true;
         award(10, "kulonleges-pillanat");
         stopMomentTimer();
         var photoBtn = $("adventure-photo-button");
@@ -1450,10 +1503,31 @@
           photoBtn.textContent = "📷 Lefényképezem!";
         }
       }
-      var vw = video.videoWidth, vh = video.videoHeight;
-      var scale = Math.max(800 / vw, 600 / vh);
-      var dw = vw * scale, dh = vh * scale;
-      ctx.drawImage(video, (800 - dw) / 2, (600 - dh) / 2, dw, dh);
+      state.photoDataUrl = dataUrl;
+      var preview = $("adventure-photo-preview");
+      preview.src = state.photoDataUrl;
+      preview.classList.remove("hidden");
+      show($("adventure-save-story-button"));
+      if (note) {
+        note.textContent = state.specialTaken
+          ? "✨ Különleges pillanat — sikerült elkapnod! +10 extra XP. Írd meg a saját történeted, és mentsd el."
+          : "Elkészült a fénykép! Írd meg a saját történeted, és mentsd el.";
+      }
+    };
+    // Videó módban: az aktuális képkocka a fénykép.
+    if (state.arMode === "video" && video && video.videoWidth) {
+      // A felirat a fotóra kerüljön rá, ha épp különleges pillanat van —
+      // az XP-t viszont csak a sikeres fénykép után adjuk (a finish-ben).
+      state.specialTaken = state.specialMoment;
+      try {
+        var vw = video.videoWidth, vh = video.videoHeight;
+        var scale = Math.max(800 / vw, 600 / vh);
+        var dw = vw * scale, dh = vh * scale;
+        ctx.drawImage(video, (800 - dw) / 2, (600 - dh) / 2, dw, dh);
+      } catch (e) {
+        photoFailed();
+        return;
+      }
       drawPhotoCaption(ctx);
       finish();
       return;
@@ -1470,9 +1544,14 @@
     ctx.arc(650, 540, 200, 0, Math.PI * 2);
     ctx.fill();
     if (overlay && overlay.complete && overlay.naturalWidth) {
-      var w = 420, h = 420 * overlay.naturalHeight / overlay.naturalWidth;
-      if (h > 400) { h = 400; w = 400 * overlay.naturalWidth / overlay.naturalHeight; }
-      ctx.drawImage(overlay, (800 - w) / 2, 600 - h - 20, w, h);
+      try {
+        var w = 420, h = 420 * overlay.naturalHeight / overlay.naturalWidth;
+        if (h > 400) { h = 400; w = 400 * overlay.naturalWidth / overlay.naturalHeight; }
+        ctx.drawImage(overlay, (800 - w) / 2, 600 - h - 20, w, h);
+      } catch (e) {
+        photoFailed();
+        return;
+      }
     }
     drawPhotoCaption(ctx);
     finish();
@@ -1488,7 +1567,7 @@
     if (photoBtn) photoBtn.classList.remove("adventure-photo-hot");
     var input = $("adventure-story-input");
     input.value = "Láttam egy " +
-      (SPECIES_WITH_SUFFIX[state.place.speciesId] || state.species.name.toLowerCase() + "val") +
+      (SPECIES_ACCUSATIVE[state.place.speciesId] || state.species.name.toLowerCase() + "t") +
       " a " + state.place.name + " környékén, de nem zavartam meg — hadd éljen nyugodtan.";
     show($("adventure-save-story-button"));
     var note = $("adventure-ar-note");
@@ -1496,10 +1575,18 @@
   }
 
   function saveStory() {
+    // JAVÍTÁS (2026-12-09): fotó nélkül nem mentünk "fényképes"
+    // történetet — ha a fotó nem készült el (és nem is lett kihagyva),
+    // nem engedjük tovább a mentést, hanem visszaküldjük fotózni.
+    if (!state.skippedPhoto && !state.photoDataUrl) {
+      var note = $("adventure-ar-note");
+      if (note) note.textContent = "📷 Előbb fényképezd le az állatot — vagy ha nem szeretnéd, nyomd meg a „Nem fényképezem le” gombot, és úgy mentsd el a történetet!";
+      return;
+    }
     var text = ($("adventure-story-input").value || "").trim() ||
       (state.skippedPhoto
-        ? "Láttam egy " + state.species.name.toLowerCase() + "t, de nem zavartam meg."
-        : "Találkoztam egy " + state.species.name.toLowerCase() + "val.");
+        ? "Láttam egy " + (SPECIES_ACCUSATIVE[state.place.speciesId] || state.species.name.toLowerCase() + "t") + ", de nem zavartam meg."
+        : "Találkoztam egy " + (SPECIES_WITH_SUFFIX[state.place.speciesId] || state.species.name.toLowerCase() + "val") + ".");
     var stories = [];
     try { stories = JSON.parse(localStorage.getItem("vadlesoMyStories") || "[]"); } catch (e) { stories = []; }
     if (!Array.isArray(stories)) stories = [];
