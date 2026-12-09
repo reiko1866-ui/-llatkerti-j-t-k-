@@ -196,7 +196,7 @@
     <p class="adventure-safety">🛡️ <strong>Biztonság az első!</strong> Gyerekként mindig felnőttel menj! Csak jelölt ösvényeken közlekedj, és soha ne menj elzárt vagy veszélyes helyre — városon kívül sem.</p>
 
     <!-- 1. LÉPÉS: NEVEZETESSÉG -->
-    <section class="adventure-places" aria-label="Nevezetesség választása">
+    <section id="adventure-places" class="adventure-places" aria-label="Nevezetesség választása">
       <h2>1. Nevezetesség — honnan indul a történet?</h2>
       <p class="intro">Válassz egy helyet! Mindegyik egy biztonságos, forgalomtól elzárt kirándulóhely.</p>
       <div id="adventure-place-list" class="adventure-place-list">
@@ -249,18 +249,12 @@
       <button type="button" id="adventure-walk-button" class="action-button">🚶 Elindulok a biztonságos irányba</button>
     </section>
 
-    <!-- A KALAND LÉPÉSEI -->
-    <section id="adventure-steps" class="adventure-steps hidden" aria-label="A kaland lépései">
-      <h2>A kaland lépései</h2>
-      <ol id="adventure-step-list" class="adventure-step-list">
-        <li data-step="1"><strong>Nevezetesség</strong><small>innen indul a történet</small></li>
-        <li data-step="2"><strong>Les / kilátó / tanösvény</strong><small>felmászol, mozgást látsz</small></li>
-        <li data-step="3"><strong>Nagy iránytű</strong><small>a biztonságos irányba mutat</small></li>
-        <li data-step="4"><strong>Mini-játék indulás előtt</strong><small>nyomfelismerés</small></li>
-        <li data-step="5"><strong>Mini-játék útközben</strong><small>memória, biztonságos helyen</small></li>
-        <li data-step="6"><strong>Kirakó</strong><small>az állat képe</small></li>
-        <li data-step="7"><strong>Az állat megjelenik</strong><small>lefényképezed, saját történet</small></li>
-      </ol>
+    <!-- FOLYAMATJELZŐ: csak az aktuális lépés neve látszik —
+         a jövőbeli lépések nevét nem soroljuk fel, hogy görgetéssel
+         se lehessen előre lesni, mi jön (kirakozó, videó, jutalom). -->
+    <section id="adventure-steps" class="adventure-steps hidden" aria-label="A kaland haladása">
+      <p id="adventure-step-progress" class="adventure-step-progress" aria-live="polite"></p>
+      <div class="adventure-step-bar"><div id="adventure-step-bar-fill" class="adventure-step-bar-fill"></div></div>
     </section>
 
     <!-- 4–5. LÉPÉS: MINI-JÁTÉKOK -->
@@ -484,7 +478,7 @@
   <script src="js/explore-menu.js?v=20261208-menu1"></script>
   <!-- FELFEDEZÉS-KALAND (2026-12-08): nevezetesség → les → iránytű →
        mini-játékok → kirakó → VR/AR állat + fénykép + saját történet. -->
-  <script src="js/adventure-story.js?v=20261209-foto1"></script>
+  <script src="js/adventure-story.js?v=20261209-valtozat1"></script>
 
 <script id="vadleso-etalon-profile">
 (function () {

@@ -6,10 +6,17 @@
  *   1. Nevezetesség — innen indul a történet (discovery-spots.json 10 helye)
  *   2. Les / kilátó / tanösvény — felmászol, mozgást látsz egy égtáj felé
  *   3. Nagy iránytű — a biztonságos égtáj felé mutat, séta közben is
- *   4. Mini-játék indulás előtt — nyomfelismerés (VadlesoAnimalGames)
- *   5. Mini-játék útközben, biztonságos helyen — memória, valódi fotókkal
+ *   4. Mini-játék indulás előtt — 5 játék közül sorsolt (nyomfelismerés,
+ *      memória, hangfelismerés, kakukktojás, élőhely-párosítás)
+ *   5. Mini-játék útközben, biztonságos helyen — a másik sorsolt játék
  *   6. Kirakó — a meglévő kötelező 3x3-as fotókirakó (discovery-journey.js)
  *   7. VR/AR állat + fénykép — a kamerás találkozó mintájára, saját történet
+ *
+ * LÉPÉSRŐL LÉPÉSRE (2026-12-09): egy képernyőn csak az aktuális
+ * lépés látszik — görgetéssel sem lehet előre lesni a kirakót,
+ * a videót vagy a jutalmat. A következő lépés oldalról csúszik
+ * be, csak ha az előző kész. A történetindító 10 sablon közül
+ * sorsolódik, a mini-játékok 5 játék közül, kalandonként 2 különböző.
  *   8. Hang a közelben — VALÓDI szívdobogás + lassú légzés hangfelvétel
  *      (Wikimedia Commons, CC BY 3.0 / Public domain); szintetizált csak tartalék
  *
@@ -47,6 +54,11 @@
   };
 
   // Történet-indítók (1-2 mondat, gyereknek) — a hely leírásából.
+  // RÉGI, kézzel írt indítók: tartalékként megmaradtak, de a kaland
+  // már nem ezeket használja, mert mind ugyanúgy kezdődött
+  // ("Felmászok a magas lesre" — a 20. magas les...). Helyette a
+  // STORY_TEMPLATES sablonjai közül sorsol a játék, hely- és
+  // állatfüggően, kalandonként mást.
   var STORIES = {
     "normafa-budapest": "A Normafa rétjén reggelente mókusok szaladgálnak a fák között. Ma valaki mozgást látott a fák tetején — vajon merre ment?",
     "varosliget-budapest": "A Városliget tavai körül mókusok ugrálnak ágról ágra. A fák között most megmozdult valami — felmászol, hogy megnézd?",
@@ -59,6 +71,88 @@
     "tihany-balaton": "Tihany kilátóiról a Balaton csillog. A félsziget erdeiben őzek élnek — a levendulamező felől neszt hallottál.",
     "zebegeny-duna-part": "Zebegény Duna-partján, a nedves réteken békák élnek. A parton most megmozdult valami a víz közelében — nézzük meg!"
   };
+
+  // Változatos történetindító sablonok (2026-12-09): a kaland
+  // helyválasztáskor egyet kisorsol — nem ugyanazt, mint az előző
+  // kalandban. {species} = az állat neve kisbetűvel,
+  // {cardinal} = a biztonságos égtáj. A "button" a Tovább-gomb
+  // felirata, a "climb" az iránytű-képernyő mondata, a "viewpoint"
+  // a megfigyelőpont neve — így sosem "a 20. magas les" indul.
+  var STORY_TEMPLATES = [
+    { id: "kilato", viewpoint: "Kilátó", button: "🧗 Felmászok a kilátóra",
+      story: "Felmásztál a kilátóba, és a szemeddel pásztáztad a tájat. Egyszer csak megmozdult valami a bokrok között — {species} lehet az?",
+      climb: "Felmásztál a kilátóra — és mozgást láttál {cardinal} felé!" },
+    { id: "tanosveny", viewpoint: "Tanösvény", button: "🥾 Elindulok a tanösvényen",
+      story: "A tanösvény tábláit olvasgatva haladtál, amikor friss nyomot vettél észre a sárban. A nyom {cardinal} felé vezet — vajon ki hagyta?",
+      climb: "A tanösvényen haladva friss nyomot találtál — {cardinal} felé vezet!" },
+    { id: "tisztas", viewpoint: "Erdei tisztás", button: "🌿 Kiérek a tisztásra",
+      story: "Kiértél az erdei tisztásra, leültél egy kidőlt fára, és csak hallgatóztál. Valami motoszkál a fák tövében — hallod?",
+      climb: "A tisztásról figyeled a fákat — mozgást láttál {cardinal} felé!" },
+    { id: "topart", viewpoint: "Tópart", button: "🌊 Kisétálok a tópartra",
+      story: "A tóparton a nád között megrezdült a víz. Valami beugrott — vagy kiugrott? Egy {species} bújt el a nádasban?",
+      climb: "A tópartról a nádast figyeled — mozgást láttál {cardinal} felé!" },
+    { id: "varrom", viewpoint: "Várrom", button: "🏰 Felmegyek a várromhoz",
+      story: "A várrom kövei között hűvös a levegő. A fal tövében apró lábnyomokat láttál — valaki nemrég járt itt. Kövessük!",
+      climb: "A várromból körbenéztél — mozgást láttál {cardinal} felé!" },
+    { id: "ret", viewpoint: "Rét", button: "🌼 Átsétálok a réten",
+      story: "A réten átvezető ösvényen sétáltál, amikor egy madár riasztva felreppent előtted. Valami megijesztette — vajon mi volt az?",
+      climb: "A rétről figyeled a tájat — mozgást láttál {cardinal} felé!" },
+    { id: "erdoszel", viewpoint: "Erdőszél", button: "🌲 Bemegyek az erdő szélére",
+      story: "Az erdő szélén álltál, amikor a fák közül halk roppanást hallottál. Egy ág mozdult meg — valaki figyel téged!",
+      climb: "Az erdő széléről figyelsz — mozgást láttál {cardinal} felé!" },
+    { id: "patak", viewpoint: "Patakpart", button: "💧 Lemegyek a patakpartra",
+      story: "A patakparton köveket ugráltál, amikor a vízben körök terjedtek szét. Valami beugrott a vízbe — nézzük meg, mi volt az!",
+      climb: "A patakpartról figyeled a vizet — mozgást láttál {cardinal} felé!" },
+    { id: "hajnal", viewpoint: "Hajnali erdő", button: "🌅 Elindulok hajnalban",
+      story: "Kora reggel indultál, amikor még harmatos a fű. A ködben egy árny suhant el {cardinal} felé — kövesd csendben!",
+      climb: "Hajnalban a ködben egy árny suhant el — {cardinal} felé!" },
+    { id: "alkonyat", viewpoint: "Alkonyati erdő", button: "🌇 Elindulok alkonyatkor",
+      story: "Alkonyatkor az erdő más hangokat ad. A fák között két szem csillant meg egy pillanatra — {species} lehet az?",
+      climb: "Alkonyatkor két szem csillant meg a fák között — {cardinal} felé!" }
+  ];
+
+  // Hangfelismerés: LEÍRT hangok — őszintén: a játékban nincs
+  // állathang-fájl, ezért a hangot szövegként kapod, és a fotók
+  // közül kell kiválasztanod, kié. Nem állítjuk, hogy lejátszanánk.
+  var SOUNDS = {
+    "red-fox": { sound: "„Vakk-vakk!”", hint: "Rövid, ugatásszerű hang az éjszakában." },
+    "roe-deer": { sound: "„Vakk! Vakk!”", hint: "Az őz riasztóhangja: rövid, ugatásszerű vakkantás." },
+    "red-squirrel": { sound: "„Csip-csip, csattogás!”", hint: "Csipogó, csattogó hang a fák közül." },
+    "rana-dalmatina": { sound: "„Bre-ke-ke!”", hint: "A béka a vízparton brekeg." }
+  };
+
+  // Kakukktojás-készletek: 3 egy csoportba tartozó állat + 1 kilógó.
+  // Minden fotó valódi, a repóban lévő állatfotó.
+  var ODD_ONE_OUT_SETS = [
+    { members: ["red-fox", "roe-deer", "red-squirrel"], odd: "rana-dalmatina",
+      reason: "A béka kétéltű — vízhez kötődik, a többiek emlősök." },
+    { members: ["red-fox", "canis-lupus", "lynx-lynx"], odd: "lepus-europaeus",
+      reason: "A nyúl növényevő préda — a többiek ragadozók." },
+    { members: ["castor-fiber", "lutra-lutra", "rana-dalmatina"], odd: "red-squirrel",
+      reason: "A mókus nem vízhez kötődik — a többiek vízparton élnek." },
+    { members: ["red-fox", "erinaceus-roumanicus", "meles-meles"], odd: "red-squirrel",
+      reason: "A mókus nappal aktív — a többiek éjjel is mozognak." }
+  ];
+
+  // További állatfotók a kakukktojás-játékhoz (fajazonosító → fotó, név).
+  var EXTRA_ANIMALS = {
+    "canis-lupus": { name: "Szürke farkas", photo: "assets/images/animals/mammals/canis-lupus.jpg" },
+    "lynx-lynx": { name: "Hiúz", photo: "assets/images/animals/mammals/lynx-lynx.jpg" },
+    "lepus-europaeus": { name: "Mezei nyúl", photo: "assets/images/animals/mammals/lepus-europaeus.jpg" },
+    "castor-fiber": { name: "Eurázsiai hód", photo: "assets/images/animals/mammals/castor-fiber.jpg" },
+    "lutra-lutra": { name: "Vidra", photo: "assets/images/animals/mammals/lutra-lutra.jpg" },
+    "erinaceus-roumanicus": { name: "Keleti sün", photo: "assets/images/animals/mammals/erinaceus-roumanicus.jpg" },
+    "meles-meles": { name: "Borz", photo: "assets/images/animals/mammals/meles-meles.jpg" }
+  };
+
+  // Élőhely-párosítás: melyik állat hol él leginkább?
+  var HABITATS = {
+    "red-fox": "Erdő",
+    "roe-deer": "Rét",
+    "red-squirrel": "Városi park",
+    "rana-dalmatina": "Vízpart"
+  };
+  var HABITAT_CHOICES = ["Erdő", "Vízpart", "Rét", "Városi park"];
 
   // A "les" nem mindig les: kilátó, tanösvény, bármi, amit kiránduláskor használnak.
   var VIEWPOINTS = {
@@ -130,7 +224,10 @@
     specialMoment: false, // "Most!" ablak aktív-e
     specialTaken: false, // különleges pillanatban készült-e a fotó
     skippedPhoto: false, // a játékos nem fényképezte le az állatot
-    placesLoaded: false
+    placesLoaded: false,
+    storyTemplate: null, // az aktuális kaland kisorsolt történetindítója
+    games: [], // az aktuális kaland 2 mini-játéka (különbözőek)
+    gameSlot: 0 // 1 = indulás előtti, 2 = útközbeni mini-játék
   };
 
   function $(id) { return document.getElementById(id); }
@@ -232,14 +329,116 @@
     } catch (e) { return null; }
   }
 
+  // LÉPÉSRŐL LÉPÉSRE (2026-12-09): a kaland egy képernyőn csak
+  // EGY lépést mutat. A jövőbeli lépések nem a DOM-ban vannak
+  // láthatóan lent, görgetéssel sem lehet előre lesni a kirakót,
+  // a videót vagy a jutalmat — a következő lépés csak akkor
+  // jelenik meg, oldalról becsúszva, ha az előző kész. A
+  // folyamatjelző is csak az aktuális lépés nevét írja ki, a
+  // jövőbeli lépések nevét nem sorolja fel.
+  var STEP_NAMES = {
+    0: "Helyválasztás",
+    1: "A történet",
+    2: "Les és nagy iránytű",
+    3: "Mini-játék indulás előtt",
+    4: "Mini-játék útközben",
+    5: "Kirakó",
+    6: "Az állat megjelenik"
+  };
+
+  // A kaland összes képernyője — egyszerre csak egy látszik.
+  var STEP_PANELS = [
+    "adventure-places", "adventure-story", "adventure-compass-panel",
+    "adventure-game", "adventure-puzzle-host", "adventure-ar"
+  ];
+
+  function showStepPanel(id) {
+    STEP_PANELS.forEach(function (pid) {
+      var el = $(pid);
+      if (!el) return;
+      if (pid === id) {
+        el.classList.remove("hidden");
+        // Oldalról becsúszó animáció: az osztály levétele +
+        // visszarakása újraindítja a CSS-animációt.
+        el.classList.remove("adventure-slide-in");
+        void el.offsetWidth;
+        el.classList.add("adventure-slide-in");
+      } else {
+        el.classList.add("hidden");
+      }
+    });
+    // A folyamatjelző csak akkor látszik, ha már elkezdődött a
+    // kaland (helyválasztáskor még rejtve — ott nincs mit jelezni).
+    var steps = $("adventure-steps");
+    if (steps) {
+      if (wizardStep() > 0) steps.classList.remove("hidden");
+      else steps.classList.add("hidden");
+    }
+  }
+
+  function wizardStep() {
+    // state.step (1–7) → varázsló-lépés (0–6).
+    if (state.step <= 0) return 0;
+    if (state.step === 1) return 1;
+    if (state.step <= 3) return 2;
+    if (state.step === 4) return 3;
+    if (state.step === 5) return 4;
+    if (state.step === 6) return 5;
+    return 6;
+  }
+
   function setStep(n) {
     state.step = n;
-    document.querySelectorAll("#adventure-step-list li").forEach(function (li) {
-      var s = Number(li.dataset.step);
-      li.classList.toggle("done", s < n);
-      li.classList.toggle("current", s === n);
-    });
+    var progress = $("adventure-step-progress");
+    if (progress) {
+      var w = wizardStep();
+      progress.textContent = (w + 1) + ". lépés / 7 — " + STEP_NAMES[w];
+    }
+    var bar = $("adventure-step-bar-fill");
+    if (bar) bar.style.width = Math.round(((wizardStep() + 1) / 7) * 100) + "%";
+    // Régi lépéslista: ha még létezik a DOM-ban, frissítjük,
+    // de a HTML-ben már csak a folyamatjelző van.
+    var items = document.querySelectorAll("#adventure-step-list li");
+    if (items && items.length) {
+      items.forEach(function (li) {
+        var s = Number(li.dataset.step);
+        li.classList.toggle("done", s < n);
+        li.classList.toggle("current", s === n);
+      });
+    }
     saveState();
+  }
+
+  // Véletlen sorrend + az előző kalanddal való egyezés elkerülése.
+  function pickDifferent(list, lastKey, storageKey) {
+    var last = null;
+    try { last = localStorage.getItem(storageKey); } catch (e) { last = null; }
+    var pool = list.filter(function (item) { return item[lastKey] !== last; });
+    if (!pool.length) pool = list.slice();
+    var picked = pool[Math.floor(Math.random() * pool.length)];
+    try { localStorage.setItem(storageKey, picked[lastKey]); } catch (e) { /* nem blokkol */ }
+    return picked;
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function fillTemplate(text) {
+    var sp = state.species ? state.species.name.toLowerCase() : "az állat";
+    var card = "?";
+    try {
+      var b = safeBearing();
+      if (b) card = cardinalName(b.deg);
+    } catch (e) { card = "?"; }
+    return String(text || "")
+      .replace(/\{species\}/g, sp)
+      .replace(/\{cardinal\}/g, card);
   }
 
   /* ---------- 1. Nevezetességek ---------- */
@@ -515,8 +714,13 @@
     if (!place) return;
     state.place = place;
     state.species = speciesInfo(place.speciesId);
+    state.games = pickGames();
+    state.gameSlot = 0;
+    // Történetindító sorsolása: a 10 sablon közül egyet, nem
+    // ugyanazt, mint az előző kalandban.
+    state.storyTemplate = pickDifferent(STORY_TEMPLATES, "id", "vadlesoLastStoryTemplate");
     setStep(1);
-    show($("adventure-steps"));
+    showStepPanel("adventure-story");
     $("adventure-story-title").textContent = "📖 " + place.name + " — a történet";
     var photo = $("adventure-story-photo");
     if (state.species.photo) {
@@ -526,19 +730,19 @@
     } else {
       photo.classList.add("hidden");
     }
-    // Történet: ha van külön bejegyzés, az; ha nincs (a több száz új
-    // helynél nincs kézzel írt történet), a leírásból készül:
-    // leírás + kérdés. A leírás nyílt adatból / sablonból származik.
-    var storyText = STORIES[place.id];
+    // Történet: a kisorsolt sablon szövege (hely- és állatfüggő).
+    // Ha valamiért nincs sablon, a hely leírása a tartalék.
     $("adventure-story-text").textContent =
-      storyText || (place.description ? place.description + " Vajon merre ment?" : "");
+      state.storyTemplate ? fillTemplate(state.storyTemplate.story) :
+      (place.description ? place.description + " Vajon merre ment?" : "");
     $("adventure-story-type").textContent =
-      "🔭 Megfigyelőpont: " + (VIEWPOINTS[place.type] || "megfigyelőpont") +
+      "🔭 Megfigyelőpont: " + (state.storyTemplate ? state.storyTemplate.viewpoint :
+      (VIEWPOINTS[place.type] || "megfigyelőpont")) +
       " — a megfigyelőpont nem mindig les: lehet kilátó, tanösvény, vagy bármi, amit kiránduláskor használnak.";
     $("adventure-story-safety").textContent =
       "🛡️ " + (place.safetyNote || "Csak jelölt ösvényeken, felnőttel menj!");
-    show($("adventure-story"));
-    $("adventure-story").scrollIntoView({ behavior: "smooth", block: "start" });
+    var climbBtn = $("adventure-climb-button");
+    if (climbBtn && state.storyTemplate) climbBtn.textContent = state.storyTemplate.button;
   }
 
   /* ---------- 2–3. Les + nagy iránytű ---------- */
@@ -655,18 +859,70 @@
   function climbLookout() {
     if (!state.place) return;
     setStep(2);
-    show($("adventure-compass-panel"));
+    showStepPanel("adventure-compass-panel");
     wireHeading();
     startCompassUpdates();
     $("adventure-compass-text").textContent =
-      "Felmásztál " + (VIEWPOINT_SHORT[state.place.type] || "a megfigyelőpontra") +
+      state.storyTemplate ? fillTemplate(state.storyTemplate.climb) :
+      ("Felmásztál " + (VIEWPOINT_SHORT[state.place.type] || "a megfigyelőpontra") +
       " — és mozgást láttál " + cardinalName(safeBearing().deg) + " felé! " +
-      "Az az irány MINDIG a biztonságos helyet mutatja: forgalomtól elzárt, sétáló helyet.";
+      "Az az irány MINDIG a biztonságos helyet mutatja: forgalomtól elzárt, sétáló helyet.");
     setStep(3);
-    $("adventure-compass-panel").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  /* ---------- 4. Mini-játék indulás előtt: nyomfelismerés ---------- */
+  /* ---------- Mini-játékok: 5 játék, kalandonként 2 különböző ----------
+   * Változatosság (2026-12-09): a két mini-játék helye (indulás
+   * előtt + útközben) NEM mindig ugyanaz. A kaland elején 5 játék
+   * közül sorsolunk 2 különbözőt, és az előző kaland párosítását
+   * sem ismételjük meg. A készlet:
+   *   tracks  — nyomfelismerés (a kaland állatáról, meglévő feladatok)
+   *   memory  — memóriajáték valódi fotókkal (meglévő)
+   *   sound   — hangfelismerés: leírt hang + fotóválasztás (új)
+   *   odd     — kakukktojás: 4 fotó, 1 kilóg (új)
+   *   habitat — élőhely-párosítás: hol él az állat? (új)
+   * A "hang" leírva szerepel — nincs hangfájl a játékban, ezt a
+   * játék ki is írja, nem tesz úgy, mintha lejátszaná. */
+
+  var GAME_POOL = ["tracks", "memory", "sound", "odd", "habitat"];
+  var GAME_TITLES = {
+    tracks: "Nyomfelismerés",
+    memory: "Memória",
+    sound: "Hangfelismerés",
+    odd: "Kakukktojás",
+    habitat: "Ki hol él?"
+  };
+
+  function pickGames() {
+    var shuffled = shuffle(GAME_POOL);
+    var pair = shuffled.slice(0, 2);
+    // Az előző kaland párosítását ne ismételjük: ha ugyanaz a
+    // két játék jönne ki (bármilyen sorrendben), cseréljük az
+    // egyiket a készlet egy harmadik tagjára.
+    var last = null;
+    try { last = JSON.parse(localStorage.getItem("vadlesoLastGames") || "null"); } catch (e) { last = null; }
+    if (last && last.length === 2 &&
+        pair.indexOf(last[0]) !== -1 && pair.indexOf(last[1]) !== -1) {
+      var spare = GAME_POOL.filter(function (g) { return pair.indexOf(g) === -1; });
+      if (spare.length) pair[1] = spare[Math.floor(Math.random() * spare.length)];
+    }
+    try { localStorage.setItem("vadlesoLastGames", JSON.stringify(pair)); } catch (e) { /* nem blokkol */ }
+    return pair;
+  }
+
+  // Egy mini-játék indítása a sorsolt készletből. onDone = mit
+  // csináljon a játék, ha kész (következő lépés).
+  function startGameSlot(slot, onDone) {
+    state.gameSlot = slot;
+    var gameId = (state.games && state.games[slot - 1]) || (slot === 1 ? "tracks" : "memory");
+    if (slot === 1) setStep(4);
+    else setStep(5);
+    if (gameId === "tracks") startTracksGame(onDone);
+    else if (gameId === "memory") startMemoryGame(false, onDone);
+    else if (gameId === "sound") startSoundGame(onDone);
+    else if (gameId === "odd") startOddOneOutGame(onDone);
+    else if (gameId === "habitat") startHabitatGame(onDone);
+    else startTracksGame(onDone);
+  }
 
   function gameEl() { return $("adventure-game"); }
 
@@ -677,13 +933,12 @@
     box.className = "adventure-game-box";
     box.innerHTML = html;
     el.appendChild(box);
-    show(el);
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    showStepPanel("adventure-game");
     return box;
   }
 
-  function startTracksGame() {
-    setStep(4);
+  function startTracksGame(onDone) {
+    var doneNext = typeof onDone === "function" ? onDone : offerStep5;
     var el = gameEl();
     el.replaceChildren();
     // JAVÍTÁS (2026-12-08): a nyomfelismerő a KALAND ÁLLATÁRÓL szól.
@@ -727,19 +982,24 @@
           feedback.textContent = "🌟 Sikeres megfigyelési kihívás! " +
             (task.explanation || "") + " +25 XP.";
           award(25, "nyomfelismeres");
+          var advanced = false;
+          var advance = function () {
+            if (advanced) return;
+            advanced = true;
+            doneNext();
+          };
           var next = document.createElement("button");
           next.type = "button";
           next.className = "action-button";
           next.textContent = "➡️ Tovább a következő játékhoz";
-          next.addEventListener("click", offerStep5);
+          next.addEventListener("click", advance);
           box.appendChild(next);
-          setTimeout(function () { if (state.step === 4) offerStep5(); }, 1500);
+          setTimeout(advance, 1500);
         });
         box.appendChild(btn);
       });
       el.appendChild(box);
-      show(el);
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      showStepPanel("adventure-game");
       return;
     }
     // Tartalék: ha a faj feladatai nem érhetők el, általános
@@ -757,25 +1017,30 @@
         el,
         function () { award(25, "nyomfelismeres"); }
       );
-      show(el);
+      showStepPanel("adventure-game");
       var check = setInterval(function () {
         var ok = el.querySelector(".care-game-panel p") &&
           /Sikeres megfigyelési kihívás/.test(el.textContent);
-        if (ok) { clearInterval(check); setTimeout(offerStep5, 1200); }
+        if (ok) { clearInterval(check); setTimeout(doneNext, 1200); }
       }, 500);
     } else {
       showGame("<h3>🔎 Nyomfelismerés</h3><p>A nyomfelismerő játék most nem érhető el. Frissítsd az oldalt!</p>");
     }
   }
 
-  /* ---------- 5. Mini-játék útközben: memória, valódi fotókkal ---------- */
+  /* ---------- 5. Mini-játék útközben: a 2. állomáson nyílik ----------
+   * A kapu (megérkezés-ellenőrzés) ugyanaz marad, de a mögötte
+   * nyíló játék már nem mindig memória: a kaland elején kisorsolt
+   * 2. játék indul — hangfelismerés, kakukktojás vagy
+   * élőhely-párosítás is lehet. */
 
   function offerStep5() {
     setStep(5);
+    var nextTitle = GAME_TITLES[(state.games && state.games[1]) || "memory"] || "Mini-játék";
     var box = showGame(
-      "<h3>🧠 Mini-játék útközben</h3>" +
+      "<h3>🧠 Mini-játék útközben — " + nextTitle + "</h3>" +
       "<p>Sétálj tovább a biztonságos irányba, a 2. állomásig! " +
-      "Ott, biztonságos helyen nyílik a memóriajáték.</p>" +
+      "Ott, biztonságos helyen nyílik a játék.</p>" +
       '<p id="adventure-step5-status">Távolság ellenőrzése…</p>' +
       '<button type="button" id="adventure-arrived-button" class="action-button">📍 Megérkeztem — ellenőrzés</button> ' +
       '<button type="button" id="adventure-walk-start-button" class="action-button">🧭 GPS séta indítása</button> ' +
@@ -806,7 +1071,7 @@
       }
       var m = distanceMeters(Number(pos.latitude), Number(pos.longitude),
         Number(target.latitude), Number(target.longitude));
-      if (m <= 35) startMemoryGame(false);
+      if (m <= 35) startGameSlot(2, offerPuzzle);
       else {
         status.textContent = "Még " + Math.round(m) + " méter van hátra a 2. állomásig. Sétálj tovább!";
         refreshStatus();
@@ -821,11 +1086,12 @@
       }
     });
     box.querySelector("#adventure-trial-button").addEventListener("click", function () {
-      startMemoryGame(true);
+      startGameSlot(2, offerPuzzle);
     });
   }
 
-  function startMemoryGame(trial) {
+  function startMemoryGame(trial, onDone) {
+    var doneNext = typeof onDone === "function" ? onDone : offerPuzzle;
     var animals = ["red-fox", "roe-deer", "red-squirrel", "rana-dalmatina"];
     var cards = [];
     animals.forEach(function (id) {
@@ -865,7 +1131,7 @@
           if (matched === 4) {
             statusEl.textContent = "🎉 Mind a 4 párt megtaláltad! +25 XP.";
             award(25, "memoria");
-            setTimeout(offerPuzzle, 1200);
+            setTimeout(doneNext, 1200);
           }
         } else {
           lock = true;
@@ -881,6 +1147,166 @@
       btn.dataset.speciesId = card.id;
       grid.appendChild(btn);
     });
+  }
+
+  /* ---------- ÚJ: Hangfelismerés (leírt hang + fotóválasztás) ----------
+   * 4 kör, mind a 4 kaland-állat hangja egyszer sorra kerül
+   * (véletlen sorrendben). Őszinte felirat: nincs hangfájl a
+   * játékban, a hangot leírva kapod — a fotók közül kell
+   * kiválasztanod, kié. Helyes válasz körönként, +25 XP a
+   * 4 kör végén. Hibás válasz: visszajelzés, újra lehet próbálni. */
+  function startSoundGame(onDone) {
+    var doneNext = typeof onDone === "function" ? onDone : offerPuzzle;
+    var order = shuffle(["red-fox", "roe-deer", "red-squirrel", "rana-dalmatina"]);
+    var round = 0;
+    function nextRound() {
+      if (round >= order.length) {
+        var box = showGame(
+          "<h3>🔊 Hangfelismerés — kész!</h3>" +
+          "<p>🎉 Mind a 4 hangot felismerted! +25 XP.</p>" +
+          '<button type="button" id="adventure-sound-next" class="action-button">➡️ Tovább a következő lépésre</button>'
+        );
+        award(25, "hangfelismeres");
+        box.querySelector("#adventure-sound-next").addEventListener("click", doneNext);
+        setTimeout(doneNext, 1500);
+        return;
+      }
+      var correctId = order[round];
+      var sound = SOUNDS[correctId];
+      var choices = shuffle([correctId].concat(
+        shuffle(["red-fox", "roe-deer", "red-squirrel", "rana-dalmatina"]
+          .filter(function (id) { return id !== correctId; })).slice(0, 2)));
+      var box = showGame(
+        "<h3>🔊 Hangfelismerés — " + (round + 1) + ". / 4</h3>" +
+        "<p><strong>Hallod? " + sound.sound + "</strong></p>" +
+        "<p>" + sound.hint + "</p>" +
+        "<p><small>Őszintén: a hangot most leírva kapod, mert nincs hangfájl a játékban — a fotók közül válaszd ki, kié ez a hang!</small></p>" +
+        '<div class="adventure-choice-grid"></div>' +
+        '<p class="adventure-sound-feedback" aria-live="polite"></p>'
+      );
+      var grid = box.querySelector(".adventure-choice-grid");
+      var feedback = box.querySelector(".adventure-sound-feedback");
+      choices.forEach(function (id) {
+        var info = SPECIES[id];
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "adventure-choice-card";
+        btn.innerHTML = (info.photo ? '<img src="' + info.photo + '" alt="' + info.name + '">' : "") +
+          "<span>" + info.name + "</span>";
+        btn.addEventListener("click", function () {
+          if (id === correctId) {
+            feedback.textContent = "🌟 Igen! Ez a " + info.name.toLowerCase() + " hangja.";
+            grid.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+            round++;
+            setTimeout(nextRound, 1000);
+          } else {
+            feedback.textContent = "🌱 Nem egészen! Hallgasd meg újra a leírást, és próbáld meg még egyszer.";
+          }
+        });
+        grid.appendChild(btn);
+      });
+    }
+    nextRound();
+  }
+
+  /* ---------- ÚJ: Kakukktojás ----------
+   * 4 valódi állatfotó: 3 egy csoportba tartozik, 1 kilóg.
+   * Egy kör, +25 XP helyes válaszra. Hibás válasz: visszajelzés,
+   * újra lehet próbálni. A készlet véletlenszerűen sorsolódik. */
+  function startOddOneOutGame(onDone) {
+    var doneNext = typeof onDone === "function" ? onDone : offerPuzzle;
+    var set = ODD_ONE_OUT_SETS[Math.floor(Math.random() * ODD_ONE_OUT_SETS.length)];
+    var all = set.members.concat([set.odd]);
+    var order = shuffle(all);
+    var box = showGame(
+      "<h3>🥚 Kakukktojás</h3>" +
+      "<p>Négy állat van itt. Hárman egy csoportba tartoznak — <strong>egy viszont kilóg!</strong> Melyik az?</p>" +
+      '<div class="adventure-choice-grid"></div>' +
+      '<p class="adventure-odd-feedback" aria-live="polite"></p>'
+    );
+    var grid = box.querySelector(".adventure-choice-grid");
+    var feedback = box.querySelector(".adventure-odd-feedback");
+    order.forEach(function (id) {
+      var info = SPECIES[id] || EXTRA_ANIMALS[id];
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "adventure-choice-card";
+      btn.innerHTML = (info.photo ? '<img src="' + info.photo + '" alt="' + info.name + '">' : "") +
+        "<span>" + info.name + "</span>";
+      btn.addEventListener("click", function () {
+        if (id === set.odd) {
+          feedback.textContent = "🌟 Igen! " + set.reason + " +25 XP.";
+          award(25, "kakukktojas");
+          grid.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+          var next = document.createElement("button");
+          next.type = "button";
+          next.className = "action-button";
+          next.textContent = "➡️ Tovább a következő lépésre";
+          next.addEventListener("click", doneNext);
+          box.appendChild(next);
+          setTimeout(doneNext, 1500);
+        } else {
+          feedback.textContent = "🌱 Nem ő a kakukktojás! Nézd meg újra mind a négyet.";
+        }
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  /* ---------- ÚJ: Élőhely-párosítás ("Ki hol él?") ----------
+   * 3 kör, körönként egy állatfotó + "Hol él leginkább?" —
+   * 4 élőhely közül kell választani. +25 XP a 3 kör végén.
+   * Hibás válasz: visszajelzés, újra lehet próbálni. */
+  function startHabitatGame(onDone) {
+    var doneNext = typeof onDone === "function" ? onDone : offerPuzzle;
+    var order = shuffle(["red-fox", "roe-deer", "red-squirrel", "rana-dalmatina"]).slice(0, 3);
+    var round = 0;
+    function nextRound() {
+      if (round >= order.length) {
+        var box = showGame(
+          "<h3>🏡 Ki hol él? — kész!</h3>" +
+          "<p>🎉 Mind a 3 állat élőhelyét eltaláltad! +25 XP.</p>" +
+          '<button type="button" id="adventure-habitat-next" class="action-button">➡️ Tovább a következő lépésre</button>'
+        );
+        award(25, "elohely");
+        box.querySelector("#adventure-habitat-next").addEventListener("click", doneNext);
+        setTimeout(doneNext, 1500);
+        return;
+      }
+      var id = order[round];
+      var info = SPECIES[id];
+      var correct = HABITATS[id];
+      var choices = shuffle(HABITAT_CHOICES.slice());
+      var box = showGame(
+        "<h3>🏡 Ki hol él? — " + (round + 1) + ". / 3</h3>" +
+        "<p>Hol él leginkább ez az állat?</p>" +
+        '<div class="adventure-choice-grid adventure-choice-single">' +
+        (info.photo ? '<img class="adventure-choice-hero" src="' + info.photo + '" alt="' + info.name + '">' : "") +
+        "</div>" +
+        '<div class="adventure-choice-list"></div>' +
+        '<p class="adventure-habitat-feedback" aria-live="polite"></p>'
+      );
+      var list = box.querySelector(".adventure-choice-list");
+      var feedback = box.querySelector(".adventure-habitat-feedback");
+      choices.forEach(function (habitat) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "action-button adventure-answer";
+        btn.textContent = habitat;
+        btn.addEventListener("click", function () {
+          if (habitat === correct) {
+            feedback.textContent = "🌟 Igen! A " + info.name.toLowerCase() + " leginkább: " + correct + ".";
+            list.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+            round++;
+            setTimeout(nextRound, 1000);
+          } else {
+            feedback.textContent = "🌱 Nem egészen! Gondold át, hol látnád szívesen ezt az állatot.";
+          }
+        });
+        list.appendChild(btn);
+      });
+    }
+    nextRound();
   }
 
   /* ---------- 6. Kirakó (meglévő, kötelező) + szívdobogás ---------- */
@@ -952,7 +1378,7 @@
   // tölthető be, emoji-darabokkal játszik.
   function startFallbackPuzzle() {
     var host = $("adventure-puzzle-host");
-    show(host);
+    showStepPanel("adventure-puzzle-host");
     host.replaceChildren();
     var speciesId = state.place.speciesId;
     var photoUrl = SPECIES[speciesId] ? SPECIES[speciesId].photo : "";
@@ -1053,7 +1479,6 @@
     probe.onerror = function () { decide(false); };
     probe.src = photoUrl;
     setTimeout(function () { decide(false); }, 4000);
-    host.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function startPuzzle() {
@@ -1075,7 +1500,7 @@
       typeof window.VadlesoJourney.showPuzzleStep === "function";
     if (!hasPuzzle) { startFallbackPuzzle(); return; }
     var host = $("adventure-puzzle-host");
-    show(host);
+    showStepPanel("adventure-puzzle-host");
     // A kirakó a #discovery-notice panelbe rajzolódik — azt ide
     // költöztetjük, hogy a kalandképernyőn látszódjon, ne a zárt
     // térképfiókban. Előbb létrehozzuk (ha még nincs), aztán
@@ -1089,7 +1514,6 @@
       var journey = { place: state.place, speciesId: state.place.speciesId };
       window.VadlesoJourney.active = journey;
       window.VadlesoJourney.showPuzzleStep(journey, finishAfterPuzzle);
-      host.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (e) {
       startFallbackPuzzle();
     }
@@ -1264,7 +1688,7 @@
   function openAR() {
     setStep(7);
     var panel = $("adventure-ar");
-    show(panel);
+    showStepPanel("adventure-ar");
     $("adventure-ar-text").textContent =
       "Ott van! Egy " + state.species.name.toLowerCase() +
       " — nézd a videót, és kapd el a jó pillanatot!";
@@ -1291,7 +1715,6 @@
       photoBtn.textContent = "📷 Lefényképezem!";
     }
     startAnimalVideo();
-    panel.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function stopMomentTimer() {
@@ -1660,7 +2083,12 @@
     state.restored = true;
     state.place = place;
     state.species = speciesInfo(place.speciesId);
-    show($("adventure-steps"));
+    // A folytatásnál is csak EGY képernyő látszik: a történet
+    // szövege előkészül, de nem jelenik meg a kaland összes
+    // lépése egyszerre — a Folytatás-doboz az egyetlen látható panel.
+    state.storyTemplate = pickDifferent(STORY_TEMPLATES, "id", "vadlesoLastStoryTemplate");
+    state.games = pickGames();
+    state.gameSlot = 0;
     $("adventure-story-title").textContent = "📖 " + place.name + " — a történet";
     var photo = $("adventure-story-photo");
     if (state.species.photo) {
@@ -1670,18 +2098,17 @@
     } else {
       photo.classList.add("hidden");
     }
-    var storyText = STORIES[place.id];
     $("adventure-story-text").textContent =
-      storyText || (place.description ? place.description + " Vajon merre ment?" : "");
+      state.storyTemplate ? fillTemplate(state.storyTemplate.story) :
+      (place.description ? place.description + " Vajon merre ment?" : "");
     $("adventure-story-type").textContent =
-      "🔭 Megfigyelőpont: " + (VIEWPOINTS[place.type] || "megfigyelőpont") +
+      "🔭 Megfigyelőpont: " + (state.storyTemplate ? state.storyTemplate.viewpoint :
+      (VIEWPOINTS[place.type] || "megfigyelőpont")) +
       " — a megfigyelőpont nem mindig les: lehet kilátó, tanösvény, vagy bármi, amit kiránduláskor használnak.";
     $("adventure-story-safety").textContent =
       "🛡️ " + (place.safetyNote || "Csak jelölt ösvényeken, felnőttel menj!");
-    show($("adventure-story"));
     setStep(Math.min(saved.step || 1, 7));
     if (saved.step >= 2) {
-      show($("adventure-compass-panel"));
       wireHeading();
       startCompassUpdates();
       updateCompass();
@@ -1697,8 +2124,11 @@
         if (saved.step >= 7) openAR();
         else if (saved.step === 6) offerPuzzle();
         else if (saved.step === 5) offerStep5();
-        else startTracksGame();
+        else startGameSlot(1, offerStep5);
       });
+    } else {
+      // 1–3. lépésnél a történet-képernyő a folytatás.
+      showStepPanel("adventure-story");
     }
   }
 
@@ -1711,12 +2141,21 @@
     state.species = null;
     state.step = 0;
     state.restored = false;
+    state.storyTemplate = null;
+    state.games = [];
+    state.gameSlot = 0;
     clearState();
     setStep(0);
     ["adventure-story", "adventure-compass-panel", "adventure-steps",
      "adventure-game", "adventure-puzzle-host", "adventure-ar"].forEach(function (id) {
       hide($(id));
     });
+    // Új kaland: csak a helyválasztó látszik — a folyamatjelző is rejtve.
+    var steps = $("adventure-steps");
+    if (steps) steps.classList.add("hidden");
+    showStepPanel("adventure-places");
+    var places = $("adventure-places");
+    if (places) places.classList.remove("hidden");
     var game = gameEl();
     if (game) game.replaceChildren();
     var host = $("adventure-puzzle-host");
@@ -1757,7 +2196,7 @@
     var change = $("adventure-change-place");
     if (change) change.addEventListener("click", resetAdventure);
     var walk = $("adventure-walk-button");
-    if (walk) walk.addEventListener("click", startTracksGame);
+    if (walk) walk.addEventListener("click", function () { startGameSlot(1, offerStep5); });
     var photo = $("adventure-photo-button");
     if (photo) photo.addEventListener("click", takeARPhoto);
     var skipPhoto = $("adventure-skip-photo-button");
