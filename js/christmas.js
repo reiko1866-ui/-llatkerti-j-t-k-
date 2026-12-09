@@ -13,8 +13,10 @@
  *   a díszítés CSS, a zene pedig szabad licencű: "Csendes éj"
  *   (Silent Night), Kevin MacLeod előadásában, CC BY 3.0,
  *   Wikimedia Commonsról (assets/audio/christmas-silent-night.ogg).
- * - Zene: csak karácsonyi hangulatban szól, halkan (0,22),
- *   ismétlődve. A kalandban a szívdobogás indulásakor elhallgat
+ * - Zene: LEJÁTSZÁSI LISTA — 4 dal (Csendes éj, Jingle Bells,
+ *   We Wish You a Merry Christmas, Deck the Halls), véletlen
+ *   sorrendben, egymás után, halkan (0,22). A kalandban a
+ *   szívdobogás indulásakor elhallgat
  *   (ott a csend a lényeg), a kaland végén / a nézet
  *   elhagyásakor visszajön. A menü zenéjével nem szól egyszerre:
  *   amíg a karácsonyi zene szól, a VadlesoAudio indításait
@@ -24,6 +26,8 @@
  *   és bekapcsolható; a választás localStorage-ben megmarad.
  * - Nem tolakodó: a hó a háttérben esik (pointer-events: none,
  *   nem takarja a gombokat), a szalag kicsi, és bezárható.
+ *   Díszítés: fényfüzér a képernyő tetején, karácsonyfa a
+ *   sarokban, sűrűbb havazás (60 pehely).
  *
  * Bekapcsolás logikája:
  *   - ha a játékos kifejezetten BEkapcsolta  -> be
@@ -36,11 +40,27 @@
   var KEY_ON = "vadlesoChristmasOn";
   var KEY_OFF = "vadlesoChristmasOff";
   var KEY_MUSIC_OFF = "vadlesoChristmasMusicOff";
-  var FLAKE_COUNT = 36;
+  var FLAKE_COUNT = 60; // több hó, sűrűbb havazás
 
-  /* Zene: "Csendes éj" (Silent Night), Kevin MacLeod, CC BY 3.0,
-     Wikimedia Commons — 2,3 MB, 2:11, hangszeres, nyugodt. */
-  var MUSIC_URL = "assets/audio/christmas-silent-night.ogg";
+  /* Zene: LEJÁTSZÁSI LISTA — 4 halk, nyugodt, gyerekbarát
+     karácsonyi dal, mind szabad licencű, Wikimedia Commonsról
+     ellenőrizve és onnan letöltve (a dallamok közkincsek):
+     1. "Csendes éj" (Silent Night) — Kevin MacLeod, CC BY 3.0,
+        2,3 MB, 2:11.
+     2. "Jingle Bells (Calm)" — Kevin MacLeod, CC BY 3.0,
+        1,3 MB, 2:22 (tömörítve, eredeti 2,1 MB).
+     3. "We Wish You a Merry Christmas" — Kevin MacLeod,
+        közkincs felvétel (Public domain), 1,6 MB, 2:18
+        (tömörítve, eredeti 3,1 MB).
+     4. "Deck the Halls" — Kevin MacLeod, CC BY 2.0,
+        2,5 MB, 4:07 (tömörítve, eredeti 3,2 MB).
+     A dalok véletlen sorrendben, egymás után szólnak, halkan. */
+  var PLAYLIST = [
+    { url: "assets/audio/christmas-silent-night.ogg", title: "Csendes éj", author: "Kevin MacLeod", license: "CC BY 3.0" },
+    { url: "assets/audio/christmas-jingle-bells.ogg", title: "Jingle Bells", author: "Kevin MacLeod", license: "CC BY 3.0" },
+    { url: "assets/audio/christmas-we-wish-you.ogg", title: "We Wish You a Merry Christmas", author: "Kevin MacLeod", license: "Public domain" },
+    { url: "assets/audio/christmas-deck-the-halls.ogg", title: "Deck the Halls", author: "Kevin MacLeod", license: "CC BY 2.0" }
+  ];
   var MUSIC_VOLUME = 0.22; // halkan, háttérben
 
   function isDecember() {
@@ -81,17 +101,57 @@
     return isActive() && !musicOff() && soundEnabled() && !musicPausedByAdventure;
   }
 
+  // Lejátszási lista: véletlen sorrend, a dalok egymás után.
+  var playOrder = [];
+  var playIndex = 0;
+
+  function shuffleOrder() {
+    playOrder = PLAYLIST.map(function (_, i) { return i; });
+    for (var i = playOrder.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = playOrder[i]; playOrder[i] = playOrder[j]; playOrder[j] = t;
+    }
+    playIndex = 0;
+  }
+
+  function currentTrack() {
+    if (!playOrder.length) shuffleOrder();
+    return PLAYLIST[playOrder[playIndex % playOrder.length]];
+  }
+
+  function playNextTrack() {
+    playIndex++;
+    if (playIndex >= playOrder.length) shuffleOrder();
+    if (!musicAudio) return;
+    var track = currentTrack();
+    try {
+      musicAudio.src = track.url;
+      musicAudio.load();
+      var p = musicAudio.play();
+      if (p && typeof p.catch === "function") p.catch(function () { musicPlaying = false; });
+    } catch (e) { musicPlaying = false; }
+    syncMusicButton();
+  }
+
   function startMusic() {
     if (musicPlaying) return;
     if (!musicWanted()) return;
     if (typeof window.Audio !== "function") return;
     try {
       if (!musicAudio) {
-        musicAudio = new Audio(MUSIC_URL);
-        musicAudio.loop = true;
+        musicAudio = new Audio(currentTrack().url);
+        musicAudio.loop = false; // a lista megy tovább, nem egy dal ismétlődik
         musicAudio.volume = MUSIC_VOLUME;
         musicAudio.preload = "auto";
-        musicAudio.addEventListener("error", function () { musicPlaying = false; });
+        musicAudio.addEventListener("ended", function () {
+          // Egy dal véget ért -> jöjjön a következő a listából.
+          if (musicWanted()) playNextTrack();
+          else musicPlaying = false;
+        });
+        musicAudio.addEventListener("error", function () {
+          // Hibás fájl: ugorjunk a következő dalra, ne hallgasson el a zene.
+          if (musicWanted()) playNextTrack(); else musicPlaying = false;
+        });
       }
       // A karácsonyi zene nem szólhat együtt a menü/kaland zenéjével.
       if (window.VadlesoAudio && typeof window.VadlesoAudio.stop === "function") {
@@ -199,6 +259,43 @@
   function stopSnow() {
     if (snowLayer && snowLayer.parentNode) snowLayer.parentNode.removeChild(snowLayer);
     snowLayer = null;
+  }
+
+  /* ---------- Karácsonyi fényfüzér + karácsonyfa dísz ---------- */
+
+  var lightsEl = null;
+  var treeEl = null;
+
+  function startDecor() {
+    stopDecor();
+    var colors = ["#ff5b5b", "#ffd34d", "#7ddb7d", "#6db3ff", "#ff9de2", "#ffb347"];
+    var lights = document.createElement("div");
+    lights.id = "christmas-lights";
+    lights.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 18; i++) {
+      var bulb = document.createElement("span");
+      bulb.className = "christmas-bulb";
+      bulb.style.background = colors[i % colors.length];
+      bulb.style.animationDelay = (i * 0.23).toFixed(2) + "s";
+      lights.appendChild(bulb);
+    }
+    document.body.appendChild(lights);
+    lightsEl = lights;
+    // Karácsonyfa a képernyő sarkában — csak dísz, nem takar gombot.
+    var tree = document.createElement("div");
+    tree.id = "christmas-tree";
+    tree.setAttribute("aria-hidden", "true");
+    tree.innerHTML = '<span class="christmas-tree-emoji">🎄</span>' +
+      '<span class="christmas-tree-text">Boldog karácsonyt!</span>';
+    document.body.appendChild(tree);
+    treeEl = tree;
+  }
+
+  function stopDecor() {
+    if (lightsEl && lightsEl.parentNode) lightsEl.parentNode.removeChild(lightsEl);
+    lightsEl = null;
+    if (treeEl && treeEl.parentNode) treeEl.parentNode.removeChild(treeEl);
+    treeEl = null;
   }
 
   /* ---------- Karácsonyi szalag a főképernyő tetején ---------- */
@@ -328,6 +425,7 @@
     document.body.classList.toggle("christmas-mode", active);
     if (active) {
       startSnow();
+      startDecor();
       showBanner();
       ensureExploreCard();
       startMusic();
@@ -335,6 +433,7 @@
       musicPausedByAdventure = false;
       stopMusic();
       stopSnow();
+      stopDecor();
       hideBanner();
       removeExploreCard();
     }

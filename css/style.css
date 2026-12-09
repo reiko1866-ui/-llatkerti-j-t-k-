@@ -3663,3 +3663,260 @@ body.christmas-mode .etalon-image-wrap {
   border-radius: 18px;
   box-shadow: 0 0 0 3px #7a1f1f, 0 0 24px rgba(213, 170, 89, .55);
 }
+
+/* Karácsonyi fényfüzér a képernyő tetején — villogó színes
+   izzók, nem kattinthatók, nem takarnak el semmit. */
+#christmas-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9998;
+  display: flex;
+  justify-content: space-around;
+  padding: 4px 6px 0;
+  pointer-events: none;
+}
+#christmas-lights .christmas-bulb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px 2px rgba(255, 255, 255, .55);
+  animation: christmas-twinkle 1.4s ease-in-out infinite;
+}
+@keyframes christmas-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .35; transform: scale(.75); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #christmas-lights .christmas-bulb { animation: none; opacity: .8; }
+}
+
+/* Karácsonyfa dísz a képernyő jobb alsó sarkában — csak dísz,
+   nem takar gombot (pointer-events: none). */
+#christmas-tree {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  z-index: 9998;
+  pointer-events: none;
+  text-align: center;
+  line-height: 1.1;
+}
+#christmas-tree .christmas-tree-emoji {
+  display: block;
+  font-size: 44px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .4));
+}
+#christmas-tree .christmas-tree-text {
+  display: block;
+  font-size: 11px;
+  font-weight: bold;
+  color: #ffe9b0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
+}
+
+/* ============ NAGY BŐVÍTÉS (2026-12-09) ============ */
+
+/* IDŐJÁRÁS-SÁV KIVÉVE (2026-12-09, tulajdonosi kérés): a főmenü
+   alatti időjárás-sáv kikerült az index.html-ből, ezért a
+   .vadleso-weather szabályok is törölve — a js/weather.js modul
+   megmaradt a kaland-beli biztonsági tanácshoz. */
+
+/* Offline szalag. */
+#vadleso-offline-banner {
+  margin: 10px 13px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f4d8a0;
+  color: #263d2d;
+  font-weight: bold;
+  line-height: 1.45;
+}
+
+/* ============================================================
+   CSALÁDI MÓD — DESIGN-JAVÍTÁS (2026-12-09)
+   A főmenü alatti különálló sötét gombot kivettük: kilógott a
+   festett 2×3-as menükép alól, mintha nem oda tartozna. A belépés
+   most a Játékosprofil nézetben van, "Család" kártyaként.
+   A családi nézet kártyái pedig pergamen stílusúak lettek —
+   ugyanazok a színek, mint a főmenü pergamen kártyáin:
+   pergamen #e8dcc3, mély erdei zöld, sötétbarna szöveg,
+   réz/arany #d5aa59 keret, Georgia serif címek.
+   ============================================================ */
+
+/* A családi nézet bevezetője: pergamen panel, nem sima szöveg. */
+#family-view .intro,
+#family-content .family-intro {
+  max-width: 520px;
+  margin: 14px auto;
+  padding: 16px 18px;
+  background: linear-gradient(145deg, #f2e7c8, #e8dcc3);
+  color: #3a2a18;
+  border: 2px solid #d5aa59;
+  border-radius: 16px;
+  line-height: 1.55;
+  text-align: center;
+}
+#family-view h1 {
+  color: #ffe2a8;
+  font-family: Georgia, serif;
+}
+
+/* Családi nézet kártyái — pergamen, mint a menü kártyái. */
+.family-card {
+  margin: 14px auto;
+  max-width: 520px;
+  padding: 20px;
+  background: linear-gradient(145deg, #f2e7c8, #e8dcc3);
+  color: #3a2a18;
+  border: 2px solid #d5aa59;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+  line-height: 1.55;
+}
+.family-card h2 {
+  margin-top: 0;
+  color: #4a2f14;
+  font-family: Georgia, serif;
+}
+.family-card p { color: #3a2a18; }
+
+/* A családi kód: nagy, ritkított, sötétbarna betűk pergamenen. */
+.family-code {
+  display: inline-block;
+  font-size: 28px;
+  letter-spacing: 5px;
+  font-weight: bold;
+  color: #4a2f14;
+  background: #fbf3d9;
+  border: 2px dashed #b08a3e;
+  border-radius: 10px;
+  padding: 6px 14px;
+}
+
+/* Családtag sorok: vékony arany elválasztóval. */
+.family-member-row {
+  padding: 8px 2px;
+  border-bottom: 1px solid #cbb37a;
+}
+.family-member-row:last-of-type { border-bottom: none; }
+
+/* Szülői követés: kis pergamen csempék, mint a profil statisztikái. */
+.family-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.family-stat {
+  padding: 12px;
+  background: #fbf3d9;
+  border: 1px solid #cbb37a;
+  border-radius: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Őszinte megjegyzés: halvány borostyán pergamenen, sötét szöveg. */
+.family-honest {
+  padding: 12px;
+  border-radius: 10px;
+  background: #f4d8a0;
+  color: #263d2d;
+  border: 1px solid #cbb37a;
+  line-height: 1.5;
+}
+
+/* A családi nézet gombjai pergamen kártyán: arany gomb. */
+.family-card .action-button {
+  background: #d5aa59;
+  color: #3a2a18;
+  border: 1px solid #8a6a2f;
+}
+
+/* Szülői feladat a kaland mini-játéka mellett — szintén pergamen,
+   ne sötétzöld tömb legyen a festett kaland közepén. */
+.family-parent-task {
+  margin: 16px 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #f2e7c8, #e8dcc3);
+  color: #3a2a18;
+  border: 2px solid #d5aa59;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+}
+.family-parent-task h3 {
+  margin: 0 0 8px;
+  color: #4a2f14;
+  font-family: Georgia, serif;
+}
+.family-parent-task p { color: #3a2a18; }
+.family-question { margin: 12px 0; }
+.family-option {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  text-align: left;
+}
+.family-feedback { font-weight: bold; margin: 8px 0 0; }
+
+/* Jelvényfal: a zárolt jelvény halványabb — a player-profile.js
+   inline stílusai mellé csak a rácsot erősítjük meg. */
+#player-profile-content .family-badge-wall { gap: 10px; }
+
+/* ============================================================
+   ÚJ MINI-JÁTÉKOK (2026-12-09): árnyékjáték, párosítás,
+   számold meg, melyik hiányzik? — 9 játék a kalandban.
+   ============================================================ */
+
+/* Árnyékjáték: a valódi fotóból CSS filterrel készült sziluett.
+   A fekete alak a fotó körvonala — nem rajzolt kép. */
+#explore-view .adventure-shadow-wrap {
+  margin: 12px auto;
+  max-width: 320px;
+  padding: 12px;
+  background: linear-gradient(145deg, #fdf6d8, #f2e3b3);
+  border: 3px solid #d5aa59;
+  border-radius: 14px;
+  text-align: center;
+}
+#explore-view .adventure-shadow-img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: center 30%;
+  filter: brightness(0);
+  border-radius: 8px;
+}
+
+/* Számold meg!: a megszámolandó fotók rácsban. */
+#explore-view .adventure-count-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+#explore-view .adventure-count-img {
+  display: block;
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  object-position: center 30%;
+  border: 3px solid #d5aa59;
+  border-radius: 14px;
+}
+
+/* Melyik hiányzik?: az elrejtett kártya helyén kérdőjel. */
+#explore-view .adventure-missing-card.adventure-missing-hidden {
+  background: linear-gradient(145deg, #3a3a3a, #222);
+  border-style: dashed;
+}
+#explore-view .adventure-missing-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 110px;
+  font-size: 44px;
+}
