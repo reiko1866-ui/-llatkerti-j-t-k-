@@ -3666,20 +3666,10 @@ body.christmas-mode .etalon-image-wrap {
 
 /* ============ NAGY BŐVÍTÉS (2026-12-09) ============ */
 
-/* Dinamikus időjárás — kis időjárás-sáv a főmenü alatt. */
-.vadleso-weather {
-  margin: 10px 13px 0;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: linear-gradient(145deg, #2c4a3a, #1d3325);
-  color: #fff4d5;
-  border: 1px solid #8da77b;
-  font-size: 15px;
-  line-height: 1.45;
-}
-.vadleso-weather-line { margin: 0; font-weight: bold; }
-.vadleso-weather-advice { margin: 4px 0 0; opacity: .92; }
-.vadleso-weather-offline { margin: 0; opacity: .9; }
+/* IDŐJÁRÁS-SÁV KIVÉVE (2026-12-09, tulajdonosi kérés): a főmenü
+   alatti időjárás-sáv kikerült az index.html-ből, ezért a
+   .vadleso-weather szabályok is törölve — a js/weather.js modul
+   megmaradt a kaland-beli biztonsági tanácshoz. */
 
 /* Offline szalag. */
 #vadleso-offline-banner {

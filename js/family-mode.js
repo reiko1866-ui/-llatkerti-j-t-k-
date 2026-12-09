@@ -255,7 +255,7 @@
 
     var intro = document.createElement("p");
     intro.className = "family-intro";
-    intro.textContent = "A családi módban a szülő együtt játszik a gyerekkel, és követheti a haladását. Minden adat a telefonon marad — sehová nem küldjük el.";
+    intro.textContent = "💛 Szeretnél anyával, apával együtt játszani? Vagy akár a barátaiddal? Itt meghívhatod őket a kalandra — együtt sokkal izgalmasabb! A családi módban a szülő együtt játszik a gyerekkel, és követheti a haladását. Minden adat a telefonon marad — sehová nem küldjük el.";
     root.appendChild(intro);
 
     // Családi kód
@@ -318,6 +318,9 @@
     var memTitle = document.createElement("h2");
     memTitle.textContent = "👨‍👩‍👧 Családtagok";
     membersCard.appendChild(memTitle);
+    var memInvite = document.createElement("p");
+    memInvite.textContent = "💛 Hívd meg anyát, apát — vagy a legjobb barátodat is! Írd be a nevét, és már jöhet is veletek a kalandra.";
+    membersCard.appendChild(memInvite);
     var members = getMembers();
     members.forEach(function (m, i) {
       var row = document.createElement("p");

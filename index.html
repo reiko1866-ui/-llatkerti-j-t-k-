@@ -84,10 +84,13 @@
       <button type="button" id="help-close-button" class="action-button">✕ Bezárás</button>
     </div>
 
-    <!-- DINAMIKUS IDŐJÁRÁS (NAGY BŐVÍTÉS, 2026-12-09): Open-Meteo,
-         a játékos helyén — a js/weather.js tölti ki. Ha nincs net,
-         üresen marad, nem hibázik. -->
-    <div id="vadleso-weather" class="vadleso-weather" aria-live="polite"></div>
+    <!-- IDŐJÁRÁS-SÁV KIVÉVE (2026-12-09, tulajdonosi kérés): a
+         főmenü alatti időjárás-sáv (ikon + hőmérséklet + szél)
+         kikerült — senki nem kíváncsi rá, az időt a térkép mutatja.
+         A js/weather.js modul megmaradt: az időjárás-alapú biztonsági
+         tanács a kalandban (pl. esőben csúszós ösvény) és az
+         "Időjós" jelvény továbbra is működik, csak a főmenü sáv
+         nem jelenik meg többé. -->
 
     <!-- CSALÁDI MÓD — DESIGN-JAVÍTÁS (2026-12-09): a főmenü alatti
          különálló sötét gombot kivettük, mert kilógott a festett

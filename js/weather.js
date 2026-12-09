@@ -14,6 +14,15 @@
  * (window.VadlesoWeather.advice) az adventure-story.js a történet
  * biztonsági sorába fűzi ("Esik — csúszós az ösvény, vigyázz!").
  *
+ * IDŐJÁRÁS-SÁV KIVÉVE (2026-12-09, tulajdonosi kérés): a főmenü
+ * alatti időjárás-sáv (ikon + hőmérséklet + szél) kikerült az
+ * index.html-ből — a tulajdonos szerint senki nem kíváncsi rá,
+ * az időt a térkép mutatja. Ez a modul megmaradt, mert a kaland
+ * biztonsági tanácsa és az "Időjós" jelvény továbbra is az
+ * időjárás-adatra épül — de a főmenüben már semmit nem jelenít meg.
+ * A render() csak akkor rajzolna, ha a #vadleso-weather elem újra
+ * bekerülne; jelenleg üresjárat (no-op).
+ *
  * Ha nincs net, az időjárás egyszerűen nem jelenik meg — nincs
  * hibaüzenet, nincs összeomlás.
  *
@@ -210,7 +219,11 @@
   }
 
   function init() {
-    render();
+    // A főmenü időjárás-sávja kivéve (2026-12-09): render() már
+    // nem rajzol a főmenübe — a #vadleso-weather elem nincs az
+    // index.html-ben, a render() ilyenkor üresjárat. A fetch viszont
+    // kell: a kaland biztonsági tanácsa és az "Időjós" jelvény
+    // az időjárás-adatra épül.
     fetchWeather();
     showOfflineBanner();
     window.addEventListener("online", function () {
@@ -221,14 +234,6 @@
       showOfflineBanner();
       render();
     });
-    // Ha a főmenü újra előkerül, frissítsük a kijelzőt.
-    var home = document.getElementById("home-view");
-    if (home && window.MutationObserver) {
-      var obs = new MutationObserver(function () {
-        if (!home.classList.contains("hidden")) render();
-      });
-      obs.observe(home, { attributes: true, attributeFilter: ["class"] });
-    }
   }
 
   window.VadlesoWeather = {

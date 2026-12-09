@@ -214,9 +214,13 @@
     // és a haladás. A kártya a profil többi kártyájával azonos
     // stílusú (makeCard), a gomb a családi nézetbe visz.
     const familyContent = document.createElement("div");
+    const familyInvite = document.createElement("p");
+    familyInvite.textContent = "💛 Szeretnél anyával, apával együtt játszani? Vagy akár a barátaiddal? Hívd meg őket is a kalandra — együtt sokkal izgalmasabb! 🌿";
+    familyInvite.style.cssText = "margin:0 0 8px;font-size:16px;line-height:1.5;";
+    familyContent.appendChild(familyInvite);
     const familyText = document.createElement("p");
     familyText.textContent = "Szülőknek: együtt játszás a gyerekkel, családi kód, és a haladás követése — minden adat a telefonon marad.";
-    familyText.style.cssText = "margin:0 0 12px;";
+    familyText.style.cssText = "margin:0 0 12px;font-size:13px;opacity:.85;";
     familyContent.appendChild(familyText);
     const familyButton = document.createElement("button");
     familyButton.type = "button";
