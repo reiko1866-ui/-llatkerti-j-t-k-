@@ -85,5 +85,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Long-eared_owl_in_Central_Park_%2850234%29.webm",
+      "title": "Long-eared owl in Central Park (50234)",
+      "author": "Rhododendrites",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Long-eared_owl_in_Central_Park_%2850234%29.webm"
+    }
+  ]
 }

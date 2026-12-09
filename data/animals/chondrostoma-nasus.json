@@ -83,5 +83,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Common_nase_%28Chondrostoma_nasus%29_swimming_in_the_shallow_water_close_up.webm",
+      "title": "Common nase (Chondrostoma nasus) swimming in the shallow water close up",
+      "author": "Liquid Art",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_nase_%28Chondrostoma_nasus%29_swimming_in_the_shallow_water_close_up.webm"
+    }
+  ]
 }

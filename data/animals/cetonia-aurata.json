@@ -85,5 +85,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cetonia_aurata_larva.webm",
+      "title": "Cetonia aurata larva",
+      "author": "Eiku",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Cetonia_aurata_larva.webm"
+    }
+  ]
 }

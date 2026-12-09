@@ -87,5 +87,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Black_kite_-_oiso_kanagawa_-_2023_April_28.webm",
+      "title": "Black kite - oiso kanagawa - 2023 April 28",
+      "author": "Nesnad",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Black_kite_-_oiso_kanagawa_-_2023_April_28.webm"
+    }
+  ]
 }

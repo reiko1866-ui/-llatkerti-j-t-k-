@@ -105,5 +105,15 @@
       "A regionális gyakoriság és az állománytrend további ellenőrzést igényel.",
       "Fénykép még nincs hozzárendelve; csak ellenőrzött licencű és megfelelően attribuált kép használható."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ferrets_%28Mustela_putorius_furo%29.webm",
+      "title": "Ferrets (Mustela putorius furo)",
+      "author": "Dani Winter",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Ferrets_%28Mustela_putorius_furo%29.webm"
+    }
+  ]
 }

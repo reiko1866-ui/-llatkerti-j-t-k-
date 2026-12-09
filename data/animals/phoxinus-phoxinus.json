@@ -83,5 +83,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Common_minnow_%28Phoxinus_phoxinus%29_searching_for_food_at_the_confluence_of_the_Tara_and_Piva_rivers.webm",
+      "title": "Common minnow (Phoxinus phoxinus) searching for food at the confluence of the Tara and Piva rivers",
+      "author": "Liquid Art",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_minnow_%28Phoxinus_phoxinus%29_searching_for_food_at_the_confluence_of_the_Tara_and_Piva_rivers.webm"
+    }
+  ]
 }

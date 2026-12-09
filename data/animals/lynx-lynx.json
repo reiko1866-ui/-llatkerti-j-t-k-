@@ -108,5 +108,15 @@
       "A regionális gyakoriság és az állománytrend további ellenőrzést igényel.",
       "Fénykép még nincs hozzárendelve; csak ellenőrzött licencű és megfelelően attribuált kép használható."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Eurasian_lynx_in_Lincoln_Park_Zoo%2C_Chicago.webm",
+      "title": "Eurasian lynx in Lincoln Park Zoo, Chicago",
+      "author": "https://www.flickr.com/photos/laurelephant/6034694810/",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Eurasian_lynx_in_Lincoln_Park_Zoo%2C_Chicago.webm"
+    }
+  ]
 }

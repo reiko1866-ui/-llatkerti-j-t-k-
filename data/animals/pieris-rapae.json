@@ -84,5 +84,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Small_White_butterfly_%28Pieris_rapae_crucivora%29.webm",
+      "title": "Small White butterfly (Pieris rapae crucivora)",
+      "author": "The Nature Box",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Small_White_butterfly_%28Pieris_rapae_crucivora%29.webm"
+    }
+  ]
 }

@@ -87,5 +87,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Muskrat_%28Ondatra_zibethicus%29_grooming.webm",
+      "title": "Muskrat (Ondatra zibethicus) grooming",
+      "author": "K. Theule/ USFWS Mountain-Prairie",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
+      "source": "https://commons.wikimedia.org/wiki/File:Muskrat_%28Ondatra_zibethicus%29_grooming.webm"
+    }
+  ]
 }

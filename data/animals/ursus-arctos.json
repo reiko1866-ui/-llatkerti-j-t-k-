@@ -87,5 +87,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Brown_Bear_%28Ursus_arctos%29.webm",
+      "title": "Brown Bear (Ursus arctos)",
+      "author": "U.S. Fish and Wildlife Service, National Conservation Training Center (USFWS/NCTC)",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
+      "source": "https://commons.wikimedia.org/wiki/File:Brown_Bear_%28Ursus_arctos%29.webm"
+    }
+  ]
 }

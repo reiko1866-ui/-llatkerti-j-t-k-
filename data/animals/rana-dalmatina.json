@@ -134,5 +134,15 @@
       "A magyarországi állománytrend és a pontos regionális elterjedés további ellenőrzést igényel.",
       "Fénykép még nincs hozzárendelve. Csak ellenőrzött licencű és megfelelően attribuált kép használható."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Agile_frog_%28Rana_dalmatina%29_in_Romania.webm",
+      "title": "Agile frog (Rana dalmatina) in Romania",
+      "author": "Horia Varlan",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Agile_frog_%28Rana_dalmatina%29_in_Romania.webm"
+    }
+  ]
 }

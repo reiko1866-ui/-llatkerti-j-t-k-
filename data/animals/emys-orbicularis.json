@@ -87,5 +87,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2022-04-27_STARA_DOLINA_Di_Valle_Vecchia_TESTUDINES_Emys_orbicularis_MO%C4%8CVIRSKA_SKEDNICA.webm",
+      "title": "2022-04-27 STARA DOLINA Di Valle Vecchia TESTUDINES Emys orbicularis MOČVIRSKA SKEDNICA",
+      "author": "NaIzletuSi ™",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:2022-04-27_STARA_DOLINA_Di_Valle_Vecchia_TESTUDINES_Emys_orbicularis_MO%C4%8CVIRSKA_SKEDNICA.webm"
+    }
+  ]
 }

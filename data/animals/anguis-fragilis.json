@@ -87,5 +87,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Anguis_fragilis_%28Slow_worm%29_rejected_tail_%2826434427563%29-video.webm",
+      "title": "Anguis fragilis (Slow worm) rejected tail (26434427563)-video",
+      "author": "[1]",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Anguis_fragilis_%28Slow_worm%29_rejected_tail_%2826434427563%29-video.webm"
+    }
+  ]
 }

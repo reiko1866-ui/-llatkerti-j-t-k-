@@ -85,5 +85,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Western_jackdaw_%28Corvus_monedula%29_on_a_bird_table.webm",
+      "title": "Western jackdaw (Corvus monedula) on a bird table",
+      "author": "thintruman",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Western_jackdaw_%28Corvus_monedula%29_on_a_bird_table.webm"
+    }
+  ]
 }

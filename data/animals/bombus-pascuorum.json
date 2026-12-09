@@ -85,5 +85,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/ID15220_-_%C3%85kerhumle_-_Bombus_pascuorum.webm",
+      "title": "ID15220 - Åkerhumle - Bombus pascuorum",
+      "author": "Artsdatabanken",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:ID15220_-_%C3%85kerhumle_-_Bombus_pascuorum.webm"
+    }
+  ]
 }

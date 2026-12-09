@@ -85,5 +85,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2022-06-19_LJUBLJANA_Botani%C4%8Dni_vrt_ANTOPHILA_Xylocopa_violacea_LESNA_%C4%8CEBELA.webm",
+      "title": "2022-06-19 LJUBLJANA Botanični vrt ANTOPHILA Xylocopa violacea LESNA ČEBELA",
+      "author": "NaIzletuSi ™",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:2022-06-19_LJUBLJANA_Botani%C4%8Dni_vrt_ANTOPHILA_Xylocopa_violacea_LESNA_%C4%8CEBELA.webm"
+    }
+  ]
 }

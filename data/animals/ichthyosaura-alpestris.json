@@ -84,5 +84,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ichthyosaura_alpestris_2025-03-28-b-540-2pass.webm",
+      "title": "Ichthyosaura alpestris 2025-03-28-b-540-2pass",
+      "author": "Rolf Gebhardt",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Ichthyosaura_alpestris_2025-03-28-b-540-2pass.webm"
+    }
+  ]
 }

@@ -117,5 +117,15 @@
       "A felsorolt országok példák, nem teljes elterjedési listák.",
       "Fénykép még nincs hozzárendelve. Csak ellenőrzött licencű, forrásmegjelöléssel ellátott kép használható."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Red_Squirrel_%28Sciurus_vulgaris%29.webm",
+      "title": "Red Squirrel (Sciurus vulgaris)",
+      "author": "https://www.flickr.com/photos/gails_pictures/",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_Squirrel_%28Sciurus_vulgaris%29.webm"
+    }
+  ]
 }

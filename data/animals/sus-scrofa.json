@@ -118,5 +118,15 @@
       "A felsorolt országok példák, nem teljes elterjedési listák.",
       "Fénykép még nincs hozzárendelve. Csak ellenőrzött licencű, forrásmegjelöléssel ellátott kép használható."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sus_scrofa-wild_boars-Bulgaria_VP8.webm",
+      "title": "Sus scrofa-wild boars-Bulgaria VP8",
+      "author": "Нели Иванова - Сдружение за дива природа БАЛКАНИ",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Sus_scrofa-wild_boars-Bulgaria_VP8.webm"
+    }
+  ]
 }

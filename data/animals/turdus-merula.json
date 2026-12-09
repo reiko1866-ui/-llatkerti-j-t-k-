@@ -87,5 +87,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Blackbird_%28Turdus_merula%29_bathing_01.webm",
+      "title": "Blackbird (Turdus merula) bathing 01",
+      "author": "Luis García (Zaqarbal)",
+      "license": "CC BY-SA 3.0 es",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Blackbird_%28Turdus_merula%29_bathing_01.webm"
+    }
+  ]
 }

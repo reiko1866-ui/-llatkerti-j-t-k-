@@ -106,5 +106,15 @@
       "A regionális gyakoriság és az állománytrend további ellenőrzést igényel.",
       "Fénykép még nincs hozzárendelve; csak ellenőrzött licencű és megfelelően attribuált kép használható."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Martes_foina-%28drkb%29-1.webm",
+      "title": "Martes foina-(drkb)-1",
+      "author": "Drahkrub. Attribution must include the URL http://de.wikipedia.org/wiki/Benutzer:Drahkrub.",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Martes_foina-%28drkb%29-1.webm"
+    }
+  ]
 }

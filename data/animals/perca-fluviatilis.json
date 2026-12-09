@@ -85,5 +85,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/School_of_juvenile_European_perch_%28Perca_fluviatilis%29_in_the_shallow_water_in_the_Drina_river.webm",
+      "title": "School of juvenile European perch (Perca fluviatilis) in the shallow water in the Drina river",
+      "author": "Liquid Art",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:School_of_juvenile_European_perch_%28Perca_fluviatilis%29_in_the_shallow_water_in_the_Drina_river.webm"
+    }
+  ]
 }

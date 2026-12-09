@@ -85,5 +85,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chirping_ospreys_%28Pandion_haliaetus%29.webm",
+      "title": "Chirping ospreys (Pandion haliaetus)",
+      "author": "Paul VanDerWerf",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Chirping_ospreys_%28Pandion_haliaetus%29.webm"
+    }
+  ]
 }

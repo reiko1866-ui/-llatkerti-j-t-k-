@@ -87,5 +87,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2022-08-09_GRAD_KAMEN_CHIOROPTERA_Myotis_myotis_NAVADNI_NETOPIR.webm",
+      "title": "2022-08-09 GRAD KAMEN CHIOROPTERA Myotis myotis NAVADNI NETOPIR",
+      "author": "NaIzletuSi ™",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:2022-08-09_GRAD_KAMEN_CHIOROPTERA_Myotis_myotis_NAVADNI_NETOPIR.webm"
+    }
+  ]
 }

@@ -118,5 +118,15 @@
       "A felsorolt országok példák, nem teljes elterjedési listák.",
       "Fénykép még nincs hozzárendelve. Csak ellenőrzött licencű, forrásmegjelöléssel ellátott kép használható."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Red_fox_%28Vulpes_vulpes%29_kit.webm",
+      "title": "Red fox (Vulpes vulpes) kit",
+      "author": "Lubo Ondrasko",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_fox_%28Vulpes_vulpes%29_kit.webm"
+    }
+  ]
 }

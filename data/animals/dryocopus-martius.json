@@ -84,5 +84,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/AlbertBob%C3%A9_%E2%80%93_Picot_Negre_Mascle_Dryocopus_martius_Hortons_Catalunya.WebM",
+      "title": "AlbertBobé – Picot Negre Mascle Dryocopus martius Hortons Catalunya",
+      "author": "Albert Bobé",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:AlbertBob%C3%A9_%E2%80%93_Picot_Negre_Mascle_Dryocopus_martius_Hortons_Catalunya.WebM"
+    }
+  ]
 }

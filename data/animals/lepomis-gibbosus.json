@@ -83,5 +83,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pumpkinseed_sunfish_guarding_his_nest_%2834467468511%29.webm",
+      "title": "Pumpkinseed sunfish guarding his nest (34467468511)",
+      "author": "U.S. Fish and Wildlife Service - Midwest Region",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
+      "source": "https://commons.wikimedia.org/wiki/File:Pumpkinseed_sunfish_guarding_his_nest_%2834467468511%29.webm"
+    }
+  ]
 }

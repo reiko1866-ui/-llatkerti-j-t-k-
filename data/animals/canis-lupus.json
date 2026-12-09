@@ -106,5 +106,15 @@
       "A regionális gyakoriság és az állománytrend további ellenőrzést igényel.",
       "Fénykép még nincs hozzárendelve; csak ellenőrzött licencű és megfelelően attribuált kép használható."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Italian_wolves_%28Canis_lupus_italicus%29.webm",
+      "title": "Italian wolves (Canis lupus italicus)",
+      "author": "Al ritmo delle stagioni",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Italian_wolves_%28Canis_lupus_italicus%29.webm"
+    }
+  ]
 }

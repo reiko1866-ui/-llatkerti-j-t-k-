@@ -10,7 +10,8 @@
  *   5. Mini-játék útközben, biztonságos helyen — memória, valódi fotókkal
  *   6. Kirakó — a meglévő kötelező 3x3-as fotókirakó (discovery-journey.js)
  *   7. VR/AR állat + fénykép — a kamerás találkozó mintájára, saját történet
- *   8. Hang a közelben — szívdobogás + lassú légzés (Web Audio, szintetizált)
+ *   8. Hang a közelben — VALÓDI szívdobogás + lassú légzés hangfelvétel
+ *      (Wikimedia Commons, CC BY 3.0 / Public domain); szintetizált csak tartalék
  *
  * A GPS-mag (window.VadlesoWalk), a kalandlánc (discovery-journey.js),
  * a mentések, a térkép és a kamera (camera.js / fox3d.js) érintetlen:
@@ -1084,7 +1085,19 @@
     }
   }
 
-  /* ---------- 8. Szívdobogás (Web Audio, szintetizált) ---------- */
+  /* ---------- 8. Szívdobogás + lassú légzés — VALÓDI hangfelvétel ----------
+   * JAVÍTÁS (2026-12-09): a korábbi Web Audio szintetizált "bumm-bumm"
+   * helyett most valódi felvételek szólnak, halkan, ismétlődve:
+   *   - szívdobogás: "Human heart beating at 61 bpm", Benboncan
+   *     (Freesound), CC BY 3.0, Wikimedia Commons
+   *     (assets/audio/heartbeat-real.ogg, 14 mp, 61/perc)
+   *   - lassú légzés: "Breathing man", hugh, Public domain,
+   *     Wikimedia Commons (assets/audio/breathing-real.ogg, 22 mp)
+   * Ha a hangfájl nem töltődik be vagy nem indul el, visszaesünk
+   * a régi szintetizált dobogásra — csend sosem lesz. */
+
+  var HEARTBEAT_AUDIO_URL = "assets/audio/heartbeat-real.ogg";
+  var BREATHING_AUDIO_URL = "assets/audio/breathing-real.ogg";
 
   function startHeartbeat() {
     stopHeartbeat();
@@ -1096,16 +1109,64 @@
     if (window.VadlesoAudio && typeof window.VadlesoAudio.stop === "function") {
       try { window.VadlesoAudio.stop(); } catch (e) { /* nem blokkol */ }
     }
+    // Először a valódi felvételeket próbáljuk.
+    var played = tryRealHeartbeat(note);
+    if (!played) startSynthHeartbeat(note);
+  }
+
+  function tryRealHeartbeat(note) {
+    if (typeof window.Audio !== "function") return false;
+    var hb, br;
+    try {
+      hb = new Audio(HEARTBEAT_AUDIO_URL);
+      hb.loop = true;
+      hb.volume = 0.6;
+      hb.preload = "auto";
+      br = new Audio(BREATHING_AUDIO_URL);
+      br.loop = true;
+      br.volume = 1.0; // a légzésfelvétel eleve nagyon halk (max. -32 dB)
+      br.preload = "auto";
+    } catch (e) {
+      return false;
+    }
+    state.heartbeat = { audio: [hb, br], ctx: null, timer: null, real: true };
+    var fellBack = false;
+    var fallback = function () {
+      if (fellBack) return;
+      fellBack = true;
+      if (!state.heartbeat || !state.heartbeat.real) return;
+      stopHeartbeat();
+      startSynthHeartbeat(note);
+    };
+    hb.addEventListener("error", fallback);
+    br.addEventListener("error", function () {
+      // A légzés hiánya nem rontja el a dobogást: csak a szív szól tovább.
+      try { br.pause(); } catch (e) { /* nem blokkol */ }
+    });
+    var hbPlay = null, brPlay = null;
+    try { hbPlay = hb.play(); } catch (e) { fallback(); return true; }
+    try { brPlay = br.play(); } catch (e) { /* a légzés hiánya nem blokkol */ }
+    if (hbPlay && typeof hbPlay.catch === "function") {
+      hbPlay.catch(function () { fallback(); });
+    }
+    if (brPlay && typeof brPlay.catch === "function") {
+      brPlay.catch(function () { /* a légzés hiánya nem blokkol */ });
+    }
+    return true;
+  }
+
+  // Tartalék: a régi szintetizált dobogás — csak akkor, ha a valódi
+  // hangfájl nem indul el. Csend sosem lesz.
+  function startSynthHeartbeat(note) {
     var audioOk = false;
     try {
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) throw new Error("nincs Web Audio");
       var ctx = new Ctx();
       if (ctx.state === "suspended") {
-        // Gombnyomásra indultunk, ezért általában elindul.
         ctx.resume().catch(function () {});
       }
-      state.heartbeat = { ctx: ctx, timer: null };
+      state.heartbeat = { audio: null, ctx: ctx, timer: null, real: false };
       audioOk = true;
       var thump = function (when, vol) {
         var osc = ctx.createOscillator();
@@ -1139,8 +1200,15 @@
 
   function stopHeartbeat() {
     if (state.heartbeat) {
+      if (state.heartbeat.audio) {
+        state.heartbeat.audio.forEach(function (a) {
+          try { a.pause(); a.removeAttribute("src"); a.load(); } catch (e) { /* nem blokkol */ }
+        });
+      }
       if (state.heartbeat.timer) clearInterval(state.heartbeat.timer);
-      try { state.heartbeat.ctx.close(); } catch (e) { /* nem blokkol */ }
+      if (state.heartbeat.ctx) {
+        try { state.heartbeat.ctx.close(); } catch (e) { /* nem blokkol */ }
+      }
       state.heartbeat = null;
     }
     var heart = $("adventure-heart");
@@ -1166,8 +1234,16 @@
      * (a játék erdei képe előtt az állat fotója), és ezt kiírjuk. */
 
   function animalVideo() {
-    var media = window.VadlesoJourney && window.VadlesoJourney.media &&
-      window.VadlesoJourney.media[state.place.speciesId];
+    var journeyMedia = window.VadlesoJourney && window.VadlesoJourney.media;
+    var media = journeyMedia && journeyMedia[state.place.speciesId];
+    // Tartalék: a faj-JSON azonosítója alapján is keressük (a fotó
+    // fájlnevéből: pl. "vulpes-vulpes.png" -> "vulpes-vulpes"), így
+    // a videós fényképezés minden olyan fajnál működik, amelyhez
+    // van videó a media objektumban, nem csak a 4 kaland-fajnál.
+    if (!media && journeyMedia && state.species && state.species.photo) {
+      var base = state.species.photo.split("/").pop().replace(/\.[^.]+$/, "");
+      if (base) media = journeyMedia[base];
+    }
     var customUrl = state.place && state.place.videoUrl;
     return {
       url: customUrl || (media && media.url) || "",

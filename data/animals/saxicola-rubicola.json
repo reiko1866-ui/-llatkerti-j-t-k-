@@ -85,5 +85,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/European_stonechat_%28Saxicola_rubicola%29_in_the_UK.webm",
+      "title": "European stonechat (Saxicola rubicola) in the UK",
+      "author": "Boxmoor Blog",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:European_stonechat_%28Saxicola_rubicola%29_in_the_UK.webm"
+    }
+  ]
 }

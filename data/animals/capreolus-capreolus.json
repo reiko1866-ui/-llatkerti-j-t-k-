@@ -117,5 +117,15 @@
       "A felsorolt országok példák, nem teljes elterjedési listák.",
       "Fénykép még nincs hozzárendelve. Csak ellenőrzött licencű, forrásmegjelöléssel ellátott kép használható."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2022-04-24_LJUBLJANSKO_BARJE_ARTIODACTYLA_Capreolus_capreolus_SRNA.webm",
+      "title": "2022-04-24 LJUBLJANSKO BARJE ARTIODACTYLA Capreolus capreolus SRNA",
+      "author": "NaIzletuSi ™",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:2022-04-24_LJUBLJANSKO_BARJE_ARTIODACTYLA_Capreolus_capreolus_SRNA.webm"
+    }
+  ]
 }

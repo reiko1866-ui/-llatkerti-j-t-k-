@@ -85,5 +85,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tettigonia_viridissima_with_butterfly_%28js%29%2C_Lodz_%28Poland%29.webm",
+      "title": "Tettigonia viridissima with butterfly (js), Lodz (Poland)",
+      "author": "Jerzystrzelecki",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Tettigonia_viridissima_with_butterfly_%28js%29%2C_Lodz_%28Poland%29.webm"
+    }
+  ]
 }

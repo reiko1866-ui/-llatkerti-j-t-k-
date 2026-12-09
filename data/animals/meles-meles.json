@@ -118,5 +118,15 @@
       "A felsorolt országok példák, nem teljes elterjedési listák.",
       "Fénykép még nincs hozzárendelve. Csak ellenőrzött licencű, forrásmegjelöléssel ellátott kép használható."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/European_badger_%28Meles_meles%29_digging_for_food.webm",
+      "title": "European badger (Meles meles) digging for food",
+      "author": "Ron Bury",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:European_badger_%28Meles_meles%29_digging_for_food.webm"
+    }
+  ]
 }

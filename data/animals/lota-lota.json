@@ -84,5 +84,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Preparing_Burbot_from_Garrison_Dam_National_Fish_Hatchery_for_Stocking_%2851301200069%29.webm",
+      "title": "Preparing Burbot from Garrison Dam National Fish Hatchery for Stocking (51301200069)",
+      "author": "USFWS Mountain Prairie",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
+      "source": "https://commons.wikimedia.org/wiki/File:Preparing_Burbot_from_Garrison_Dam_National_Fish_Hatchery_for_Stocking_%2851301200069%29.webm"
+    }
+  ]
 }

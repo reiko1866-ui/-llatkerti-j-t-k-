@@ -84,5 +84,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/ID15200_-_Hagehumle_-_Bombus_hortorum.webm",
+      "title": "ID15200 - Hagehumle - Bombus hortorum",
+      "author": "Artsdatabanken",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:ID15200_-_Hagehumle_-_Bombus_hortorum.webm"
+    }
+  ]
 }

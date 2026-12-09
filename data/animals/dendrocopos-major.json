@@ -86,5 +86,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Great_spotted_woodpecker_%28Dendrocopos_major%29_in_Slovakia.webm",
+      "title": "Great spotted woodpecker (Dendrocopos major) in Slovakia",
+      "author": "Lubo Ondrasko",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Great_spotted_woodpecker_%28Dendrocopos_major%29_in_Slovakia.webm"
+    }
+  ]
 }

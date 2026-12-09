@@ -85,5 +85,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Frogs_Pelophylax_ridibundus_with_two_vocal_sacs_calling_%28video%29.webm",
+      "title": "Frogs Pelophylax ridibundus with two vocal sacs calling (video)",
+      "author": "Vassia Atanassova - Spiritia",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Frogs_Pelophylax_ridibundus_with_two_vocal_sacs_calling_%28video%29.webm"
+    }
+  ]
 }

@@ -83,5 +83,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2022-08-26_LJUBLJANA_Krajinski_park_Tivoli_LEPIDOPTERA_Polyommatus_icarus_NAVADNI_MODRIN.webm",
+      "title": "2022-08-26 LJUBLJANA Krajinski park Tivoli LEPIDOPTERA Polyommatus icarus NAVADNI MODRIN",
+      "author": "NaIzletuSi ™",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:2022-08-26_LJUBLJANA_Krajinski_park_Tivoli_LEPIDOPTERA_Polyommatus_icarus_NAVADNI_MODRIN.webm"
+    }
+  ]
 }

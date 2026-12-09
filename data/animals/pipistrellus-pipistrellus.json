@@ -107,5 +107,15 @@
       "A regionális gyakoriság és az állománytrend további ellenőrzést igényel.",
       "Fénykép még nincs hozzárendelve; csak ellenőrzött licencű és megfelelően attribuált kép használható."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Trinkende_Zwergfledermaus_%28Pipistrellus_pipistrellus%29.webm",
+      "title": "Trinkende Zwergfledermaus (Pipistrellus pipistrellus)",
+      "author": "Fiver, der Hellseher",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Trinkende_Zwergfledermaus_%28Pipistrellus_pipistrellus%29.webm"
+    }
+  ]
 }

@@ -84,5 +84,15 @@
       "A taxonómia, élőhely és táplálkozás csoport- és fajszintű, ellenőrzött adatokon alapul; pontos egyedszámot és élettartamot nem állít.",
       "A fotó szabad licencű, forrásmegjelöléssel ellátva."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Formica_rufa_in_action.webm",
+      "title": "Formica rufa in action",
+      "author": "Rhetos",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/licenses/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Formica_rufa_in_action.webm"
+    }
+  ]
 }

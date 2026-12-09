@@ -119,5 +119,15 @@
       "A felsorolt országok példák, nem teljes elterjedési listák.",
       "Fénykép még nincs hozzárendelve. Csak ellenőrzött licencű, forrásmegjelöléssel ellátott kép használható."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Eurasian_Otter._Lutra_lutra._Mustelidae.webm",
+      "title": "Eurasian Otter. Lutra lutra. Mustelidae",
+      "author": "https://www.flickr.com/photos/gails_pictures/",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Eurasian_Otter._Lutra_lutra._Mustelidae.webm"
+    }
+  ]
 }

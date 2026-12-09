@@ -118,5 +118,15 @@
       "A felsorolt országok példák, nem teljes elterjedési listák.",
       "Fénykép még nincs hozzárendelve. Csak ellenőrzött licencű, forrásmegjelöléssel ellátott kép használható."
     ]
-  }
+  },
+  "videos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2023-02-17_ZOO_LJUBLJANA_-_Cervus_elaphus_3.webm",
+      "title": "2023-02-17 ZOO LJUBLJANA - Cervus elaphus 3",
+      "author": "NaIzletuSi ™",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:2023-02-17_ZOO_LJUBLJANA_-_Cervus_elaphus_3.webm"
+    }
+  ]
 }
