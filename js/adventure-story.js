@@ -111,6 +111,37 @@
       climb: "Alkonyatkor két szem csillant meg a fák között — {cardinal} felé!" }
   ];
 
+  // KARÁCSONYI történetindítók (2026-12-09, ideiglenes): csak
+  // akkor sorsolódnak, ha a karácsonyi hangulat be van kapcsolva
+  // (decemberben automatikusan, vagy kézzel a Beállításokban).
+  // Téli képek, hóban nyomok, téli bunda — a béka kimarad a
+  // karácsonyi kaland helyválasztásából, mert télen téli álmot
+  // alszik. Ugyanaz a sablon-alak, mint a STORY_TEMPLATES-é.
+  var CHRISTMAS_STORIES = [
+    { id: "karacsony-ho", viewpoint: "Havas kilátó", button: "🎄 Felmászok a havas kilátóra",
+      story: "Hó esik, és a kilátó lépcsője ropog a lábad alatt. A friss hóban apró lábnyomok vezetnek {cardinal} felé — egy {species} járhatott itt nemrég!",
+      climb: "A havas kilátóból lenéztél — friss nyomok vezetnek {cardinal} felé a hóban!" },
+    { id: "karacsony-fenyo", viewpoint: "Fenyves", button: "🎄 Bemegyek a fenyvesbe",
+      story: "A fenyők ágán megült a hó, és karácsonyfa-illat van a levegőben. Valami megmozdult a fenyők között — egy téli bundás {species} bújt el?",
+      climb: "A fenyvesből figyeled a hóesést — mozgást láttál {cardinal} felé!" },
+    { id: "karacsony-nyom", viewpoint: "Havas ösvény", button: "🎄 Követem a hóban a nyomokat",
+      story: "A hóban olyan tiszták a nyomok, mint egy mesekönyvben. Egy sor apró lábnyom kanyarog {cardinal} felé — vajon ki hagyta?",
+      climb: "A havas ösvényen friss nyomokat találtál — {cardinal} felé vezetnek!" },
+    { id: "karacsony-alkony", viewpoint: "Téli alkonyat", button: "🎄 Elindulok a téli alkonyatban",
+      story: "Téli alkonyatkor korán sötétedik, és a hó kékesen csillog. A fák között egy pillanatra megcsillant két szem — {species} lehet az?",
+      climb: "A téli alkonyatban két szem csillant meg a fák között — {cardinal} felé!" }
+  ];
+
+  // Karácsonyi hangulat be van-e kapcsolva? (js/christmas.js —
+  // ha az a modul nincs betöltve, nincs karácsonyi történet.)
+  function isChristmas() {
+    try {
+      return !!(window.VadlesoChristmas &&
+        typeof window.VadlesoChristmas.isActive === "function" &&
+        window.VadlesoChristmas.isActive());
+    } catch (e) { return false; }
+  }
+
   // Hangfelismerés: LEÍRT hangok — őszintén: a játékban nincs
   // állathang-fájl, ezért a hangot szövegként kapod, és a fotók
   // közül kell kiválasztanod, kié. Nem állítjuk, hogy lejátszanánk.
@@ -226,6 +257,7 @@
     skippedPhoto: false, // a játékos nem fényképezte le az állatot
     placesLoaded: false,
     storyTemplate: null, // az aktuális kaland kisorsolt történetindítója
+    christmasBonusGiven: false, // karácsonyi +20 XP csak egyszer / kaland
     games: [], // az aktuális kaland 2 mini-játéka (különbözőek)
     gameSlot: 0 // 1 = indulás előtti, 2 = útközbeni mini-játék
   };
@@ -708,6 +740,26 @@
     if (saved) restoreAdventure(saved);
   }
 
+  // KARÁCSONYI KALAND (2026-12-09, ideiglenes): a karácsonyi
+  // kártya / szalag innen indítja a kalandot — téli helyet
+  // választ (róka / őz / mókus; a béka kimarad, mert télen téli
+  // álmot alszik). A kaland menete ugyanaz a 7 lépés, csak a
+  // történetindító téli (lásd choosePlace + CHRISTMAS_STORIES).
+  function startChristmasAdventure(placeIds) {
+    var ids = placeIds && placeIds.length ? placeIds :
+      ["normafa-budapest", "harmashatar-hegy-budapest",
+       "dobogoko-pilis", "varosliget-budapest"];
+    var found = null;
+    ids.forEach(function (id) {
+      if (found) return;
+      state.places.forEach(function (p) { if (p.id === id) found = p; });
+    });
+    if (!found && state.places.length) found = state.places[0];
+    if (!found) return;
+    showView("explore");
+    choosePlace(found.id);
+  }
+
   function choosePlace(placeId) {
     var place = null;
     state.places.forEach(function (p) { if (p.id === placeId) place = p; });
@@ -716,12 +768,16 @@
     state.species = speciesInfo(place.speciesId);
     state.games = pickGames();
     state.gameSlot = 0;
-    // Történetindító sorsolása: a 10 sablon közül egyet, nem
+    // Történetindító sorsolása: karácsonyi hangulatban a téli
+    // sablonok közül, egyébként a 10 általános közül — sosem
     // ugyanazt, mint az előző kalandban.
-    state.storyTemplate = pickDifferent(STORY_TEMPLATES, "id", "vadlesoLastStoryTemplate");
+    state.storyTemplate = pickDifferent(
+      isChristmas() ? CHRISTMAS_STORIES : STORY_TEMPLATES,
+      "id", "vadlesoLastStoryTemplate");
     setStep(1);
     showStepPanel("adventure-story");
-    $("adventure-story-title").textContent = "📖 " + place.name + " — a történet";
+    $("adventure-story-title").textContent =
+      (isChristmas() ? "🎄 " : "") + "📖 " + place.name + " — a történet";
     var photo = $("adventure-story-photo");
     if (state.species.photo) {
       photo.src = state.species.photo;
@@ -1689,9 +1745,30 @@
     setStep(7);
     var panel = $("adventure-ar");
     showStepPanel("adventure-ar");
+    // KARÁCSONYI AJÁNDÉK (2026-12-09, ideiglenes): karácsonyi
+    // hangulatban a kirakó utáni állatmegjelenés +20 XP-t ad —
+    // egyszer egy kalandban. Az awardXP nem növel számlálót
+    // (nincs stat), ezért nem rontja el a profil számait.
+    var christmasBonus = "";
+    if (isChristmas() && !state.christmasBonusGiven) {
+      state.christmasBonusGiven = true;
+      try {
+        if (window.VadlesoProgression &&
+            typeof window.VadlesoProgression.awardXP === "function") {
+          window.VadlesoProgression.awardXP("Karácsonyi kaland", 20);
+        }
+      } catch (e) { /* a bónusz hiánya nem blokkolhat */ }
+      try {
+        if (window.VadlesoMissions &&
+            typeof window.VadlesoMissions.recordProgress === "function") {
+          window.VadlesoMissions.recordProgress("christmas-discovery");
+        }
+      } catch (e) { /* a küldetésjelölés hiánya nem blokkolhat */ }
+      christmasBonus = " 🎄 Karácsonyi ajándék: +20 XP!";
+    }
     $("adventure-ar-text").textContent =
       "Ott van! Egy " + state.species.name.toLowerCase() +
-      " — nézd a videót, és kapd el a jó pillanatot!";
+      " — nézd a videót, és kapd el a jó pillanatot!" + christmasBonus;
     var foxBtn = $("adventure-fox3d-button");
     if (state.place.speciesId === "red-fox") show(foxBtn);
     else hide(foxBtn);
@@ -2142,6 +2219,7 @@
     state.step = 0;
     state.restored = false;
     state.storyTemplate = null;
+    state.christmasBonusGiven = false;
     state.games = [];
     state.gameSlot = 0;
     clearState();
@@ -2240,7 +2318,10 @@
   window.VadlesoAdventure = {
     init: init,
     reset: resetAdventure,
-    renderMyStories: renderMyStories
+    renderMyStories: renderMyStories,
+    // KARÁCSONYI KALAND (2026-12-09, ideiglenes): a karácsonyi
+    // modul (js/christmas.js) innen indítja a téli kalandot.
+    startChristmasAdventure: startChristmasAdventure
   };
 
   if (document.readyState === "loading") {

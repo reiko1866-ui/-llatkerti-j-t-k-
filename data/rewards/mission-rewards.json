@@ -41,6 +41,17 @@
         {"itemId": "otter-fish", "quantity": 2},
         {"itemId": "forest-badge", "quantity": 1}
       ]
+    },
+    {
+      "id": "christmas-adventure",
+      "name": "🎄 Karácsonyi kaland",
+      "description": "Fejezz be egy kalandot karácsonyi hangulatban: hó, téli történet, és egy téli bundás állat (róka, őz vagy mókus). Csak decemberben, a karácsonyi hangulat bekapcsolásakor teljesíthető.",
+      "event": "christmas-discovery",
+      "target": 1,
+      "items": [
+        {"itemId": "observation-notebook", "quantity": 1},
+        {"itemId": "forest-badge", "quantity": 1}
+      ]
     }
   ]
 }

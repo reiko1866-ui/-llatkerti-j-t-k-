@@ -3565,3 +3565,101 @@ body {
   border-radius: 14px;
 }
 #explore-view .adventure-choice-list { margin-top: 12px; }
+
+/* ============================================================
+   KARÁCSONYI HANGULAT (2026-12-09, IDEIGLENES)
+   Csak akkor él, ha a <body> megkapja a "christmas-mode"
+   osztályt (js/christmas.js: decemberben automatikusan, vagy
+   kézzel a Beállításokban). Januárban az osztály nem kerül fel,
+   és az egész díszítés eltűnik — semmit nem kell törölni.
+   A hó unicode hópehely (❄), a díszítés CSS — nincs jogvédett
+   kép vagy zene. Az állatok fotói érintetlenek.
+   ============================================================ */
+
+/* Havazás: a réteg a teljes képernyőt fedi, de nem kattintható
+   (pointer-events: none) — egyetlen gombot sem takar el. */
+#christmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+}
+#christmas-snow .christmas-flake {
+  position: absolute;
+  top: -30px;
+  color: #fff;
+  text-shadow: 0 0 4px rgba(255, 255, 255, .8);
+  animation: christmas-snowfall linear infinite;
+  will-change: transform;
+}
+@keyframes christmas-snowfall {
+  from { transform: translateY(-30px) translateX(0); }
+  to { transform: translateY(105vh) translateX(24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #christmas-snow { display: none; }
+}
+
+/* Karácsonyi szalag a játék tetején — kicsi, bezárható. */
+#christmas-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  background: linear-gradient(90deg, #7a1f1f, #a83232 50%, #7a1f1f);
+  color: #ffe9b0;
+  font-size: 14px;
+  font-weight: bold;
+  border-bottom: 3px solid #d5aa59;
+}
+#christmas-banner .christmas-banner-text { flex: 1 1 auto; }
+#christmas-banner .christmas-banner-button {
+  padding: 8px 12px;
+  border: 2px solid #ffe9b0;
+  border-radius: 12px;
+  background: #1d5c33;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#christmas-banner .christmas-banner-close {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .18);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Karácsonyi kaland-kártya a Felfedezés helyválasztóján. */
+.christmas-explore-card {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  padding: 14px;
+  margin: 0 0 12px;
+  background: linear-gradient(145deg, #7a1f1f, #1d5c33);
+  color: #fff4d5;
+  border: 2px solid #d5aa59;
+  border-radius: 16px;
+  cursor: pointer;
+}
+.christmas-explore-card strong {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.christmas-explore-card small { font-size: 14px; opacity: .95; }
+
+/* Karácsonyi keret a főmenü képe körül — csak dísz, a
+   kártyák kattinthatósága változatlan. */
+body.christmas-mode .etalon-image-wrap {
+  border: 3px solid #d5aa59;
+  border-radius: 18px;
+  box-shadow: 0 0 0 3px #7a1f1f, 0 0 24px rgba(213, 170, 89, .55);
+}
