@@ -1599,6 +1599,11 @@
     if (window.VadlesoAudio && typeof window.VadlesoAudio.stop === "function") {
       try { window.VadlesoAudio.stop(); } catch (e) { /* nem blokkol */ }
     }
+    // KARÁCSONY (2026-12-09): a karácsonyi zene is elhallgat —
+    // a kirakónál csak a szívdobogás és a lassú légzés szól.
+    if (window.VadlesoChristmas && typeof window.VadlesoChristmas.pauseMusic === "function") {
+      try { window.VadlesoChristmas.pauseMusic(); } catch (e) { /* nem blokkol */ }
+    }
     // Először a valódi felvételeket próbáljuk.
     var played = tryRealHeartbeat(note);
     if (!played) startSynthHeartbeat(note);
@@ -2110,6 +2115,9 @@
       return;
     }
     stopHeartbeat();
+    if (window.VadlesoChristmas && typeof window.VadlesoChristmas.resumeMusic === "function") {
+      try { window.VadlesoChristmas.resumeMusic(); } catch (e) { /* nem blokkol */ }
+    }
     stopARCamera();
     stopMomentTimer();
     clearState();
@@ -2211,6 +2219,9 @@
 
   function resetAdventure() {
     stopHeartbeat();
+    if (window.VadlesoChristmas && typeof window.VadlesoChristmas.resumeMusic === "function") {
+      try { window.VadlesoChristmas.resumeMusic(); } catch (e) { /* nem blokkol */ }
+    }
     stopCompassUpdates();
     stopARCamera();
     stopMomentTimer();
@@ -2306,6 +2317,9 @@
       var viewObserver = new MutationObserver(function () {
         if (exploreView.classList.contains("hidden")) {
           stopHeartbeat();
+          if (window.VadlesoChristmas && typeof window.VadlesoChristmas.resumeMusic === "function") {
+            try { window.VadlesoChristmas.resumeMusic(); } catch (e) { /* nem blokkol */ }
+          }
           stopCompassUpdates();
           stopARCamera();
           stopMomentTimer();
