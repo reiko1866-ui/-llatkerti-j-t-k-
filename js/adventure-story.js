@@ -795,8 +795,14 @@
       "🔭 Megfigyelőpont: " + (state.storyTemplate ? state.storyTemplate.viewpoint :
       (VIEWPOINTS[place.type] || "megfigyelőpont")) +
       " — a megfigyelőpont nem mindig les: lehet kilátó, tanösvény, vagy bármi, amit kiránduláskor használnak.";
-    $("adventure-story-safety").textContent =
-      "🛡️ " + (place.safetyNote || "Csak jelölt ösvényeken, felnőttel menj!");
+    var safetyText = "🛡️ " + (place.safetyNote || "Csak jelölt ösvényeken, felnőttel menj!");
+    // NAGY BŐVÍTÉS (2026-12-09): dinamikus időjárás — a kaland
+    // szövege igazodik a valós időjáráshoz (ha van adat).
+    try {
+      var wAdvice = window.VadlesoWeather && window.VadlesoWeather.advice;
+      if (wAdvice) safetyText += " " + wAdvice;
+    } catch (e) { /* az időjárás-tanács hiánya nem blokkol */ }
+    $("adventure-story-safety").textContent = safetyText;
     var climbBtn = $("adventure-climb-button");
     if (climbBtn && state.storyTemplate) climbBtn.textContent = state.storyTemplate.button;
   }
@@ -1769,6 +1775,15 @@
           window.VadlesoMissions.recordProgress("christmas-discovery");
         }
       } catch (e) { /* a küldetésjelölés hiánya nem blokkolhat */ }
+      // NAGY BŐVÍTÉS (2026-12-09): "Téli felfedező" jelvény a
+      // karácsonyi kalandért — a jelvényfalon látszik.
+      try {
+        if (window.VadlesoProgression &&
+            typeof window.VadlesoProgression.awardBadge === "function") {
+          window.VadlesoProgression.awardBadge(
+            "christmas-explorer", "Téli felfedező", "🎄");
+        }
+      } catch (e) { /* a jelvény hiánya nem blokkolhat */ }
       christmasBonus = " 🎄 Karácsonyi ajándék: +20 XP!";
     }
     $("adventure-ar-text").textContent =
@@ -2190,8 +2205,14 @@
       "🔭 Megfigyelőpont: " + (state.storyTemplate ? state.storyTemplate.viewpoint :
       (VIEWPOINTS[place.type] || "megfigyelőpont")) +
       " — a megfigyelőpont nem mindig les: lehet kilátó, tanösvény, vagy bármi, amit kiránduláskor használnak.";
-    $("adventure-story-safety").textContent =
-      "🛡️ " + (place.safetyNote || "Csak jelölt ösvényeken, felnőttel menj!");
+    var safetyText = "🛡️ " + (place.safetyNote || "Csak jelölt ösvényeken, felnőttel menj!");
+    // NAGY BŐVÍTÉS (2026-12-09): dinamikus időjárás — a kaland
+    // szövege igazodik a valós időjáráshoz (ha van adat).
+    try {
+      var wAdvice = window.VadlesoWeather && window.VadlesoWeather.advice;
+      if (wAdvice) safetyText += " " + wAdvice;
+    } catch (e) { /* az időjárás-tanács hiánya nem blokkol */ }
+    $("adventure-story-safety").textContent = safetyText;
     setStep(Math.min(saved.step || 1, 7));
     if (saved.step >= 2) {
       wireHeading();

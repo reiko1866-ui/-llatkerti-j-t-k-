@@ -72,22 +72,45 @@
   }
 
   let profile = load();
+  reconcileStats();
 
-  // JAVÍTÁS (2026-12-09, B4): a "Felfedezett állatok" számláló
-  // összehangolása a gyűjteménnyel (vadlesoAnimals). Régi profiloknál
-  // előfordulhatott, hogy a gyűjteményben 2 állat volt, a profilban
-  // csak 1 felfedezés — mert a felfedezés XP csak a jutalomkiosztás
-  // sikerétől függött. A gyűjtemény az egyetlen igazságforrás az
-  // állatok számáról: ha több állat van benne, a számlálót felhozzuk.
-  try {
-    const owned = JSON.parse(localStorage.getItem("vadlesoAnimals") || "[]");
-    if (Array.isArray(owned) && owned.length > (Number(profile.stats.discoveries) || 0)) {
-      profile.stats.discoveries = owned.length;
-    }
-  } catch (e) { /* a számláló hiánya nem blokkol */ }
+  // NAGY BŐVÍTÉS (2026-12-09): a számlálók EGYETLEN közös forrása.
+  // Régi hiba: a profilban tárolt számlálók (Megfigyelések, Mini-játékok,
+  // Felfedezett állatok) és a tényleges napló/gyűjtemény elcsúsztak
+  // egymástól (pl. profil: Megfigyelések 1, napló: 2), mert a számláló
+  // külön növekedett, és a régi profilokban a hiba megmaradt.
+  // Mostantól minden mentéskor és betöltéskor a számlálót a forrásból
+  // számoljuk újra:
+  //   - Felfedezett állatok = a gyűjtemény (vadlesoAnimals) egyedi fajai
+  //   - Megfigyelések       = a megfigyelési napló (vadlesoObservations)
+  //   - Mini-játékok        = a mini-játék napló (vadlesoMinigameLog)
+  // Az XP és a szint továbbra is a tárolt érték (az nem vezethető le).
+  function readLog(key) {
+    try {
+      const data = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (e) { return []; }
+  }
+
+  function reconcileStats() {
+    const animals = readLog("vadlesoAnimals");
+    const uniqueSpecies = new Set(
+      animals.map(a => String(a.id || a.species || "")).filter(Boolean)
+    );
+    profile.stats.discoveries = uniqueSpecies.size;
+    profile.stats.observations = readLog("vadlesoObservations").length;
+    const gameLog = readLog("vadlesoMinigameLog");
+    // Régi profilokban még nincs játék-napló: akkor a tárolt értéket
+    // tartjuk meg, de a napló hossza sosem lehet kisebb nála — ha a
+    // napló hosszabb, az az igazság.
+    profile.stats.minigames = gameLog.length
+      ? Math.max(gameLog.length, Number(profile.stats.minigames) || 0)
+      : (Number(profile.stats.minigames) || 0);
+    profile.level = Math.floor(profile.xp / 100) + 1;
+  }
 
   function save() {
-    profile.level = Math.floor(profile.xp / 100) + 1;
+    reconcileStats();
     localStorage.setItem(KEY, JSON.stringify(profile));
     render();
   }
@@ -162,105 +185,25 @@
   }
 
   function render() {
-    const target =
-      document.getElementById("home-view") ||
-      document.getElementById("game-screen");
-
-    if (!target) return;
-
-    let panel = document.getElementById("vadleso-player-dashboard");
-
-    if (!panel) {
-      panel = document.createElement("section");
-      panel.id = "vadleso-player-dashboard";
-      panel.style.cssText = `
-        margin:16px 0;
-        padding:18px;
-        border-radius:16px;
-        background:linear-gradient(145deg,#244b34,#172f25);
-        color:#fff4d5;
-        border:1px solid #8da77b;
-        box-shadow:0 5px 16px rgba(0,0,0,.2);
-      `;
-
-      const heading = document.createElement("h2");
-      heading.textContent = "🌿 Felfedezői fejlődés";
-      panel.appendChild(heading);
-
-      const content = document.createElement("div");
-      content.id = "vadleso-player-dashboard-content";
-      panel.appendChild(content);
-
-      target.prepend(panel);
-    }
-
-    const content = document.getElementById(
-      "vadleso-player-dashboard-content"
-    );
-    if (!content) return;
-
-    content.replaceChildren();
-
-    const lines = [
-      "🏅 " + getTitle(),
-      "⭐ " + profile.xp + " tapasztalati pont",
-      "📈 " + profile.level + ". szint",
-      "🐾 Felfedezett állatok: " + profile.stats.discoveries,
-      "🔎 Megfigyelések: " + profile.stats.observations,
-      "🧠 Teljesített kvízek: " + profile.stats.quizzes,
-      "🎮 Teljesített minijátékok: " + profile.stats.minigames,
-      "🐾 Állatok saját játékai: " + profile.stats.careGames,
-      "💚 Gondozási tevékenységek: " + profile.stats.careActions,
-      "🎒 Megszerzett tárgyak: " + profile.stats.itemsEarned,
-      "🏆 Jelvények: " + profile.badges.length
-    ];
-
-    lines.forEach(line => {
-      const p = document.createElement("p");
-      p.textContent = line;
-      p.style.margin = "7px 0";
-      content.appendChild(p);
-    });
-
-    const progress = document.createElement("p");
-    progress.textContent =
-      "Következő szinthez: " +
-      (100 - profile.xp % 100) + " XP";
-    content.appendChild(progress);
-
-    const habitatTitle = document.createElement("h3");
-    habitatTitle.textContent = "🌍 Feloldott élőhelyek";
-    content.appendChild(habitatTitle);
-
-    const names = {
-      forest: "🌲 Erdő",
-      meadow: "🌼 Rét",
-      waterside: "🏞️ Vízpart",
-      wetlands: "🪷 Mocsár és nádas",
-      mountains: "⛰️ Hegyvidék"
-    };
-
-    Object.keys(names).forEach(id => {
-      const p = document.createElement("p");
-      p.textContent = (isHabitatUnlocked(id) ? "🔓 " : "🔒 ") + names[id];
-      content.appendChild(p);
-    });
-
-    const badgeTitle = document.createElement("h3");
-    badgeTitle.textContent = "🎖️ Megszerzett jelvények";
-    content.appendChild(badgeTitle);
-
-    if (!profile.badges.length) {
-      const p = document.createElement("p");
-      p.textContent = "Még nincs jelvényed. Induljon a felfedezés!";
-      content.appendChild(p);
-    } else {
-      profile.badges.forEach(item => {
-        const p = document.createElement("p");
-        p.textContent = item.icon + " " + item.name;
-        content.appendChild(p);
+    // NAGY BŐVÍTÉS (2026-12-09): a főmenübe NE készüljön fejlődési
+    // panel — az volt a "7. kártya / 0 XP · Szint 1" sor, ami az első
+    // betöltéskor megjelent, majd eltűnt, és ellentmondott a profilnak.
+    // A fejlődés a Játékosprofil nézetben látszik (player-profile.js),
+    // a főmenün csak a 6 színes kártya marad.
+    const stale = document.getElementById("vadleso-player-dashboard");
+    if (stale && stale.parentNode) stale.parentNode.removeChild(stale);
+    // A főmenü esetleges adatelemeit frissítjük, ha vannak.
+    try {
+      document.querySelectorAll("[data-profile-xp-chip]").forEach(el => {
+        el.textContent = profile.xp + " XP";
       });
-    }
+      document.querySelectorAll("[data-profile-level]").forEach(el => {
+        el.textContent = String(profile.level);
+      });
+      document.querySelectorAll("[data-profile-discoveries]").forEach(el => {
+        el.textContent = String(profile.stats.discoveries);
+      });
+    } catch (e) { /* nem blokkol */ }
   }
 
   window.VadlesoProgression = {
@@ -269,7 +212,9 @@
     isHabitatUnlocked,
     getUnlockedHabitats,
     refresh: render,
-    getTitle
+    getTitle,
+    awardBadge,
+    reconcile: reconcileStats
   };
 
   /* Küldetések összekötése a fejlődési rendszerrel */
@@ -340,7 +285,26 @@
      profil "Mini-játékok: 0"-t és "Gondozási játékok: 6"-ot
      úgy, hogy egyet sem gondoztak. */
   function awardAdventureMiniGame(gameId, points = 25) {
+    // A játék bekerül a mini-játék naplóba is — ez a számláló forrása.
+    try {
+      const log = readLog("vadlesoMinigameLog");
+      log.push({ game: String(gameId), at: new Date().toISOString() });
+      localStorage.setItem("vadlesoMinigameLog", JSON.stringify(log.slice(-500)));
+    } catch (e) { /* a napló hiánya nem blokkol */ }
     return awardXP("Kaland mini-játék: " + gameId, points, "minigames");
+  }
+
+  // Jelvény kézi kiosztása más moduloknak (időjárás, családi kaland,
+  // karácsony) — csak egyszer, duplikáció nélkül.
+  function awardBadge(id, name, icon) {
+    if (!id || !name) return false;
+    if (profile.badges.some(item => item.id === id)) return false;
+    profile.badges.push({
+      id, name, icon: icon || "🏅",
+      earnedAt: new Date().toISOString()
+    });
+    save();
+    return true;
   }
 
   window.VadlesoProgression.awardAdventureMiniGame = awardAdventureMiniGame;

@@ -563,7 +563,13 @@ window.VadlesoRefreshDiscoveryMarkers = function () {
   // a térkép az országos nézetben marad.
   if (bounds.length && vadlesoMap) {
     try {
-      vadlesoMap.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
+      if (bounds.length === 1) {
+        // Egyetlen felfedezett hely: ránagyítunk rá (13-as nagyítás),
+        // hogy a településnevek és az utcák is olvashatók legyenek.
+        vadlesoMap.setView(bounds[0], 13);
+      } else {
+        vadlesoMap.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
+      }
     } catch (e) { /* a nagyítás hiánya nem blokkol */ }
   }
 };
@@ -580,15 +586,41 @@ window.initVadlesoMap = function () {
   }
 
   if (!vadlesoMap) {
-    vadlesoMap = L.map("map").setView([47.1625, 19.5033], 7);
+    // NAGY BŐVÍTÉS (2026-12-09): a térkép eddig max. 10-es nagyításig
+    // ment (a helyi csempék csak z6–z10-ig vannak meg), ezért a "Zoom
+    // in" gomb 10-nél letiltottnak látszott, és a településnevek nem
+    // voltak olvashatók. Most: 6–16-os nagyítás; 10-ig a helyi
+    // domborzati csempék, 11-től az OpenStreetMap (nyílt adat, ODbL)
+    // csempéi — a réteget a nagyítás váltja, nem fedik egymást.
+    vadlesoMap = L.map("map", { minZoom: 6, maxZoom: 16 })
+      .setView([47.1625, 19.5033], 7);
 
-    L.tileLayer("./map-tiles/{z}/{x}/{y}.png", {
+    const localTiles = L.tileLayer("./map-tiles/{z}/{x}/{y}.png", {
       attribution: "Domborzat: Copernicus DEM | Felszínadatok: &copy; OpenStreetMap közreműködők",
       minZoom: 6,
       maxZoom: 10,
       maxNativeZoom: 10,
       tileSize: 256
-    }).addTo(vadlesoMap);
+    });
+    const osmTiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap közreműködők",
+      minZoom: 11,
+      maxZoom: 16,
+      maxNativeZoom: 19,
+      tileSize: 256
+    });
+    let currentTiles = null;
+    const switchTiles = () => {
+      const zoom = vadlesoMap.getZoom();
+      const wanted = zoom > 10 ? osmTiles : localTiles;
+      if (wanted === currentTiles) return;
+      if (currentTiles) vadlesoMap.removeLayer(currentTiles);
+      wanted.addTo(vadlesoMap);
+      currentTiles = wanted;
+    };
+    switchTiles();
+    vadlesoMap.on("zoomend", switchTiles);
+    window.VadlesoMapTiles = { localTiles, osmTiles, switchTiles };
   }
 
   window.VadlesoRefreshDiscoveryMarkers();

@@ -4,12 +4,18 @@
   const STORAGE_KEY = "vadlesoPlayerProfile";
   const AVATARS = ["🧭", "🌿", "🦉", "🦊", "🦌", "🐸"];
 
+  // NAGY BŐVÍTÉS (2026-12-09): JELVÉNYFAL — minden jelvény egy
+  // helyen, azzal, hogyan lehet megszerezni, és mennyi van még hátra.
+  // A "haladás" mező: [aktuális érték, cél] — a profil számlálóiból.
   const BADGES = [
-    { id: "first-discovery", name: "Első felfedezés", icon: "🐾", info: "Fedezd fel az első állatodat!" },
-    { id: "curious-observer", name: "Kíváncsi megfigyelő", icon: "🔎", info: "Teljesíts 3 kvízt!" },
-    { id: "animal-friend", name: "Az állatok barátja", icon: "💚", info: "Végezz 5 gondozási műveletet!" },
-    { id: "great-explorer", name: "Nagy felfedező", icon: "🏅", info: "Fedezz fel 10 állatot!" },
-    { id: "nature-master", name: "Természetmester", icon: "🌳", info: "Érd el az 5. szintet!" }
+    { id: "first-discovery", name: "Első felfedezés", icon: "🐾", info: "Fedezd fel az első állatodat!", progress: p => [p.stats.discoveries || 0, 1] },
+    { id: "curious-observer", name: "Kíváncsi megfigyelő", icon: "🔎", info: "Teljesíts 3 kvízt!", progress: p => [p.stats.quizzes || 0, 3] },
+    { id: "animal-friend", name: "Az állatok barátja", icon: "💚", info: "Végezz 5 gondozási műveletet!", progress: p => [p.stats.careActions || 0, 5] },
+    { id: "great-explorer", name: "Nagy felfedező", icon: "🏅", info: "Fedezz fel 10 állatot!", progress: p => [p.stats.discoveries || 0, 10] },
+    { id: "nature-master", name: "Természetmester", icon: "🌳", info: "Érd el az 5. szintet!", progress: p => [Math.floor((p.xp || 0) / 100) + 1, 5] },
+    { id: "weather-watcher", name: "Időjós", icon: "🌦️", info: "Nézd meg az időjárást a főmenün!", progress: null },
+    { id: "family-adventurer", name: "Családi kalandor", icon: "👨‍👩‍👧", info: "Játssz egy kalandot családi módban!", progress: null },
+    { id: "christmas-explorer", name: "Téli felfedező", icon: "🎄", info: "Fejezz be egy karácsonyi kalandot decemberben!", progress: null }
   ];
 
   const STAT_LABELS = [
@@ -184,12 +190,23 @@
       heading.textContent = (earned ? item.icon : "🔒") + " " + item.name;
       badge.appendChild(heading);
       const info = document.createElement("p");
-      info.textContent = earned ? "Megszerzett jelvény!" : item.info;
+      let text = earned ? "✅ Megszerzett jelvény!" : item.info;
+      if (!earned && typeof item.progress === "function") {
+        try {
+          const [have, need] = item.progress(profile);
+          text += " (" + Math.min(have, need) + " / " + need + ")";
+        } catch (e) { /* a haladás hiánya nem blokkol */ }
+      }
+      info.textContent = text;
       info.style.cssText = "font-size:13px;margin:8px 0 0;opacity:.9;";
       badge.appendChild(info);
       badgeContent.appendChild(badge);
     });
-    root.appendChild(makeCard("🏅 Jelvényeid", badgeContent));
+    const earnedCount = BADGES.filter(item =>
+      profile.badges.some(b => b && b.id === item.id)).length;
+    root.appendChild(makeCard(
+      "🏅 Jelvényfal — " + earnedCount + " / " + BADGES.length + " jelvényed van",
+      badgeContent));
 
     const habitatContent = document.createElement("div");
     // JAVÍTÁS (2026-12-09, B5): az élőhelyek eddig angol kulcsként

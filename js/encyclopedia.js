@@ -78,6 +78,47 @@ window.VadlesoEncyclopedia = {
       );
       if (scientific) scientific.style.fontStyle = "italic";
 
+      // NAGY BŐVÍTÉS (2026-12-09): HANGOS LEXIKON — a gyerek
+      // rákoppint, és meghallja az állat nevét. Nincs hozzá szabad
+      // hangfájl, ezért a böngésző beépített felolvasóját
+      // (speechSynthesis) használjuk — ezt ŐSZINTÉN ki is írjuk:
+      // gépi hang, nem valódi állathang. Magyar hangot keresünk,
+      // ha nincs, az alapértelmezett hangon olvas fel.
+      const voiceButton = document.createElement("button");
+      voiceButton.type = "button";
+      voiceButton.textContent = "🔊 Hallgasd meg a nevét";
+      voiceButton.style.cssText =
+        "display:block;width:100%;max-width:520px;margin:10px auto;padding:13px;" +
+        "border:0;border-radius:12px;background:#f4d8a0;color:#263d2d;" +
+        "font-size:16px;font-weight:bold;";
+      const voiceNote = document.createElement("p");
+      voiceNote.textContent = "Gépi hang olvassa fel a nevet — nem az állat valódi hangja.";
+      voiceNote.style.cssText = "font-size:12px;text-align:center;opacity:.85;margin:2px 0 10px;";
+      voiceButton.addEventListener("click", () => {
+        const nameHu = animal.names?.hu || species.name.hu || "";
+        const nameSci = animal.names?.scientific || species.name.scientific || "";
+        const text = nameHu + ". " + nameSci;
+        if (!("speechSynthesis" in window) || typeof window.speechSynthesis?.speak !== "function") {
+          voiceNote.textContent = "Ez a böngésző nem támogatja a felolvasást.";
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "hu-HU";
+          utter.rate = 0.9;
+          const voices = window.speechSynthesis.getVoices() || [];
+          const hu = voices.find(v => (v.lang || "").toLowerCase().startsWith("hu"));
+          if (hu) utter.voice = hu;
+          else voiceNote.textContent = "Gépi hang (magyar hang nem elérhető ezen az eszközön) — a nevet az alapértelmezett hangon olvassa fel.";
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          voiceNote.textContent = "A felolvasás most nem sikerült.";
+        }
+      });
+      card.appendChild(voiceButton);
+      card.appendChild(voiceNote);
+
       this.addText(card, "p", "Állatcsoport: " + (species.group || "Ismeretlen"));
 
       if (animal.photos?.length) {

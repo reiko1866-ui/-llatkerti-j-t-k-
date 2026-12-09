@@ -218,6 +218,33 @@ window.VadlesoNotice = {
       }
     }
 
+    // NAGY BŐVÍTÉS (2026-12-09): ugyanaz a faj ugyanarról a helyről
+    // 2 percen belül ne kerüljön be kétszer a naplóba — a kirakó utáni
+    // mentés dupla hívása (pl. újbóli kattintás) eddig duplán írta a
+    // megfigyelést, miközben a profil számlálója csak egyszer nőtt.
+    // Későbbi, valódi új megfigyelés (2 perc után) természetesen számít.
+    let recent = [];
+    try {
+      const log = JSON.parse(localStorage.getItem("vadlesoObservations") || "[]");
+      const lat = Number(place?.latitude ?? place?.lat);
+      const lon = Number(place?.longitude ?? place?.lon ?? place?.lng);
+      const placeKey = String(place?.id || place?.name ||
+        `${Number.isFinite(lat) ? lat : ""}-${Number.isFinite(lon) ? lon : ""}`);
+      recent = (Array.isArray(log) ? log : []).filter(o =>
+        o.speciesId === speciesId &&
+        String(o.placeId || "") === placeKey &&
+        (Date.now() - Date.parse(o.observedAt || 0)) < 120000
+      );
+    } catch (e) { recent = []; }
+    if (recent.length) {
+      return {
+        success: true,
+        alreadyOwned,
+        observationRecorded: false,
+        message: species.name + " megfigyelése már bekerült a naplódba!"
+      };
+    }
+
     const recorded = this.recordObservation(speciesId, place);
 
     if (!recorded.success) {

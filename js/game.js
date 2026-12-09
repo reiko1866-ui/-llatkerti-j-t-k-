@@ -27,6 +27,17 @@ function showView(viewName) {
     window.VadlesoInventory.render();
   }
 
+  // NAGY BŐVÍTÉS (2026-12-09): a profil- és a családi nézet a
+  // megnyitáskor rajzolódjon újra — különben a számlálók / a
+  // szülői követés a betöltéskori (elavult) értékeket mutatná.
+  if (viewName === "player-profile" && window.VadlesoPlayerProfile) {
+    window.VadlesoPlayerProfile.render();
+  }
+
+  if (viewName === "family" && window.VadlesoFamily) {
+    window.VadlesoFamily.render();
+  }
+
   if (viewName === "animal-care" && window.VadlesoCare) {
     window.VadlesoCare.renderProfiles();
   }

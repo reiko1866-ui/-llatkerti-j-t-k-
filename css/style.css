@@ -3663,3 +3663,82 @@ body.christmas-mode .etalon-image-wrap {
   border-radius: 18px;
   box-shadow: 0 0 0 3px #7a1f1f, 0 0 24px rgba(213, 170, 89, .55);
 }
+
+/* ============ NAGY BŐVÍTÉS (2026-12-09) ============ */
+
+/* Dinamikus időjárás — kis időjárás-sáv a főmenü alatt. */
+.vadleso-weather {
+  margin: 10px 13px 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #2c4a3a, #1d3325);
+  color: #fff4d5;
+  border: 1px solid #8da77b;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.vadleso-weather-line { margin: 0; font-weight: bold; }
+.vadleso-weather-advice { margin: 4px 0 0; opacity: .92; }
+.vadleso-weather-offline { margin: 0; opacity: .9; }
+
+/* Offline szalag. */
+#vadleso-offline-banner {
+  margin: 10px 13px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f4d8a0;
+  color: #263d2d;
+  font-weight: bold;
+  line-height: 1.45;
+}
+
+/* Családi mód — gomb a főmenü alatt (a 6 kártya érintetlen). */
+.home-family-link { padding: 0 13px; }
+.home-family-button {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0 0;
+  border-radius: 12px;
+  border: 1px solid #8da77b;
+  background: linear-gradient(145deg, #2c4a3a, #203b2c);
+  color: #fff4d5;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Családi nézet kártyái. */
+.family-card { margin: 14px 0; }
+.family-card h2 { margin-top: 0; }
+.family-honest {
+  padding: 12px;
+  border-radius: 10px;
+  background: #f4d8a0;
+  color: #263d2d;
+  line-height: 1.5;
+}
+
+/* Szülői feladat a kaland mini-játéka mellett. */
+.family-parent-task {
+  margin: 16px 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #2c4a3a, #1d3325);
+  color: #fff4d5;
+  border: 1px solid #d5aa59;
+}
+.family-parent-task h3 { margin: 0 0 8px; }
+.family-question { margin: 12px 0; }
+.family-option {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  text-align: left;
+}
+.family-feedback { font-weight: bold; margin: 8px 0 0; }
+
+/* Jelvényfal: a zárolt jelvény halványabb — a player-profile.js
+   inline stílusai mellé csak a rácsot erősítjük meg. */
+#player-profile-content .family-badge-wall { gap: 10px; }
